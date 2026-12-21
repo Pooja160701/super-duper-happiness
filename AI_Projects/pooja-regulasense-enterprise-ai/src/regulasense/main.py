@@ -1,0 +1,597 @@
+import uuid
+import logging
+import difflib
+from contextlib import asynccontextmanager
+from fastapi import FastAPI, Depends, HTTPException, UploadFile, File, Request, Query
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
+from pydantic import BaseModel, Field
+from sqlalchemy import select, desc, text
+from sqlalchemy.ext.asyncio import AsyncSession
+from .config import settings
+from .db import engine, SessionLocal, get_db
+from .models import (
+    Base,
+    Tenant,
+    User,
+    Membership,
+    Document,
+    DocumentVersion,
+    Chunk,
+    AuditEvent,
+    Approval,
+)
+from .security import current_principal, require_roles, Principal
+from .documents import ingest_pdf
+from .audit import record
+from .ai import build_retrieval_queries, generate_answer
+
+logging.basicConfig(level=settings.log_level)
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    if settings.app_env in ("local", "test"):
+        async with engine.begin() as conn:
+            await conn.run_sync(Base.metadata.create_all)
+        if settings.dev_auth_enabled:
+            async with SessionLocal() as db:
+                tenant = await db.scalar(select(Tenant).where(Tenant.name == "Pooja Workspace"))
+                if not tenant:
+                    tenant = Tenant(name="Pooja Workspace")
+                    db.add(tenant)
+                    await db.flush()
+                user = await db.scalar(select(User).where(User.oidc_subject == "local-pooja-admin"))
+                if not user:
+                    user = User(
+                        oidc_subject="local-pooja-admin",
+                        email="admin@pooja.local",
+                        display_name="Pooja",
+                    )
+                    db.add(user)
+                    await db.flush()
+                membership = await db.scalar(
+                    select(Membership).where(
+                        Membership.tenant_id == tenant.id, Membership.user_id == user.id
+                    )
+                )
+                if not membership:
+                    db.add(Membership(tenant_id=tenant.id, user_id=user.id, role="admin"))
+                await db.commit()
+    yield
+    await engine.dispose()
+
+
+app = FastAPI(
+    title=settings.app_name,
+    version="1.0.0",
+    description="Enterprise regulatory intelligence with evidence-grounded AI.",
+    lifespan=lifespan,
+)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173"],
+    allow_credentials=True,
+    allow_methods=["GET", "POST"],
+    allow_headers=["Authorization", "Content-Type", "X-Request-ID"],
+)
+
+
+@app.middleware("http")
+async def request_context(request: Request, call_next):
+    supplied = request.headers.get("X-Request-ID", "")
+    try:
+        rid = str(uuid.UUID(supplied)) if supplied else str(uuid.uuid4())
+    except (ValueError, AttributeError):
+        rid = str(uuid.uuid4())
+    request.state.request_id = rid
+    response = await call_next(request)
+    response.headers["X-Request-ID"] = rid
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["X-Frame-Options"] = "DENY"
+    response.headers["Referrer-Policy"] = "no-referrer"
+    return response
+
+
+@app.exception_handler(Exception)
+async def safe_error(request, exc):
+    logging.error(
+        "Unhandled request error id=%s type=%s",
+        getattr(request.state, "request_id", "unknown"),
+        type(exc).__name__,
+    )
+    return JSONResponse(
+        status_code=500,
+        content={
+            "detail": "Internal server error",
+            "request_id": getattr(request.state, "request_id", "unknown"),
+        },
+    )
+
+
+@app.get("/health")
+async def health():
+    return {"status": "alive", "service": settings.app_name}
+
+
+@app.get("/health/ready")
+async def ready(db: AsyncSession = Depends(get_db)):
+    try:
+        await db.execute(text("SELECT 1"))
+    except Exception:
+        raise HTTPException(503, "Database unavailable")
+    return {"status": "ready", "database": "ok"}
+
+
+@app.get("/v1/me")
+async def me(p: Principal = Depends(current_principal)):
+    return {
+        "user_id": str(p.user_id),
+        "tenant_id": str(p.tenant_id),
+        "role": p.role,
+        "product": "Pooja RegulaSense",
+    }
+
+
+@app.post("/v1/documents", status_code=201)
+async def upload_document(
+    request: Request,
+    file: UploadFile = File(...),
+    p: Principal = Depends(require_roles("admin", "compliance_officer", "analyst")),
+    db: AsyncSession = Depends(get_db),
+):
+    if not file.filename or len(file.filename) > 255 or not file.filename.lower().endswith(".pdf"):
+        raise HTTPException(415, "A PDF filename of at most 255 characters is required")
+    data = await file.read(settings.upload_max_bytes + 1)
+    if len(data) > settings.upload_max_bytes:
+        raise HTTPException(413, "File exceeds configured upload limit")
+    if not data.startswith(b"%PDF-"):
+        raise HTTPException(415, "File signature is not a PDF")
+    try:
+        doc, ver, count, duplicate, extraction = await ingest_pdf(
+            db, p.tenant_id, p.user_id, file.filename, data
+        )
+    except ValueError as exc:
+        await db.rollback()
+        raise HTTPException(422, str(exc)) from exc
+    except Exception:
+        await db.rollback()
+        raise
+    rid = request.state.request_id
+    await record(
+        db,
+        p,
+        "document.ingested" if not duplicate else "document.duplicate",
+        "document",
+        str(doc.id),
+        rid,
+        {"version": ver.version_no, "chunks": count, "sha256": ver.sha256},
+    )
+    await db.commit()
+    return {
+        "document_id": str(doc.id),
+        "version_id": str(ver.id),
+        "version": ver.version_no,
+        "title": doc.title,
+        "sha256": ver.sha256,
+        "pages": ver.page_count,
+        "chunks_created": count,
+        "duplicate": duplicate,
+        "extraction": extraction,
+    }
+
+
+@app.get("/v1/documents")
+async def list_documents(
+    p: Principal = Depends(current_principal), db: AsyncSession = Depends(get_db)
+):
+    rows = (
+        (
+            await db.execute(
+                select(Document)
+                .where(Document.tenant_id == p.tenant_id)
+                .order_by(desc(Document.created_at))
+            )
+        )
+        .scalars()
+        .all()
+    )
+    return [
+        {"id": str(x.id), "title": x.title, "created_at": x.created_at.isoformat()} for x in rows
+    ]
+
+
+@app.get("/v1/documents/{document_id}/versions")
+async def versions(
+    document_id: uuid.UUID,
+    p: Principal = Depends(current_principal),
+    db: AsyncSession = Depends(get_db),
+):
+    doc = await db.scalar(
+        select(Document).where(Document.id == document_id, Document.tenant_id == p.tenant_id)
+    )
+    if not doc:
+        raise HTTPException(404, "Document not found")
+    rows = (
+        (
+            await db.execute(
+                select(DocumentVersion)
+                .where(DocumentVersion.document_id == doc.id)
+                .order_by(DocumentVersion.version_no)
+            )
+        )
+        .scalars()
+        .all()
+    )
+    return [
+        {
+            "id": str(v.id),
+            "version": v.version_no,
+            "sha256": v.sha256,
+            "pages": v.page_count,
+            "created_at": v.created_at.isoformat(),
+        }
+        for v in rows
+    ]
+
+
+@app.get("/v1/documents/{document_id}/compare")
+async def compare_document_versions(
+    document_id: uuid.UUID,
+    from_version: int = Query(ge=1),
+    to_version: int = Query(ge=1),
+    p: Principal = Depends(current_principal),
+    db: AsyncSession = Depends(get_db),
+):
+    """Compare two versions of a tenant-owned document using extracted page chunks."""
+    if from_version == to_version:
+        raise HTTPException(422, "Choose two different document versions")
+    doc = await db.scalar(
+        select(Document).where(Document.id == document_id, Document.tenant_id == p.tenant_id)
+    )
+    if not doc:
+        raise HTTPException(404, "Document not found")
+    versions_by_no = (
+        (
+            await db.execute(
+                select(DocumentVersion).where(
+                    DocumentVersion.document_id == doc.id,
+                    DocumentVersion.tenant_id == p.tenant_id,
+                    DocumentVersion.version_no.in_([from_version, to_version]),
+                )
+            )
+        )
+        .scalars()
+        .all()
+    )
+    version_map = {v.version_no: v for v in versions_by_no}
+    if from_version not in version_map or to_version not in version_map:
+        raise HTTPException(404, "One or both document versions were not found")
+
+    async def version_text(version_id):
+        chunks = (
+            (
+                await db.execute(
+                    select(Chunk)
+                    .where(
+                        Chunk.document_id == doc.id,
+                        Chunk.version_id == version_id,
+                        Chunk.tenant_id == p.tenant_id,
+                    )
+                    .order_by(Chunk.page_start, Chunk.chunk_no)
+                )
+            )
+            .scalars()
+            .all()
+        )
+        return [(c.page_start, c.content) for c in chunks]
+
+    before = await version_text(version_map[from_version].id)
+    after = await version_text(version_map[to_version].id)
+    before_text = "\\n".join(text_value for _, text_value in before)
+    after_text = "\\n".join(text_value for _, text_value in after)
+    before_lines = [line.strip() for line in before_text.splitlines() if line.strip()]
+    after_lines = [line.strip() for line in after_text.splitlines() if line.strip()]
+    matcher = difflib.SequenceMatcher(a=before_lines, b=after_lines, autojunk=False)
+    changes = []
+    for tag, i1, i2, j1, j2 in matcher.get_opcodes():
+        if tag == "equal":
+            continue
+        old_text = " ".join(before_lines[i1:i2])[:1600]
+        new_text = " ".join(after_lines[j1:j2])[:1600]
+        old_page = before[min(i1, len(before) - 1)][0] if before else None
+        new_page = after[min(j1, len(after) - 1)][0] if after else None
+        changes.append(
+            {
+                "change_type": {"replace": "modified", "delete": "removed", "insert": "added"}[tag],
+                "from_page": old_page if tag in ("replace", "delete") else None,
+                "to_page": new_page if tag in ("replace", "insert") else None,
+                "before": old_text or None,
+                "after": new_text or None,
+            }
+        )
+    return {
+        "document_id": str(doc.id),
+        "document": doc.title,
+        "from_version": from_version,
+        "to_version": to_version,
+        "from_sha256": version_map[from_version].sha256,
+        "to_sha256": version_map[to_version].sha256,
+        "change_count": len(changes),
+        "changes": changes[:100],
+        "truncated": len(changes) > 100,
+        "method": "extracted_text_sequence_diff",
+        "limitations": [
+            "This is a text-level comparison, not a legal significance assessment.",
+            "PDF extraction and reflow can create apparent changes; review the original pages.",
+            "Scanned pages with no OCR text cannot be compared reliably.",
+        ],
+    }
+
+
+async def retrieve_chunks(db: AsyncSession, tenant_id: uuid.UUID, query: str, limit: int):
+    """Tenant-scoped lexical retrieval across bounded question facets.
+
+    This remains PostgreSQL full-text retrieval, not vector/semantic retrieval.
+    Facet retrieval improves coverage for multi-part questions without changing
+    tenant filters or claiming that a retrieval miss proves document-wide absence.
+    """
+    import re
+
+    query_facets = build_retrieval_queries(query)
+    merged = {}
+    for facet in query_facets:
+        terms = list(dict.fromkeys(re.findall(r"[A-Za-z0-9]+", facet.lower())))
+        if not terms:
+            continue
+        ts_query = " OR ".join(terms[:40])
+        stmt = text("""SELECT c.id,c.content,c.page_start,c.page_end,d.title,v.version_no,
+          ts_rank_cd(to_tsvector('english',c.content),
+                     websearch_to_tsquery('english',:q), 32) AS rank,
+          CASE WHEN length(:phrase) >= 5
+               AND position(lower(:phrase) in lower(c.content)) > 0
+               THEN 1 ELSE 0 END AS phrase_match
+          FROM document_chunks c
+          JOIN documents d ON d.id=c.document_id
+          JOIN document_versions v ON v.id=c.version_id
+          WHERE c.tenant_id=:tenant AND d.tenant_id=:tenant AND v.tenant_id=:tenant
+          AND to_tsvector('english',c.content) @@ websearch_to_tsquery('english',:q)
+          ORDER BY phrase_match DESC, rank DESC, c.page_start ASC, c.chunk_no ASC
+          LIMIT :lim""")
+        rows = (
+            (
+                await db.execute(
+                    stmt,
+                    {
+                        "q": ts_query,
+                        "phrase": facet[:200],
+                        "tenant": tenant_id,
+                        "lim": limit,
+                    },
+                )
+            )
+            .mappings()
+            .all()
+        )
+        for row in rows:
+            key = str(row["id"])
+            previous = merged.get(key)
+            score = (int(row["phrase_match"]), float(row["rank"]))
+            if previous is None or score > previous["_score"]:
+                merged[key] = {**dict(row), "_score": score}
+
+    ranked = sorted(
+        merged.values(),
+        key=lambda row: (
+            row["_score"][0],
+            row["_score"][1],
+            -int(row["page_start"]),
+        ),
+        reverse=True,
+    )
+    for row in ranked:
+        row.pop("_score", None)
+        row.pop("phrase_match", None)
+    return ranked[:limit]
+
+
+class SearchRequest(BaseModel):
+    query: str = Field(min_length=3, max_length=2000)
+    limit: int = Field(default=8, ge=1, le=20)
+
+
+@app.post("/v1/search")
+async def search(
+    body: SearchRequest,
+    p: Principal = Depends(current_principal),
+    db: AsyncSession = Depends(get_db),
+):
+    rows = await retrieve_chunks(db, p.tenant_id, body.query, body.limit)
+    return {
+        "query": body.query,
+        "results": [
+            {
+                "chunk_id": str(r["id"]),
+                "content": r["content"],
+                "page": r["page_start"],
+                "page_end": r["page_end"],
+                "title": r["title"],
+                "version": r["version_no"],
+                "score": float(r["rank"]),
+            }
+            for r in rows
+        ],
+        "retrieval_method": "postgres_full_text_lexical",
+        "semantic_vector_search": False,
+    }
+
+
+class AnswerRequest(BaseModel):
+    question: str = Field(min_length=5, max_length=4000)
+    limit: int = Field(default=6, ge=1, le=12)
+
+
+@app.post("/v1/answers")
+async def answer(
+    request: Request,
+    body: AnswerRequest,
+    p: Principal = Depends(current_principal),
+    db: AsyncSession = Depends(get_db),
+):
+    rows = await retrieve_chunks(db, p.tenant_id, body.question, body.limit)
+    evidence = [
+        {
+            "label": f"S{i + 1}",
+            "chunk_id": str(r["id"]),
+            "content": r["content"],
+            "page": r["page_start"],
+            "page_end": r["page_end"],
+            "title": r["title"],
+            "version": r["version_no"],
+        }
+        for i, r in enumerate(rows)
+    ]
+    result, model = (
+        await generate_answer(body.question, evidence)
+        if evidence
+        else (
+            "I could not find relevant indexed evidence in your workspace. Try searching with distinctive terms from the uploaded document.",
+            {"provider": "none", "model": "none"},
+        )
+    )
+    await record(
+        db,
+        p,
+        "answer.generated",
+        "answer",
+        str(uuid.uuid4()),
+        request.state.request_id,
+        {"evidence_count": len(evidence), "provider": model.get("provider")},
+    )
+    await db.commit()
+    return {
+        "answer": result,
+        "citations": [
+            {
+                "label": e["label"],
+                "document": e["title"],
+                "version": e["version"],
+                "page": e["page"],
+                "page_end": e["page_end"],
+                "chunk_id": e["chunk_id"],
+            }
+            for e in evidence
+        ],
+        "evidence_count": len(evidence),
+        "model": model,
+        "human_review_required": True,
+        "retrieval_method": "postgres_full_text_lexical",
+        "semantic_vector_search": False,
+        "citation_validation_scope": "label_and_structure_only; semantic support requires review",
+    }
+
+
+class ApprovalRequest(BaseModel):
+    rationale: str = Field(min_length=10, max_length=2000)
+
+
+@app.get("/v1/approvals")
+async def list_approvals(
+    limit: int = 50, p: Principal = Depends(current_principal), db: AsyncSession = Depends(get_db)
+):
+    rows = (
+        (
+            await db.execute(
+                select(Approval)
+                .where(Approval.tenant_id == p.tenant_id)
+                .order_by(desc(Approval.created_at))
+                .limit(min(max(limit, 1), 200))
+            )
+        )
+        .scalars()
+        .all()
+    )
+    return [
+        {
+            "id": str(a.id),
+            "decision": a.decision,
+            "rationale": a.rationale,
+            "created_at": a.created_at.isoformat(),
+        }
+        for a in rows
+    ]
+
+
+@app.post("/v1/approvals", status_code=201)
+async def create_approval(
+    body: ApprovalRequest,
+    p: Principal = Depends(current_principal),
+    db: AsyncSession = Depends(get_db),
+):
+    obj = Approval(tenant_id=p.tenant_id, requested_by=p.user_id, rationale=body.rationale)
+    db.add(obj)
+    await db.commit()
+    await db.refresh(obj)
+    await record(db, p, "approval.requested", "approval", str(obj.id), "approval-create")
+    await db.commit()
+    return {"id": str(obj.id), "decision": obj.decision}
+
+
+@app.post("/v1/approvals/{approval_id}/decision")
+async def decide(
+    approval_id: uuid.UUID,
+    decision: str,
+    p: Principal = Depends(require_roles("admin", "compliance_officer")),
+    db: AsyncSession = Depends(get_db),
+):
+    if decision not in ("approved", "rejected"):
+        raise HTTPException(422, "Decision must be approved or rejected")
+    obj = await db.scalar(
+        select(Approval)
+        .where(Approval.id == approval_id, Approval.tenant_id == p.tenant_id)
+        .with_for_update()
+    )
+    if not obj:
+        raise HTTPException(404, "Approval not found")
+    if obj.decision != "pending":
+        raise HTTPException(409, "Approval has already been decided")
+    from datetime import datetime, timezone
+
+    obj.decision = decision
+    obj.decided_by = p.user_id
+    obj.decided_at = datetime.now(timezone.utc)
+    await record(db, p, f"approval.{decision}", "approval", str(obj.id), "approval-decision")
+    await db.commit()
+    return {"id": str(obj.id), "decision": obj.decision}
+
+
+@app.get("/v1/audit-events")
+async def audit_events(
+    limit: int = 50,
+    p: Principal = Depends(require_roles("admin", "compliance_officer", "auditor")),
+    db: AsyncSession = Depends(get_db),
+):
+    rows = (
+        (
+            await db.execute(
+                select(AuditEvent)
+                .where(AuditEvent.tenant_id == p.tenant_id)
+                .order_by(desc(AuditEvent.occurred_at))
+                .limit(min(max(limit, 1), 200))
+            )
+        )
+        .scalars()
+        .all()
+    )
+    return [
+        {
+            "id": str(e.id),
+            "action": e.action,
+            "resource_type": e.resource_type,
+            "resource_id": e.resource_id,
+            "request_id": e.request_id,
+            "occurred_at": e.occurred_at.isoformat(),
+            "metadata": e.metadata_json,
+        }
+        for e in rows
+    ]
