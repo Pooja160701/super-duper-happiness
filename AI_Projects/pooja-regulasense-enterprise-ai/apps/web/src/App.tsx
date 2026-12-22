@@ -412,10 +412,10 @@ export default function App() {
     label: string;
     icon: any;
   }[] = [
-    { id: "overview", label: "Overview", icon: Activity },
-    { id: "knowledge", label: "Knowledge base", icon: FileText },
-    { id: "governance", label: "Governance & audit", icon: ShieldCheck }
-  ];
+      { id: "overview", label: "Overview", icon: Activity },
+      { id: "knowledge", label: "Knowledge base", icon: FileText },
+      { id: "governance", label: "Governance & audit", icon: ShieldCheck }
+    ];
 
   return (
     <div className="shell">
@@ -467,16 +467,16 @@ export default function App() {
               {page === "overview"
                 ? "Regulatory command center"
                 : page === "knowledge"
-                ? "Knowledge base"
-                : "Governance & audit"}
+                  ? "Knowledge base"
+                  : "Governance & audit"}
             </h1>
 
             <p>
               {page === "overview"
                 ? "Monitor knowledge. Find evidence. Make informed decisions."
                 : page === "knowledge"
-                ? "Manage source documents and search indexed regulatory evidence."
-                : "Review approval decisions and trace activity across your workspace."}
+                  ? "Manage source documents and search indexed regulatory evidence."
+                  : "Review approval decisions and trace activity across your workspace."}
             </p>
           </div>
 
@@ -566,6 +566,29 @@ export default function App() {
                 <div className="answer">
                   <h4>Research response</h4>
                   <p>{answer.answer}</p>
+                  {(answer.retrieval_method || answer.semantic_vector_search !== undefined) && (
+                    <div className="result-meta">
+                      <span>
+                        Retrieval:{" "}
+                        {answer.retrieval_method === "hybrid_rrf"
+                          ? "Hybrid (lexical + semantic)"
+                          : answer.retrieval_method || "Not reported"}
+                      </span>
+
+                      <span>
+                        Semantic search:{" "}
+                        {answer.semantic_vector_search === true
+                          ? "Active"
+                          : answer.semantic_vector_search === false
+                            ? "Inactive"
+                            : "Not reported"}
+                      </span>
+
+                      {answer.evidence_count !== undefined && (
+                        <span>Evidence passages: {answer.evidence_count}</span>
+                      )}
+                    </div>
+                  )}
 
                   {answer.citations?.length > 0 && (
                     <>

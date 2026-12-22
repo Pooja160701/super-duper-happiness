@@ -62,6 +62,17 @@ _RETRIEVAL_SYNONYMS = {
     "representatives": "employees officers agents consultants advisers counsel",
     "return and destruction": "return destroy destruction confidential information",
     "trade secret": "trade secrets strictly confidential duration",
+    "fundamental rights": "right to equality right to freedom right against exploitation freedom of religion cultural educational rights constitutional remedies articles 14 32",
+    "right to equality": "equality before law equal protection articles 14 15 16 17 18",
+    "right to freedom": "freedom of speech expression assembly association movement residence profession articles 19 20 21 22",
+    "right against exploitation": "prohibition human trafficking forced labour child labour articles 23 24",
+    "freedom of religion": "freedom of conscience practice profession propagation religion articles 25 26 27 28",
+    "cultural and educational rights": "minorities language script culture educational institutions articles 29 30",
+    "constitutional remedies": "supreme court writs habeas corpus mandamus prohibition quo warranto certiorari article 32",
+    "directive principles": "directive principles of state policy part iv articles 36 51",
+    "fundamental duties": "article 51a duties citizens part iva",
+    "preamble": "sovereign socialist secular democratic republic justice liberty equality fraternity",
+    "citizenship": "articles 5 6 7 8 9 10 11 commencement constitution parliament",
 }
 
 

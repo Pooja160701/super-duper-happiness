@@ -18,6 +18,9 @@ class Settings(BaseSettings):
     dev_auth_token: str = "local-dev-token-change-me"
     openai_api_key: str = ""
     openai_model: str = "gpt-4.1-mini"
+    openai_embedding_model: str = "text-embedding-3-small"
+    embedding_enabled: bool = True
+    retrieval_candidate_multiplier: int = Field(default=4, ge=2, le=10)
     openai_max_output_tokens: int = Field(default=1200, ge=100, le=4000)
     ai_request_budget_usd: float = Field(default=0.05, gt=0, le=5)
     upload_max_bytes: int = Field(default=25_000_000, ge=1024, le=100_000_000)

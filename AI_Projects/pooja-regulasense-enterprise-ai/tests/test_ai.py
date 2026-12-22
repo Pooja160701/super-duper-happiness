@@ -126,3 +126,30 @@ def test_retrieval_facets_cover_comma_separated_topics():
     assert "permitted disclosure" in joined
     assert "recipient responsibilities" in joined
     assert "remedies" in joined
+
+
+def test_constitution_facets_expand_fundamental_rights_categories():
+    queries = build_retrieval_queries(
+        "What are the Fundamental Rights under the Constitution of India?"
+    )
+    expanded = " ".join(queries).lower()
+    for phrase in (
+        "right to equality",
+        "right to freedom",
+        "right against exploitation",
+        "freedom of religion",
+        "cultural educational rights",
+        "constitutional remedies",
+    ):
+        assert phrase in expanded
+
+
+def test_constitution_facets_expand_fundamental_duties_and_directive_principles():
+    duties = " ".join(
+        build_retrieval_queries("Explain Fundamental Duties under Article 51A")
+    ).lower()
+    directives = " ".join(
+        build_retrieval_queries("Explain Directive Principles of State Policy")
+    ).lower()
+    assert "article 51a" in duties
+    assert "part iv" in directives

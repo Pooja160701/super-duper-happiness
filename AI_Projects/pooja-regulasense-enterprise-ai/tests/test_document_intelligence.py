@@ -15,7 +15,15 @@ def make_pdf(pages):
 
 
 def test_extract_pdf_preserves_page_numbers_and_text():
-    result = extract_pdf(make_pdf(["Confidentiality obligations and permitted use." * 4, "Return or destroy confidential materials." * 4]), use_docling=False)
+    result = extract_pdf(
+        make_pdf(
+            [
+                "Confidentiality obligations and permitted use." * 4,
+                "Return or destroy confidential materials." * 4,
+            ]
+        ),
+        use_docling=False,
+    )
     assert result.page_count == 2
     assert any(block.page == 1 for block in result.blocks)
     assert any(block.page == 2 for block in result.blocks)
@@ -31,7 +39,9 @@ def test_intelligent_chunks_preserve_table_as_table_block():
     blocks = [
         ExtractedBlock("1. Confidentiality", 1, "heading", "1. Confidentiality"),
         ExtractedBlock("The recipient must protect the information." * 5, 1),
-        ExtractedBlock("| Item | Period |\n| --- | --- |\n| Trade secret | While secret |", 2, "table"),
+        ExtractedBlock(
+            "| Item | Period |\n| --- | --- |\n| Trade secret | While secret |", 2, "table"
+        ),
         ExtractedBlock("Further explanation follows." * 10, 2),
     ]
     chunks = intelligent_chunks(blocks, max_chars=500, overlap=50)
@@ -52,3 +62,21 @@ def test_intelligent_chunks_split_oversized_blocks_without_losing_text():
     assert len(chunks) > 1
     assert all(len(item["content"]) <= 500 for item in chunks)
     assert "regulatory evidence" in " ".join(item["content"] for item in chunks)
+
+
+def test_heading_metadata_and_page_provenance_are_preserved():
+    chunks = intelligent_chunks(
+        [
+            ExtractedBlock(
+                "PART III — FUNDAMENTAL RIGHTS", 6, "heading", "PART III — FUNDAMENTAL RIGHTS"
+            ),
+            ExtractedBlock("Article 14. Equality before law.", 6),
+            ExtractedBlock("Article 15. Prohibition of discrimination.", 7),
+        ],
+        max_chars=500,
+        overlap=50,
+    )
+    assert chunks
+    assert chunks[0]["page_start"] == 6
+    assert chunks[0]["page_end"] == 7
+    assert "FUNDAMENTAL RIGHTS" in (chunks[0]["heading"] or "")

@@ -1,6 +1,9 @@
 import uuid
 import logging
 import difflib
+from fastapi import Response
+from starlette.concurrency import run_in_threadpool
+from .storage import get_object
 from contextlib import asynccontextmanager
 from fastapi import FastAPI, Depends, HTTPException, UploadFile, File, Request, Query
 from fastapi.middleware.cors import CORSMiddleware
@@ -27,6 +30,7 @@ from .audit import record
 from .ai import build_retrieval_queries, generate_answer
 
 logging.basicConfig(level=settings.log_level)
+logger = logging.getLogger(__name__)
 
 
 @asynccontextmanager
@@ -216,24 +220,72 @@ async def versions(
         (
             await db.execute(
                 select(DocumentVersion)
-                .where(DocumentVersion.document_id == doc.id)
+                .where(
+                    DocumentVersion.document_id == doc.id,
+                    DocumentVersion.tenant_id == p.tenant_id,
+                )
                 .order_by(DocumentVersion.version_no)
             )
         )
         .scalars()
         .all()
     )
+    version_ids = [v.id for v in rows]
+    chunk_rows = (
+        (
+            await db.execute(
+                select(Chunk.version_id, Chunk.metadata_json).where(
+                    Chunk.document_id == doc.id,
+                    Chunk.tenant_id == p.tenant_id,
+                    Chunk.version_id.in_(version_ids),
+                )
+            )
+        ).all()
+        if version_ids
+        else []
+    )
+    summaries: dict[uuid.UUID, dict] = {}
+    for version_id, metadata in chunk_rows:
+        summary = summaries.setdefault(
+            version_id, {"chunks": 0, "extractors": set(), "ocr_pages": set(), "table_chunks": 0}
+        )
+        metadata = metadata or {}
+        summary["chunks"] += 1
+        if metadata.get("extractor"):
+            summary["extractors"].add(metadata["extractor"])
+        summary["ocr_pages"].update(metadata.get("ocr_pages", []))
+        if metadata.get("contains_table"):
+            summary["table_chunks"] += 1
     return [
         {
             "id": str(v.id),
             "version": v.version_no,
             "sha256": v.sha256,
             "pages": v.page_count,
+            "original_filename": v.original_filename,
+            "chunks": summaries.get(v.id, {}).get("chunks", 0),
+            "extractors": sorted(summaries.get(v.id, {}).get("extractors", set())),
+            "ocr_pages": sorted(summaries.get(v.id, {}).get("ocr_pages", set())),
+            "table_chunks": summaries.get(v.id, {}).get("table_chunks", 0),
             "created_at": v.created_at.isoformat(),
         }
         for v in rows
     ]
 
+def _flatten_lines_with_pages(
+    chunks: list[tuple[int, str]],
+) -> tuple[list[str], list[int]]:
+    lines: list[str] = []
+    line_pages: list[int] = []
+
+    for page, text_value in chunks:
+        for line in text_value.splitlines():
+            line = line.strip()
+            if line:
+                lines.append(line)
+                line_pages.append(page)
+
+    return lines, line_pages
 
 @app.get("/v1/documents/{document_id}/compare")
 async def compare_document_versions(
@@ -288,10 +340,8 @@ async def compare_document_versions(
 
     before = await version_text(version_map[from_version].id)
     after = await version_text(version_map[to_version].id)
-    before_text = "\\n".join(text_value for _, text_value in before)
-    after_text = "\\n".join(text_value for _, text_value in after)
-    before_lines = [line.strip() for line in before_text.splitlines() if line.strip()]
-    after_lines = [line.strip() for line in after_text.splitlines() if line.strip()]
+    before_lines, before_line_pages = _flatten_lines_with_pages(before)
+    after_lines, after_line_pages = _flatten_lines_with_pages(after)
     matcher = difflib.SequenceMatcher(a=before_lines, b=after_lines, autojunk=False)
     changes = []
     for tag, i1, i2, j1, j2 in matcher.get_opcodes():
@@ -299,8 +349,17 @@ async def compare_document_versions(
             continue
         old_text = " ".join(before_lines[i1:i2])[:1600]
         new_text = " ".join(after_lines[j1:j2])[:1600]
-        old_page = before[min(i1, len(before) - 1)][0] if before else None
-        new_page = after[min(j1, len(after) - 1)][0] if after else None
+        old_page = (
+            before_line_pages[min(i1, len(before_line_pages) - 1)]
+            if before_line_pages and tag in ("replace", "delete")
+            else None
+        )
+
+        new_page = (
+            after_line_pages[min(j1, len(after_line_pages) - 1)]
+            if after_line_pages and tag in ("replace", "insert")
+            else None
+        )
         changes.append(
             {
                 "change_type": {"replace": "modified", "delete": "removed", "insert": "added"}[tag],
@@ -330,22 +389,24 @@ async def compare_document_versions(
 
 
 async def retrieve_chunks(db: AsyncSession, tenant_id: uuid.UUID, query: str, limit: int):
-    """Tenant-scoped lexical retrieval across bounded question facets.
+    """Tenant-scoped hybrid retrieval using reciprocal-rank fusion.
 
-    This remains PostgreSQL full-text retrieval, not vector/semantic retrieval.
-    Facet retrieval improves coverage for multi-part questions without changing
-    tenant filters or claiming that a retrieval miss proves document-wide absence.
+    Lexical retrieval always runs. Vector retrieval is added when embeddings and
+    the configured provider are available; failures degrade safely to lexical.
     """
     import re
+    from .embeddings import embed_query
 
-    query_facets = build_retrieval_queries(query)
-    merged = {}
-    for facet in query_facets:
+    facets = build_retrieval_queries(query)
+    candidate_limit = min(100, max(limit * settings.retrieval_candidate_multiplier, 20))
+    lexical: dict[str, dict] = {}
+    for facet in facets:
         terms = list(dict.fromkeys(re.findall(r"[A-Za-z0-9]+", facet.lower())))
         if not terms:
             continue
-        ts_query = " OR ".join(terms[:40])
-        stmt = text("""SELECT c.id,c.content,c.page_start,c.page_end,d.title,v.version_no,
+        ts_query = " OR ".join(terms[:50])
+        stmt = text("""SELECT c.id,c.content,c.page_start,c.page_end,c.chunk_no,
+          c.metadata AS chunk_metadata,d.title,v.version_no,
           ts_rank_cd(to_tsvector('english',c.content),
                      websearch_to_tsquery('english',:q), 32) AS rank,
           CASE WHEN length(:phrase) >= 5
@@ -366,32 +427,88 @@ async def retrieve_chunks(db: AsyncSession, tenant_id: uuid.UUID, query: str, li
                         "q": ts_query,
                         "phrase": facet[:200],
                         "tenant": tenant_id,
-                        "lim": limit,
+                        "lim": candidate_limit,
                     },
                 )
             )
             .mappings()
             .all()
         )
-        for row in rows:
+        for position, row in enumerate(rows, 1):
             key = str(row["id"])
-            previous = merged.get(key)
-            score = (int(row["phrase_match"]), float(row["rank"]))
-            if previous is None or score > previous["_score"]:
-                merged[key] = {**dict(row), "_score": score}
+            item = lexical.setdefault(key, dict(row))
+            item["lexical_rank"] = min(item.get("lexical_rank", position), position)
 
-    ranked = sorted(
-        merged.values(),
-        key=lambda row: (
-            row["_score"][0],
-            row["_score"][1],
-            -int(row["page_start"]),
-        ),
-        reverse=True,
-    )
-    for row in ranked:
-        row.pop("_score", None)
-        row.pop("phrase_match", None)
+    vector: dict[str, dict] = {}
+    query_vector = await embed_query(query)
+    if query_vector:
+        vector_stmt = text("""SELECT c.id,c.content,c.page_start,c.page_end,c.chunk_no,
+          c.metadata AS chunk_metadata,d.title,v.version_no,
+          (c.embedding <=> CAST(:embedding AS vector)) AS distance
+          FROM document_chunks c
+          JOIN documents d ON d.id=c.document_id
+          JOIN document_versions v ON v.id=c.version_id
+          WHERE c.tenant_id=:tenant AND d.tenant_id=:tenant AND v.tenant_id=:tenant
+            AND c.embedding IS NOT NULL
+          ORDER BY c.embedding <=> CAST(:embedding AS vector)
+          LIMIT :lim""")
+        try:
+            rows = (
+                (
+                    await db.execute(
+                        vector_stmt,
+                        {
+                            "embedding": "[" + ",".join(str(float(x)) for x in query_vector) + "]",
+                            "tenant": tenant_id,
+                            "lim": candidate_limit,
+                        },
+                    )
+                )
+                .mappings()
+                .all()
+            )
+            vector = {
+                str(row["id"]): {**dict(row), "vector_rank": index}
+                for index, row in enumerate(rows, 1)
+            }
+        except Exception as exc:
+            logger.warning("Vector retrieval unavailable; lexical fallback: %s", type(exc).__name__)
+
+    # Reciprocal-rank fusion is robust to incomparable lexical and cosine scores.
+    merged: dict[str, dict] = {}
+    for key in set(lexical) | set(vector):
+        item = {**lexical.get(key, {}), **vector.get(key, {})}
+        if key in lexical:
+            item.update({k: v for k, v in lexical[key].items() if k not in item or item[k] is None})
+        score = 0.0
+        if key in lexical:
+            score += 1.0 / (60 + lexical[key]["lexical_rank"])
+        if key in vector:
+            score += 1.0 / (60 + vector[key]["vector_rank"])
+        item["retrieval_score"] = score
+        item["rank"] = float(lexical.get(key, {}).get("rank", 0.0))
+        item["retrieval_sources"] = [
+            source
+            for source, collection in (("lexical", lexical), ("vector", vector))
+            if key in collection
+        ]
+        merged[key] = item
+    # Lightweight second-stage reranking: reward query-term coverage and structural
+    # matches (headings/tables) without adding another hosted model dependency.
+    query_terms = set(re.findall(r"[a-z0-9]+", query.lower()))
+    for item in merged.values():
+        content = str(item.get("content", "")).lower()
+        matched = sum(1 for term in query_terms if len(term) > 2 and term in content)
+        coverage = matched / max(1, len([term for term in query_terms if len(term) > 2]))
+        metadata = item.get("chunk_metadata") or {}
+        structural_bonus = 0.015 if metadata.get("heading") else 0.0
+        if metadata.get("contains_table") and any(
+            t in query.lower() for t in ("table", "total", "amount", "rate", "financial")
+        ):
+            structural_bonus += 0.02
+        item["facet_term_coverage"] = round(coverage, 4)
+        item["rerank_score"] = item["retrieval_score"] + (coverage * 0.03) + structural_bonus
+    ranked = sorted(merged.values(), key=lambda row: row["rerank_score"], reverse=True)
     return ranked[:limit]
 
 
@@ -417,12 +534,18 @@ async def search(
                 "page_end": r["page_end"],
                 "title": r["title"],
                 "version": r["version_no"],
-                "score": float(r["rank"]),
+                "score": float(r.get("retrieval_score", r["rank"])),
+                "lexical_score": float(r.get("rank", 0.0)),
+                "retrieval_sources": r.get("retrieval_sources", ["lexical"]),
+                "metadata": r.get("chunk_metadata") or {},
+                "facet_term_coverage": r.get("facet_term_coverage", 0.0),
             }
             for r in rows
         ],
-        "retrieval_method": "postgres_full_text_lexical",
-        "semantic_vector_search": False,
+        "retrieval_method": "hybrid_rrf"
+        if any("vector" in r.get("retrieval_sources", []) for r in rows)
+        else "postgres_full_text_lexical_fallback",
+        "semantic_vector_search": any("vector" in r.get("retrieval_sources", []) for r in rows),
     }
 
 
@@ -448,6 +571,8 @@ async def answer(
             "page_end": r["page_end"],
             "title": r["title"],
             "version": r["version_no"],
+            "retrieval_sources": r.get("retrieval_sources", ["lexical"]),
+            "metadata": r.get("chunk_metadata") or {},
         }
         for i, r in enumerate(rows)
     ]
@@ -466,7 +591,13 @@ async def answer(
         "answer",
         str(uuid.uuid4()),
         request.state.request_id,
-        {"evidence_count": len(evidence), "provider": model.get("provider")},
+        {
+            "evidence_count": len(evidence),
+            "provider": model.get("provider"),
+            "retrieval_mode": "hybrid"
+            if any("vector" in r.get("retrieval_sources", []) for r in rows)
+            else "lexical_fallback",
+        },
     )
     await db.commit()
     return {
@@ -479,14 +610,18 @@ async def answer(
                 "page": e["page"],
                 "page_end": e["page_end"],
                 "chunk_id": e["chunk_id"],
+                "retrieval_sources": e.get("retrieval_sources", ["lexical"]),
+                "metadata": e.get("metadata", {}),
             }
             for e in evidence
         ],
         "evidence_count": len(evidence),
         "model": model,
         "human_review_required": True,
-        "retrieval_method": "postgres_full_text_lexical",
-        "semantic_vector_search": False,
+        "retrieval_method": "hybrid_rrf"
+        if any("vector" in r.get("retrieval_sources", []) for r in rows)
+        else "postgres_full_text_lexical_fallback",
+        "semantic_vector_search": any("vector" in r.get("retrieval_sources", []) for r in rows),
         "citation_validation_scope": "label_and_structure_only; semantic support requires review",
     }
 
@@ -595,3 +730,81 @@ async def audit_events(
         }
         for e in rows
     ]
+
+
+@app.get("/v1/documents/{document_id}/content")
+async def document_content(
+    document_id: uuid.UUID,
+    version_id: uuid.UUID | None = None,
+    download: bool = False,
+    db: AsyncSession = Depends(get_db),
+    p: Principal = Depends(current_principal),
+):
+    # Verify that the document belongs to the authenticated tenant.
+    document = await db.scalar(
+        select(Document).where(
+            Document.id == document_id,
+            Document.tenant_id == p.tenant_id,
+        )
+    )
+
+    if not document:
+        raise HTTPException(status_code=404, detail="Document not found")
+
+    # Retrieve the requested version, or the latest version.
+    query = select(DocumentVersion).where(
+        DocumentVersion.document_id == document_id,
+        DocumentVersion.tenant_id == p.tenant_id,
+    )
+
+    if version_id:
+        query = query.where(DocumentVersion.id == version_id)
+    else:
+        query = query.order_by(DocumentVersion.version_no.desc())
+
+    version = await db.scalar(query)
+
+    if not version:
+        raise HTTPException(status_code=404, detail="Document version not found")
+
+    # Retrieve the private object from storage.
+    try:
+        payload = await run_in_threadpool(get_object, version.object_key)
+    except Exception:
+        logger.exception("Failed to retrieve document content")
+        raise HTTPException(
+            status_code=502,
+            detail="Unable to retrieve document from storage",
+        )
+
+    # Record the access event.
+    db.add(
+        AuditEvent(
+            tenant_id=p.tenant_id,
+            actor_id=p.user_id,
+            action="document.viewed",
+            resource_type="document",
+            resource_id=str(document.id),
+            request_id=str(uuid.uuid4()),
+            metadata_json={
+                "version_id": str(version.id),
+                "version_no": version.version_no,
+            },
+        )
+    )
+    await db.commit()
+
+    from urllib.parse import quote
+
+    # RFC 5987 filename encoding prevents CR/LF and quote injection in headers.
+    safe_name = document.title.replace("\r", "").replace("\n", "").replace('"', "'")
+    disposition = "attachment" if download else "inline"
+    return Response(
+        content=payload,
+        media_type="application/pdf",
+        headers={
+            "Content-Disposition": f"{disposition}; filename*=UTF-8''{quote(safe_name)}",
+            "Cache-Control": "private, no-store",
+            "X-Content-Type-Options": "nosniff",
+        },
+    )
