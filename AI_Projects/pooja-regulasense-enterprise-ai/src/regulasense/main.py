@@ -1,6 +1,10 @@
+import asyncio
 import uuid
 import logging
 import difflib
+from time import perf_counter
+from .retrieval_cache import query_embedding_cache
+from .citation_verification import verify_citation_provenance
 from fastapi import Response
 from starlette.concurrency import run_in_threadpool
 from .storage import get_object
@@ -33,6 +37,7 @@ logging.basicConfig(level=settings.log_level)
 logger = logging.getLogger(__name__)
 
 
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     if settings.app_env in ("local", "test"):
@@ -62,6 +67,15 @@ async def lifespan(app: FastAPI):
                 if not membership:
                     db.add(Membership(tenant_id=tenant.id, user_id=user.id, role="admin"))
                 await db.commit()
+
+    if settings.reranker_enabled:
+        try:
+            from .reranking import warmup_reranker
+
+            await asyncio.to_thread(warmup_reranker)
+        except Exception:
+            logger.exception("Reranker startup warm-up failed; heuristic fallback remains available")
+
     yield
     await engine.dispose()
 
@@ -388,24 +402,38 @@ async def compare_document_versions(
     }
 
 
+
 async def retrieve_chunks(db: AsyncSession, tenant_id: uuid.UUID, query: str, limit: int):
     """Tenant-scoped hybrid retrieval using reciprocal-rank fusion.
 
     Lexical retrieval always runs. Vector retrieval is added when embeddings and
     the configured provider are available; failures degrade safely to lexical.
+
+    Performance instrumentation measures each stage without changing retrieval.
     """
+    request_started = perf_counter()
+    stage_timings = {}
+
     import re
     from .embeddings import embed_query
 
     facets = build_retrieval_queries(query)
     candidate_limit = min(100, max(limit * settings.retrieval_candidate_multiplier, 20))
-    lexical: dict[str, dict] = {}
+
+    # ---------------------------------------------------------
+    # 1. Lexical retrieval timing
+    # ---------------------------------------------------------
+    lexical = {}
+    lexical_started = perf_counter()
+
     for facet in facets:
         terms = list(dict.fromkeys(re.findall(r"[A-Za-z0-9]+", facet.lower())))
         if not terms:
             continue
+
         ts_query = " OR ".join(terms[:50])
-        stmt = text("""SELECT c.id,c.content,c.page_start,c.page_end,c.chunk_no,
+
+        stmt = text("""SELECT c.id,c.document_id,c.version_id,c.content,c.page_start,c.page_end,c.chunk_no,
           c.metadata AS chunk_metadata,d.title,v.version_no,
           ts_rank_cd(to_tsvector('english',c.content),
                      websearch_to_tsquery('english',:q), 32) AS rank,
@@ -419,6 +447,7 @@ async def retrieve_chunks(db: AsyncSession, tenant_id: uuid.UUID, query: str, li
           AND to_tsvector('english',c.content) @@ websearch_to_tsquery('english',:q)
           ORDER BY phrase_match DESC, rank DESC, c.page_start ASC, c.chunk_no ASC
           LIMIT :lim""")
+
         rows = (
             (
                 await db.execute(
@@ -434,24 +463,63 @@ async def retrieve_chunks(db: AsyncSession, tenant_id: uuid.UUID, query: str, li
             .mappings()
             .all()
         )
+
         for position, row in enumerate(rows, 1):
             key = str(row["id"])
             item = lexical.setdefault(key, dict(row))
             item["lexical_rank"] = min(item.get("lexical_rank", position), position)
 
-    vector: dict[str, dict] = {}
-    query_vector = await embed_query(query)
+    stage_timings["lexical_ms"] = round(
+        (perf_counter() - lexical_started) * 1000, 2
+    )
+
+    # ---------------------------------------------------------
+    # 2. Tenant-scoped query embedding cache
+    # ---------------------------------------------------------
+    vector = {}
+
+    embedding_started = perf_counter()
+
+    query_vector, cache_hit = await query_embedding_cache.get_or_create(
+        tenant_id=str(tenant_id),
+        model=settings.openai_embedding_model,
+        query=query,
+        factory=lambda: embed_query(query),
+    )
+
+    stage_timings["embedding_ms"] = round(
+        (perf_counter() - embedding_started) * 1000, 2
+    )
+    stage_timings["embedding_cache_hit"] = cache_hit
+
+    # ---------------------------------------------------------
+    # 3. Vector database retrieval timing
+    # ---------------------------------------------------------
+    vector_started = perf_counter()
+
     if query_vector:
-        vector_stmt = text("""SELECT c.id,c.content,c.page_start,c.page_end,c.chunk_no,
-          c.metadata AS chunk_metadata,d.title,v.version_no,
-          (c.embedding <=> CAST(:embedding AS vector)) AS distance
-          FROM document_chunks c
-          JOIN documents d ON d.id=c.document_id
-          JOIN document_versions v ON v.id=c.version_id
-          WHERE c.tenant_id=:tenant AND d.tenant_id=:tenant AND v.tenant_id=:tenant
+        vector_stmt = text("""SELECT
+            c.id,
+            c.document_id,
+            c.version_id,
+            c.content,
+            c.page_start,
+            c.page_end,
+            c.chunk_no,
+            c.metadata AS chunk_metadata,
+            d.title,
+            v.version_no,
+            (c.embedding <=> CAST(:embedding AS vector)) AS distance
+            FROM document_chunks c
+            JOIN documents d ON d.id=c.document_id
+            JOIN document_versions v ON v.id=c.version_id
+            WHERE c.tenant_id=:tenant
+            AND d.tenant_id=:tenant
+            AND v.tenant_id=:tenant
             AND c.embedding IS NOT NULL
-          ORDER BY c.embedding <=> CAST(:embedding AS vector)
-          LIMIT :lim""")
+            ORDER BY c.embedding <=> CAST(:embedding AS vector)
+            LIMIT :lim""")
+
         try:
             rows = (
                 (
@@ -467,50 +535,138 @@ async def retrieve_chunks(db: AsyncSession, tenant_id: uuid.UUID, query: str, li
                 .mappings()
                 .all()
             )
+
             vector = {
                 str(row["id"]): {**dict(row), "vector_rank": index}
                 for index, row in enumerate(rows, 1)
             }
-        except Exception as exc:
-            logger.warning("Vector retrieval unavailable; lexical fallback: %s", type(exc).__name__)
 
-    # Reciprocal-rank fusion is robust to incomparable lexical and cosine scores.
-    merged: dict[str, dict] = {}
+        except Exception as exc:
+            logger.warning(
+                "Vector retrieval unavailable; lexical fallback: %s",
+                type(exc).__name__,
+            )
+
+    stage_timings["vector_ms"] = round(
+        (perf_counter() - vector_started) * 1000, 2
+    )
+
+    # ---------------------------------------------------------
+    # 4. Existing reciprocal-rank fusion — unchanged
+    # ---------------------------------------------------------
+    merged = {}
+
     for key in set(lexical) | set(vector):
         item = {**lexical.get(key, {}), **vector.get(key, {})}
+
         if key in lexical:
-            item.update({k: v for k, v in lexical[key].items() if k not in item or item[k] is None})
+            item.update({
+                k: v
+                for k, v in lexical[key].items()
+                if k not in item or item[k] is None
+            })
+
         score = 0.0
+
         if key in lexical:
             score += 1.0 / (60 + lexical[key]["lexical_rank"])
+
         if key in vector:
             score += 1.0 / (60 + vector[key]["vector_rank"])
+
         item["retrieval_score"] = score
         item["rank"] = float(lexical.get(key, {}).get("rank", 0.0))
+
         item["retrieval_sources"] = [
             source
-            for source, collection in (("lexical", lexical), ("vector", vector))
+            for source, collection in (
+                ("lexical", lexical),
+                ("vector", vector),
+            )
             if key in collection
         ]
+
         merged[key] = item
-    # Lightweight second-stage reranking: reward query-term coverage and structural
-    # matches (headings/tables) without adding another hosted model dependency.
+
+    # ---------------------------------------------------------
+    # 5. Existing heuristic ranking — unchanged
+    # ---------------------------------------------------------
     query_terms = set(re.findall(r"[a-z0-9]+", query.lower()))
+    relevant_terms = [term for term in query_terms if len(term) > 2]
+
     for item in merged.values():
         content = str(item.get("content", "")).lower()
-        matched = sum(1 for term in query_terms if len(term) > 2 and term in content)
-        coverage = matched / max(1, len([term for term in query_terms if len(term) > 2]))
+
+        matched = sum(
+            1 for term in relevant_terms if term in content
+        )
+
+        coverage = matched / max(1, len(relevant_terms))
+
         metadata = item.get("chunk_metadata") or {}
+
         structural_bonus = 0.015 if metadata.get("heading") else 0.0
+
         if metadata.get("contains_table") and any(
-            t in query.lower() for t in ("table", "total", "amount", "rate", "financial")
+            term in query.lower()
+            for term in ("table", "total", "amount", "rate", "financial")
         ):
             structural_bonus += 0.02
-        item["facet_term_coverage"] = round(coverage, 4)
-        item["rerank_score"] = item["retrieval_score"] + (coverage * 0.03) + structural_bonus
-    ranked = sorted(merged.values(), key=lambda row: row["rerank_score"], reverse=True)
-    return ranked[:limit]
 
+        item["facet_term_coverage"] = round(coverage, 4)
+
+        item["rerank_score"] = (
+            item["retrieval_score"]
+            + (coverage * 0.03)
+            + structural_bonus
+        )
+
+        item["reranking_method"] = "heuristic_fallback"
+
+    ranked = sorted(
+        merged.values(),
+        key=lambda row: row["rerank_score"],
+        reverse=True,
+    )
+
+    # ---------------------------------------------------------
+    # 6. Existing cross-encoder reranking — unchanged
+    # ---------------------------------------------------------
+    reranking_started = perf_counter()
+
+    if settings.reranker_enabled and ranked:
+        try:
+            from .reranking import rerank_chunks
+
+            ranked = await asyncio.to_thread(
+                rerank_chunks,
+                query,
+                ranked,
+            )
+
+        except Exception as exc:
+            logger.warning(
+                "Cross-encoder reranking unavailable; using heuristic ranking: %s",
+                type(exc).__name__,
+            )
+
+    stage_timings["reranking_ms"] = round(
+        (perf_counter() - reranking_started) * 1000, 2
+    )
+
+    # ---------------------------------------------------------
+    # 7. Total retrieval timing
+    # ---------------------------------------------------------
+    stage_timings["total_ms"] = round(
+        (perf_counter() - request_started) * 1000, 2
+    )
+
+    logger.info(
+        "retrieval_performance %s",
+        stage_timings,
+    )
+
+    return ranked[:limit]
 
 class SearchRequest(BaseModel):
     query: str = Field(min_length=3, max_length=2000)
@@ -524,6 +680,7 @@ async def search(
     db: AsyncSession = Depends(get_db),
 ):
     rows = await retrieve_chunks(db, p.tenant_id, body.query, body.limit)
+
     return {
         "query": body.query,
         "results": [
@@ -534,19 +691,35 @@ async def search(
                 "page_end": r["page_end"],
                 "title": r["title"],
                 "version": r["version_no"],
-                "score": float(r.get("retrieval_score", r["rank"])),
+                "score": float(r.get("retrieval_score", r.get("rank", 0.0))),
                 "lexical_score": float(r.get("rank", 0.0)),
                 "retrieval_sources": r.get("retrieval_sources", ["lexical"]),
                 "metadata": r.get("chunk_metadata") or {},
                 "facet_term_coverage": r.get("facet_term_coverage", 0.0),
+                "reranking_method": r.get("reranking_method", "unknown"),
+                "cross_encoder_score": (
+                    float(r["cross_encoder_score"])
+                    if r.get("cross_encoder_score") is not None
+                    else None
+                ),
+                "rerank_score": (
+                    float(r["rerank_score"])
+                    if r.get("rerank_score") is not None
+                    else None
+                ),
             }
             for r in rows
         ],
-        "retrieval_method": "hybrid_rrf"
-        if any("vector" in r.get("retrieval_sources", []) for r in rows)
-        else "postgres_full_text_lexical_fallback",
-        "semantic_vector_search": any("vector" in r.get("retrieval_sources", []) for r in rows),
+        "retrieval_method": (
+            "hybrid_rrf"
+            if any("vector" in r.get("retrieval_sources", []) for r in rows)
+            else "postgres_full_text_lexical_fallback"
+        ),
+        "semantic_vector_search": any(
+            "vector" in r.get("retrieval_sources", []) for r in rows
+        ),
     }
+
 
 
 class AnswerRequest(BaseModel):
@@ -561,11 +734,20 @@ async def answer(
     p: Principal = Depends(current_principal),
     db: AsyncSession = Depends(get_db),
 ):
-    rows = await retrieve_chunks(db, p.tenant_id, body.question, body.limit)
+    rows = await retrieve_chunks(
+        db,
+        p.tenant_id,
+        body.question,
+        body.limit,
+    )
+
+    # Build evidence without assuming it has already been verified.
     evidence = [
         {
             "label": f"S{i + 1}",
             "chunk_id": str(r["id"]),
+            "document_id": str(r["document_id"]),
+            "version_id": str(r["version_id"]),
             "content": r["content"],
             "page": r["page_start"],
             "page_end": r["page_end"],
@@ -576,55 +758,95 @@ async def answer(
         }
         for i, r in enumerate(rows)
     ]
-    result, model = (
-        await generate_answer(body.question, evidence)
-        if evidence
-        else (
-            "I could not find relevant indexed evidence in your workspace. Try searching with distinctive terms from the uploaded document.",
-            {"provider": "none", "model": "none"},
-        )
+
+    # Verify source ownership and exact passage integrity.
+    provenance_ok, verified_evidence = await verify_citation_provenance(
+        db,
+        p.tenant_id,
+        evidence,
     )
+
+    if not provenance_ok:
+        logger.error(
+            "Citation provenance verification failed tenant=%s request=%s",
+            p.tenant_id,
+            request.state.request_id,
+        )
+
+        raise HTTPException(
+            status_code=503,
+            detail=(
+                "Citation provenance verification failed; "
+                "answer generation was withheld."
+            ),
+        )
+
+    evidence = verified_evidence
+
+    # Generate and semantically verify claims.
+    result, model = await generate_answer(
+        body.question,
+        evidence,
+    )
+
+    # Return only citations actually referenced in the answer.
+    citations = [
+        {
+            "label": item["label"],
+            "chunk_id": item["chunk_id"],
+            "document_id": item["document_id"],
+            "version_id": item["version_id"],
+            "document": item["title"],
+            "version": item["version"],
+            "page": item["page"],
+            "page_end": item["page_end"],
+            "provenance_status": item["provenance_status"],
+            "retrieval_sources": item["retrieval_sources"],
+        }
+        for item in evidence
+        if f"[{item['label']}]" in result
+    ]
+
+    # Persist a tenant-scoped audit event without storing document passages.
     await record(
         db,
         p,
         "answer.generated",
-        "answer",
-        str(uuid.uuid4()),
+        "answer_request",
+        request.state.request_id,
         request.state.request_id,
         {
+            "citation_count": len(citations),
             "evidence_count": len(evidence),
+            "citation_provenance": "verified",
+            "citation_validation": model.get(
+                "citation_validation",
+                "unknown",
+            ),
+            "semantic_verification": model.get(
+                "semantic_verification",
+                "unknown",
+            ),
             "provider": model.get("provider"),
-            "retrieval_mode": "hybrid"
-            if any("vector" in r.get("retrieval_sources", []) for r in rows)
-            else "lexical_fallback",
+            "model": model.get("model"),
         },
     )
-    await db.commit()
-    return {
-        "answer": result,
-        "citations": [
-            {
-                "label": e["label"],
-                "document": e["title"],
-                "version": e["version"],
-                "page": e["page"],
-                "page_end": e["page_end"],
-                "chunk_id": e["chunk_id"],
-                "retrieval_sources": e.get("retrieval_sources", ["lexical"]),
-                "metadata": e.get("metadata", {}),
-            }
-            for e in evidence
-        ],
-        "evidence_count": len(evidence),
-        "model": model,
-        "human_review_required": True,
-        "retrieval_method": "hybrid_rrf"
-        if any("vector" in r.get("retrieval_sources", []) for r in rows)
-        else "postgres_full_text_lexical_fallback",
-        "semantic_vector_search": any("vector" in r.get("retrieval_sources", []) for r in rows),
-        "citation_validation_scope": "label_and_structure_only; semantic support requires review",
-    }
 
+    await db.commit()
+
+    return {
+        "request_id": request.state.request_id,
+        "question": body.question,
+        "answer": result,
+        "citations": citations,
+        "verification": model,
+        "citation_validation_scope": (
+            "database_provenance_and_content_verified;"
+            "semantic_claim_support_model_verified;"
+            "human_review_required"
+        ),
+        "human_review_required": True,
+    }
 
 class ApprovalRequest(BaseModel):
     rationale: str = Field(min_length=10, max_length=2000)

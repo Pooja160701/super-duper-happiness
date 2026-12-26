@@ -1,0 +1,271 @@
+{
+  "benchmark": "RegulaSense Phase 3 Read-only Hardening Baseline",
+  "created_at": "2026-12-26T07:24:32.062277+00:00",
+  "api_url": "http://localhost:8000",
+  "dataset": "experiments\\datasets\\phase2_golden_questions.jsonl",
+  "question_count": 6,
+  "repeats_per_question": 3,
+  "relevance_definition": "Proxy relevance: expected document, expected page overlap, and at least one required phrase. Not human-judged ground truth.",
+  "latency": {
+    "first_request": {
+      "count": 6,
+      "min_ms": 1607.161,
+      "mean_ms": 3226.113,
+      "median_ms": 2407.938,
+      "p50_ms": 2387.879,
+      "p95_ms": 7895.605,
+      "p99_ms": 7895.605,
+      "max_ms": 7895.605
+    },
+    "repeated_request": {
+      "count": 18,
+      "min_ms": 1069.756,
+      "mean_ms": 1345.153,
+      "median_ms": 1243.575,
+      "p50_ms": 1233.543,
+      "p95_ms": 2060.019,
+      "p99_ms": 2060.019,
+      "max_ms": 2060.019
+    }
+  },
+  "reranker": {
+    "cross_encoder_results": 60,
+    "total_results": 60
+  },
+  "queries": [
+    {
+      "id": "constitution_preamble_01",
+      "question": "What does the Preamble say about the nature of India and its objectives?",
+      "first_request_ms": 7895.605,
+      "repeated_request_ms": [
+        1998.103,
+        1638.763,
+        1069.756
+      ],
+      "retrieval_method": "hybrid_rrf",
+      "semantic_vector_search": true,
+      "reranking_methods": {
+        "flashrank_cross_encoder": 10
+      },
+      "result_count": 10,
+      "metrics": {
+        "3": {
+          "precision_proxy": 0.3333,
+          "page_hit": true,
+          "evidence_coverage": 0.6667
+        },
+        "5": {
+          "precision_proxy": 0.2,
+          "page_hit": true,
+          "evidence_coverage": 0.6667
+        },
+        "8": {
+          "precision_proxy": 0.125,
+          "page_hit": true,
+          "evidence_coverage": 0.6667
+        },
+        "10": {
+          "precision_proxy": 0.1,
+          "page_hit": true,
+          "evidence_coverage": 0.6667
+        },
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "constitution_rights_01",
+      "question": "What are the six categories of Fundamental Rights under Part III?",
+      "first_request_ms": 2387.879,
+      "repeated_request_ms": [
+        1489.957,
+        1233.543,
+        1464.75
+      ],
+      "retrieval_method": "hybrid_rrf",
+      "semantic_vector_search": true,
+      "reranking_methods": {
+        "flashrank_cross_encoder": 10
+      },
+      "result_count": 10,
+      "metrics": {
+        "3": {
+          "precision_proxy": 0.3333,
+          "page_hit": true,
+          "evidence_coverage": 0.1667
+        },
+        "5": {
+          "precision_proxy": 0.4,
+          "page_hit": true,
+          "evidence_coverage": 0.5
+        },
+        "8": {
+          "precision_proxy": 0.375,
+          "page_hit": true,
+          "evidence_coverage": 0.6667
+        },
+        "10": {
+          "precision_proxy": 0.3,
+          "page_hit": true,
+          "evidence_coverage": 0.6667
+        },
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "constitution_duties_01",
+      "question": "What are the Fundamental Duties under Article 51A?",
+      "first_request_ms": 1607.161,
+      "repeated_request_ms": [
+        1253.607,
+        1126.418,
+        1312.815
+      ],
+      "retrieval_method": "hybrid_rrf",
+      "semantic_vector_search": true,
+      "reranking_methods": {
+        "flashrank_cross_encoder": 10
+      },
+      "result_count": 10,
+      "metrics": {
+        "3": {
+          "precision_proxy": 0.3333,
+          "page_hit": true,
+          "evidence_coverage": 0.5
+        },
+        "5": {
+          "precision_proxy": 0.2,
+          "page_hit": true,
+          "evidence_coverage": 0.5
+        },
+        "8": {
+          "precision_proxy": 0.125,
+          "page_hit": true,
+          "evidence_coverage": 0.5
+        },
+        "10": {
+          "precision_proxy": 0.1,
+          "page_hit": true,
+          "evidence_coverage": 0.5
+        },
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "constitution_citizenship_01",
+      "question": "What are the constitutional provisions governing citizenship at commencement?",
+      "first_request_ms": 1775.561,
+      "repeated_request_ms": [
+        1268.245,
+        1155.205,
+        2060.019
+      ],
+      "retrieval_method": "hybrid_rrf",
+      "semantic_vector_search": true,
+      "reranking_methods": {
+        "flashrank_cross_encoder": 10
+      },
+      "result_count": 10,
+      "metrics": {
+        "3": {
+          "precision_proxy": 0.6667,
+          "page_hit": true,
+          "evidence_coverage": 0.4286
+        },
+        "5": {
+          "precision_proxy": 0.4,
+          "page_hit": true,
+          "evidence_coverage": 0.4286
+        },
+        "8": {
+          "precision_proxy": 0.25,
+          "page_hit": true,
+          "evidence_coverage": 0.4286
+        },
+        "10": {
+          "precision_proxy": 0.2,
+          "page_hit": true,
+          "evidence_coverage": 0.4286
+        },
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "epa_ocr_01",
+      "question": "Summarize the letter's purpose, recipient and requested action.",
+      "first_request_ms": 2427.996,
+      "repeated_request_ms": [
+        1473.373,
+        1100.406,
+        1144.684
+      ],
+      "retrieval_method": "hybrid_rrf",
+      "semantic_vector_search": true,
+      "reranking_methods": {
+        "flashrank_cross_encoder": 10
+      },
+      "result_count": 10,
+      "metrics": {
+        "3": {
+          "precision_proxy": 0.0,
+          "page_hit": true,
+          "evidence_coverage": 0.0
+        },
+        "5": {
+          "precision_proxy": 0.0,
+          "page_hit": true,
+          "evidence_coverage": 0.0
+        },
+        "8": {
+          "precision_proxy": 0.0,
+          "page_hit": true,
+          "evidence_coverage": 0.0
+        },
+        "10": {
+          "precision_proxy": 0.0,
+          "page_hit": true,
+          "evidence_coverage": 0.0
+        },
+        "mrr": 0.0
+      }
+    },
+    {
+      "id": "tables_01",
+      "question": "Find the table containing the financial statement totals and preserve row and column relationships.",
+      "first_request_ms": 3262.477,
+      "repeated_request_ms": [
+        1172.83,
+        1122.481,
+        1127.8
+      ],
+      "retrieval_method": "hybrid_rrf",
+      "semantic_vector_search": true,
+      "reranking_methods": {
+        "flashrank_cross_encoder": 10
+      },
+      "result_count": 10,
+      "metrics": {
+        "3": {
+          "precision_proxy": 0.3333,
+          "page_hit": true,
+          "evidence_coverage": 1.0
+        },
+        "5": {
+          "precision_proxy": 0.4,
+          "page_hit": true,
+          "evidence_coverage": 1.0
+        },
+        "8": {
+          "precision_proxy": 0.5,
+          "page_hit": true,
+          "evidence_coverage": 1.0
+        },
+        "10": {
+          "precision_proxy": 0.4,
+          "page_hit": true,
+          "evidence_coverage": 1.0
+        },
+        "mrr": 0.3333
+      }
+    }
+  ]
+}

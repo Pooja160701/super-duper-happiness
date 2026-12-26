@@ -1,0 +1,563 @@
+{
+  "created_at": "2026-12-26T07:31:49.448172+00:00",
+  "dataset": "experiments\\datasets\\phase2_golden_questions.jsonl",
+  "repeats_per_question": 3,
+  "relevance_note": "Proxy relevance only; not human-judged ground truth.",
+  "experiments": [
+    {
+      "candidate_limit": 12,
+      "latency": {
+        "count": 18,
+        "mean_ms": 1592.53,
+        "p50_ms": 1364.739,
+        "p95_ms": 3038.071,
+        "p99_ms": 3038.071,
+        "max_ms": 3038.071
+      },
+      "aggregate_metrics": {
+        "mrr": 0.7222,
+        "precision_proxy@5": 0.2667,
+        "evidence_coverage@5": 0.5159,
+        "page_hit@5": 0.8333
+      },
+      "queries": [
+        {
+          "id": "constitution_preamble_01",
+          "latency_ms": [
+            1276.407,
+            1364.739,
+            1352.851
+          ],
+          "metrics": {
+            "mrr": 1.0,
+            "precision_proxy@3": 0.3333,
+            "evidence_coverage@3": 0.6667,
+            "page_hit@3": true,
+            "precision_proxy@5": 0.2,
+            "evidence_coverage@5": 0.6667,
+            "page_hit@5": true,
+            "precision_proxy@8": 0.125,
+            "evidence_coverage@8": 0.6667,
+            "page_hit@8": true,
+            "precision_proxy@10": 0.1,
+            "evidence_coverage@10": 0.6667,
+            "page_hit@10": true
+          },
+          "result_count": 10,
+          "reranking_methods": [
+            "flashrank_cross_encoder"
+          ]
+        },
+        {
+          "id": "constitution_rights_01",
+          "latency_ms": [
+            1803.596,
+            1128.691,
+            1299.866
+          ],
+          "metrics": {
+            "mrr": 1.0,
+            "precision_proxy@3": 0.3333,
+            "evidence_coverage@3": 0.1667,
+            "page_hit@3": true,
+            "precision_proxy@5": 0.4,
+            "evidence_coverage@5": 0.5,
+            "page_hit@5": true,
+            "precision_proxy@8": 0.375,
+            "evidence_coverage@8": 0.6667,
+            "page_hit@8": true,
+            "precision_proxy@10": 0.3,
+            "evidence_coverage@10": 0.6667,
+            "page_hit@10": true
+          },
+          "result_count": 10,
+          "reranking_methods": [
+            "flashrank_cross_encoder"
+          ]
+        },
+        {
+          "id": "constitution_duties_01",
+          "latency_ms": [
+            1548.356,
+            1106.539,
+            1345.936
+          ],
+          "metrics": {
+            "mrr": 1.0,
+            "precision_proxy@3": 0.3333,
+            "evidence_coverage@3": 0.5,
+            "page_hit@3": true,
+            "precision_proxy@5": 0.2,
+            "evidence_coverage@5": 0.5,
+            "page_hit@5": true,
+            "precision_proxy@8": 0.125,
+            "evidence_coverage@8": 0.5,
+            "page_hit@8": true,
+            "precision_proxy@10": 0.1,
+            "evidence_coverage@10": 0.5,
+            "page_hit@10": true
+          },
+          "result_count": 10,
+          "reranking_methods": [
+            "flashrank_cross_encoder"
+          ]
+        },
+        {
+          "id": "constitution_citizenship_01",
+          "latency_ms": [
+            2007.073,
+            1869.67,
+            1414.92
+          ],
+          "metrics": {
+            "mrr": 1.0,
+            "precision_proxy@3": 0.6667,
+            "evidence_coverage@3": 0.4286,
+            "page_hit@3": true,
+            "precision_proxy@5": 0.4,
+            "evidence_coverage@5": 0.4286,
+            "page_hit@5": true,
+            "precision_proxy@8": 0.25,
+            "evidence_coverage@8": 0.4286,
+            "page_hit@8": true,
+            "precision_proxy@10": 0.2,
+            "evidence_coverage@10": 0.4286,
+            "page_hit@10": true
+          },
+          "result_count": 10,
+          "reranking_methods": [
+            "flashrank_cross_encoder"
+          ]
+        },
+        {
+          "id": "epa_ocr_01",
+          "latency_ms": [
+            2004.013,
+            1741.624,
+            3038.071
+          ],
+          "metrics": {
+            "mrr": 0.0,
+            "precision_proxy@3": 0.0,
+            "evidence_coverage@3": 0.0,
+            "page_hit@3": false,
+            "precision_proxy@5": 0.0,
+            "evidence_coverage@5": 0.0,
+            "page_hit@5": false,
+            "precision_proxy@8": 0.0,
+            "evidence_coverage@8": 0.0,
+            "page_hit@8": false,
+            "precision_proxy@10": 0.0,
+            "evidence_coverage@10": 0.0,
+            "page_hit@10": false
+          },
+          "result_count": 10,
+          "reranking_methods": [
+            "flashrank_cross_encoder"
+          ]
+        },
+        {
+          "id": "tables_01",
+          "latency_ms": [
+            2035.302,
+            1243.608,
+            1084.281
+          ],
+          "metrics": {
+            "mrr": 0.3333,
+            "precision_proxy@3": 0.3333,
+            "evidence_coverage@3": 1.0,
+            "page_hit@3": true,
+            "precision_proxy@5": 0.4,
+            "evidence_coverage@5": 1.0,
+            "page_hit@5": true,
+            "precision_proxy@8": 0.5,
+            "evidence_coverage@8": 1.0,
+            "page_hit@8": true,
+            "precision_proxy@10": 0.4,
+            "evidence_coverage@10": 1.0,
+            "page_hit@10": true
+          },
+          "result_count": 10,
+          "reranking_methods": [
+            "flashrank_cross_encoder"
+          ]
+        }
+      ]
+    },
+    {
+      "candidate_limit": 8,
+      "latency": {
+        "count": 18,
+        "mean_ms": 961.346,
+        "p50_ms": 880.167,
+        "p95_ms": 1285.541,
+        "p99_ms": 1285.541,
+        "max_ms": 1285.541
+      },
+      "aggregate_metrics": {
+        "mrr": 0.75,
+        "precision_proxy@5": 0.3,
+        "evidence_coverage@5": 0.4881,
+        "page_hit@5": 0.8333
+      },
+      "queries": [
+        {
+          "id": "constitution_preamble_01",
+          "latency_ms": [
+            786.759,
+            1042.939,
+            1045.479
+          ],
+          "metrics": {
+            "mrr": 1.0,
+            "precision_proxy@3": 0.3333,
+            "evidence_coverage@3": 0.6667,
+            "page_hit@3": true,
+            "precision_proxy@5": 0.2,
+            "evidence_coverage@5": 0.6667,
+            "page_hit@5": true,
+            "precision_proxy@8": 0.125,
+            "evidence_coverage@8": 0.6667,
+            "page_hit@8": true,
+            "precision_proxy@10": 0.1,
+            "evidence_coverage@10": 0.6667,
+            "page_hit@10": true
+          },
+          "result_count": 10,
+          "reranking_methods": [
+            "flashrank_cross_encoder",
+            "heuristic_fallback"
+          ]
+        },
+        {
+          "id": "constitution_rights_01",
+          "latency_ms": [
+            1178.342,
+            693.637,
+            1285.541
+          ],
+          "metrics": {
+            "mrr": 1.0,
+            "precision_proxy@3": 0.3333,
+            "evidence_coverage@3": 0.1667,
+            "page_hit@3": true,
+            "precision_proxy@5": 0.4,
+            "evidence_coverage@5": 0.3333,
+            "page_hit@5": true,
+            "precision_proxy@8": 0.25,
+            "evidence_coverage@8": 0.3333,
+            "page_hit@8": true,
+            "precision_proxy@10": 0.3,
+            "evidence_coverage@10": 0.6667,
+            "page_hit@10": true
+          },
+          "result_count": 10,
+          "reranking_methods": [
+            "flashrank_cross_encoder",
+            "heuristic_fallback"
+          ]
+        },
+        {
+          "id": "constitution_duties_01",
+          "latency_ms": [
+            1246.61,
+            823.661,
+            880.167
+          ],
+          "metrics": {
+            "mrr": 1.0,
+            "precision_proxy@3": 0.3333,
+            "evidence_coverage@3": 0.5,
+            "page_hit@3": true,
+            "precision_proxy@5": 0.2,
+            "evidence_coverage@5": 0.5,
+            "page_hit@5": true,
+            "precision_proxy@8": 0.125,
+            "evidence_coverage@8": 0.5,
+            "page_hit@8": true,
+            "precision_proxy@10": 0.1,
+            "evidence_coverage@10": 0.5,
+            "page_hit@10": true
+          },
+          "result_count": 10,
+          "reranking_methods": [
+            "flashrank_cross_encoder",
+            "heuristic_fallback"
+          ]
+        },
+        {
+          "id": "constitution_citizenship_01",
+          "latency_ms": [
+            1261.598,
+            825.774,
+            794.054
+          ],
+          "metrics": {
+            "mrr": 1.0,
+            "precision_proxy@3": 0.6667,
+            "evidence_coverage@3": 0.4286,
+            "page_hit@3": true,
+            "precision_proxy@5": 0.4,
+            "evidence_coverage@5": 0.4286,
+            "page_hit@5": true,
+            "precision_proxy@8": 0.25,
+            "evidence_coverage@8": 0.4286,
+            "page_hit@8": true,
+            "precision_proxy@10": 0.2,
+            "evidence_coverage@10": 0.4286,
+            "page_hit@10": true
+          },
+          "result_count": 10,
+          "reranking_methods": [
+            "flashrank_cross_encoder",
+            "heuristic_fallback"
+          ]
+        },
+        {
+          "id": "epa_ocr_01",
+          "latency_ms": [
+            1131.445,
+            751.953,
+            730.636
+          ],
+          "metrics": {
+            "mrr": 0.0,
+            "precision_proxy@3": 0.0,
+            "evidence_coverage@3": 0.0,
+            "page_hit@3": false,
+            "precision_proxy@5": 0.0,
+            "evidence_coverage@5": 0.0,
+            "page_hit@5": false,
+            "precision_proxy@8": 0.0,
+            "evidence_coverage@8": 0.0,
+            "page_hit@8": false,
+            "precision_proxy@10": 0.0,
+            "evidence_coverage@10": 0.0,
+            "page_hit@10": false
+          },
+          "result_count": 10,
+          "reranking_methods": [
+            "flashrank_cross_encoder",
+            "heuristic_fallback"
+          ]
+        },
+        {
+          "id": "tables_01",
+          "latency_ms": [
+            1198.719,
+            924.56,
+            702.347
+          ],
+          "metrics": {
+            "mrr": 0.5,
+            "precision_proxy@3": 0.6667,
+            "evidence_coverage@3": 1.0,
+            "page_hit@3": true,
+            "precision_proxy@5": 0.6,
+            "evidence_coverage@5": 1.0,
+            "page_hit@5": true,
+            "precision_proxy@8": 0.5,
+            "evidence_coverage@8": 1.0,
+            "page_hit@8": true,
+            "precision_proxy@10": 0.4,
+            "evidence_coverage@10": 1.0,
+            "page_hit@10": true
+          },
+          "result_count": 10,
+          "reranking_methods": [
+            "flashrank_cross_encoder",
+            "heuristic_fallback"
+          ]
+        }
+      ]
+    },
+    {
+      "candidate_limit": 6,
+      "latency": {
+        "count": 18,
+        "mean_ms": 776.586,
+        "p50_ms": 673.89,
+        "p95_ms": 1265.328,
+        "p99_ms": 1265.328,
+        "max_ms": 1265.328
+      },
+      "aggregate_metrics": {
+        "mrr": 0.8333,
+        "precision_proxy@5": 0.3333,
+        "evidence_coverage@5": 0.4881,
+        "page_hit@5": 0.8333
+      },
+      "queries": [
+        {
+          "id": "constitution_preamble_01",
+          "latency_ms": [
+            666.764,
+            522.186,
+            712.417
+          ],
+          "metrics": {
+            "mrr": 1.0,
+            "precision_proxy@3": 0.3333,
+            "evidence_coverage@3": 0.6667,
+            "page_hit@3": true,
+            "precision_proxy@5": 0.2,
+            "evidence_coverage@5": 0.6667,
+            "page_hit@5": true,
+            "precision_proxy@8": 0.125,
+            "evidence_coverage@8": 0.6667,
+            "page_hit@8": true,
+            "precision_proxy@10": 0.1,
+            "evidence_coverage@10": 0.6667,
+            "page_hit@10": true
+          },
+          "result_count": 10,
+          "reranking_methods": [
+            "flashrank_cross_encoder",
+            "heuristic_fallback"
+          ]
+        },
+        {
+          "id": "constitution_rights_01",
+          "latency_ms": [
+            1028.454,
+            593.469,
+            676.287
+          ],
+          "metrics": {
+            "mrr": 1.0,
+            "precision_proxy@3": 0.6667,
+            "evidence_coverage@3": 0.3333,
+            "page_hit@3": true,
+            "precision_proxy@5": 0.4,
+            "evidence_coverage@5": 0.3333,
+            "page_hit@5": true,
+            "precision_proxy@8": 0.25,
+            "evidence_coverage@8": 0.3333,
+            "page_hit@8": true,
+            "precision_proxy@10": 0.3,
+            "evidence_coverage@10": 0.6667,
+            "page_hit@10": true
+          },
+          "result_count": 10,
+          "reranking_methods": [
+            "flashrank_cross_encoder",
+            "heuristic_fallback"
+          ]
+        },
+        {
+          "id": "constitution_duties_01",
+          "latency_ms": [
+            1113.435,
+            673.89,
+            619.739
+          ],
+          "metrics": {
+            "mrr": 1.0,
+            "precision_proxy@3": 0.3333,
+            "evidence_coverage@3": 0.5,
+            "page_hit@3": true,
+            "precision_proxy@5": 0.2,
+            "evidence_coverage@5": 0.5,
+            "page_hit@5": true,
+            "precision_proxy@8": 0.125,
+            "evidence_coverage@8": 0.5,
+            "page_hit@8": true,
+            "precision_proxy@10": 0.1,
+            "evidence_coverage@10": 0.5,
+            "page_hit@10": true
+          },
+          "result_count": 10,
+          "reranking_methods": [
+            "flashrank_cross_encoder",
+            "heuristic_fallback"
+          ]
+        },
+        {
+          "id": "constitution_citizenship_01",
+          "latency_ms": [
+            980.153,
+            1041.138,
+            860.669
+          ],
+          "metrics": {
+            "mrr": 1.0,
+            "precision_proxy@3": 0.6667,
+            "evidence_coverage@3": 0.4286,
+            "page_hit@3": true,
+            "precision_proxy@5": 0.4,
+            "evidence_coverage@5": 0.4286,
+            "page_hit@5": true,
+            "precision_proxy@8": 0.25,
+            "evidence_coverage@8": 0.4286,
+            "page_hit@8": true,
+            "precision_proxy@10": 0.2,
+            "evidence_coverage@10": 0.4286,
+            "page_hit@10": true
+          },
+          "result_count": 10,
+          "reranking_methods": [
+            "flashrank_cross_encoder",
+            "heuristic_fallback"
+          ]
+        },
+        {
+          "id": "epa_ocr_01",
+          "latency_ms": [
+            942.689,
+            652.296,
+            519.619
+          ],
+          "metrics": {
+            "mrr": 0.0,
+            "precision_proxy@3": 0.0,
+            "evidence_coverage@3": 0.0,
+            "page_hit@3": false,
+            "precision_proxy@5": 0.0,
+            "evidence_coverage@5": 0.0,
+            "page_hit@5": false,
+            "precision_proxy@8": 0.0,
+            "evidence_coverage@8": 0.0,
+            "page_hit@8": false,
+            "precision_proxy@10": 0.0,
+            "evidence_coverage@10": 0.0,
+            "page_hit@10": false
+          },
+          "result_count": 10,
+          "reranking_methods": [
+            "flashrank_cross_encoder",
+            "heuristic_fallback"
+          ]
+        },
+        {
+          "id": "tables_01",
+          "latency_ms": [
+            1265.328,
+            572.474,
+            537.542
+          ],
+          "metrics": {
+            "mrr": 1.0,
+            "precision_proxy@3": 0.6667,
+            "evidence_coverage@3": 0.5,
+            "page_hit@3": true,
+            "precision_proxy@5": 0.8,
+            "evidence_coverage@5": 1.0,
+            "page_hit@5": true,
+            "precision_proxy@8": 0.5,
+            "evidence_coverage@8": 1.0,
+            "page_hit@8": true,
+            "precision_proxy@10": 0.4,
+            "evidence_coverage@10": 1.0,
+            "page_hit@10": true
+          },
+          "result_count": 10,
+          "reranking_methods": [
+            "flashrank_cross_encoder",
+            "heuristic_fallback"
+          ]
+        }
+      ]
+    }
+  ]
+}

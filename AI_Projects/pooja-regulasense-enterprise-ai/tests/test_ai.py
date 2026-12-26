@@ -153,3 +153,20 @@ def test_constitution_facets_expand_fundamental_duties_and_directive_principles(
     ).lower()
     assert "article 51a" in duties
     assert "part iv" in directives
+
+def test_claim_validation_still_rejects_unknown_evidence():
+    payload = {
+        "claims": [{"text": "Unsupported claim.", "evidence": ["S99"]}],
+        "insufficient_evidence": False,
+        "limitations": [],
+    }
+    valid, _, _ = validate_claim_payload(payload, {"S1"})
+    assert not valid
+
+
+def test_retrieval_query_expansion_is_unchanged():
+    queries = build_retrieval_queries(
+        "Explain Fundamental Duties under Article 51A"
+    )
+    assert queries[0] == "Explain Fundamental Duties under Article 51A"
+    assert any("article 51a" in item.lower() for item in queries)
