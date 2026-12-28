@@ -1,0 +1,4067 @@
+{
+  "created_at": "2026-12-28T02:21:37.005304+00:00",
+  "evaluation": "human_judged_exact_full_corpus",
+  "query_count": 6,
+  "candidate_count": 1644,
+  "top_k_values": [
+    10,
+    50,
+    100
+  ],
+  "minimum_precision": 0.7,
+  "minimum_recall": 0.8,
+  "selected_configuration": null,
+  "selection_status": "no_threshold_met_acceptance_criteria",
+  "evaluations": [
+    {
+      "threshold": 0.3,
+      "top_k": 10,
+      "mean_precision": 0.1667,
+      "mean_recall": 0.0152,
+      "mean_ndcg": 0.0593,
+      "macro_f1": 0.0278,
+      "queries_with_zero_results": [
+        "constitution_preamble_01",
+        "constitution_rights_01",
+        "constitution_duties_01",
+        "epa_ocr_01",
+        "tables_01"
+      ],
+      "per_query": [
+        {
+          "query_id": "constitution_preamble_01",
+          "relevant_in_corpus": 139,
+          "eligible_candidates": 0,
+          "returned_candidates": 0,
+          "relevant_returned": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "empty_result": true
+        },
+        {
+          "query_id": "constitution_rights_01",
+          "relevant_in_corpus": 15,
+          "eligible_candidates": 0,
+          "returned_candidates": 0,
+          "relevant_returned": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "empty_result": true
+        },
+        {
+          "query_id": "constitution_duties_01",
+          "relevant_in_corpus": 1,
+          "eligible_candidates": 0,
+          "returned_candidates": 0,
+          "relevant_returned": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "empty_result": true
+        },
+        {
+          "query_id": "constitution_citizenship_01",
+          "relevant_in_corpus": 11,
+          "eligible_candidates": 1,
+          "returned_candidates": 1,
+          "relevant_returned": 1,
+          "precision": 1.0,
+          "recall": 0.09090909090909091,
+          "ndcg": 0.35575231998452,
+          "empty_result": false
+        },
+        {
+          "query_id": "epa_ocr_01",
+          "relevant_in_corpus": 4,
+          "eligible_candidates": 0,
+          "returned_candidates": 0,
+          "relevant_returned": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "empty_result": true
+        },
+        {
+          "query_id": "tables_01",
+          "relevant_in_corpus": 52,
+          "eligible_candidates": 0,
+          "returned_candidates": 0,
+          "relevant_returned": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "empty_result": true
+        }
+      ]
+    },
+    {
+      "threshold": 0.325,
+      "top_k": 10,
+      "mean_precision": 0.3333,
+      "mean_recall": 0.1818,
+      "mean_ndcg": 0.226,
+      "macro_f1": 0.2353,
+      "queries_with_zero_results": [
+        "constitution_preamble_01",
+        "constitution_rights_01",
+        "epa_ocr_01",
+        "tables_01"
+      ],
+      "per_query": [
+        {
+          "query_id": "constitution_preamble_01",
+          "relevant_in_corpus": 139,
+          "eligible_candidates": 0,
+          "returned_candidates": 0,
+          "relevant_returned": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "empty_result": true
+        },
+        {
+          "query_id": "constitution_rights_01",
+          "relevant_in_corpus": 15,
+          "eligible_candidates": 0,
+          "returned_candidates": 0,
+          "relevant_returned": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "empty_result": true
+        },
+        {
+          "query_id": "constitution_duties_01",
+          "relevant_in_corpus": 1,
+          "eligible_candidates": 1,
+          "returned_candidates": 1,
+          "relevant_returned": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_citizenship_01",
+          "relevant_in_corpus": 11,
+          "eligible_candidates": 1,
+          "returned_candidates": 1,
+          "relevant_returned": 1,
+          "precision": 1.0,
+          "recall": 0.09090909090909091,
+          "ndcg": 0.35575231998452,
+          "empty_result": false
+        },
+        {
+          "query_id": "epa_ocr_01",
+          "relevant_in_corpus": 4,
+          "eligible_candidates": 0,
+          "returned_candidates": 0,
+          "relevant_returned": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "empty_result": true
+        },
+        {
+          "query_id": "tables_01",
+          "relevant_in_corpus": 52,
+          "eligible_candidates": 0,
+          "returned_candidates": 0,
+          "relevant_returned": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "empty_result": true
+        }
+      ]
+    },
+    {
+      "threshold": 0.35,
+      "top_k": 10,
+      "mean_precision": 0.3333,
+      "mean_recall": 0.197,
+      "mean_ndcg": 0.2634,
+      "macro_f1": 0.2476,
+      "queries_with_zero_results": [
+        "constitution_preamble_01",
+        "constitution_rights_01",
+        "epa_ocr_01",
+        "tables_01"
+      ],
+      "per_query": [
+        {
+          "query_id": "constitution_preamble_01",
+          "relevant_in_corpus": 139,
+          "eligible_candidates": 0,
+          "returned_candidates": 0,
+          "relevant_returned": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "empty_result": true
+        },
+        {
+          "query_id": "constitution_rights_01",
+          "relevant_in_corpus": 15,
+          "eligible_candidates": 0,
+          "returned_candidates": 0,
+          "relevant_returned": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "empty_result": true
+        },
+        {
+          "query_id": "constitution_duties_01",
+          "relevant_in_corpus": 1,
+          "eligible_candidates": 1,
+          "returned_candidates": 1,
+          "relevant_returned": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_citizenship_01",
+          "relevant_in_corpus": 11,
+          "eligible_candidates": 2,
+          "returned_candidates": 2,
+          "relevant_returned": 2,
+          "precision": 1.0,
+          "recall": 0.18181818181818182,
+          "ndcg": 0.5802070435648276,
+          "empty_result": false
+        },
+        {
+          "query_id": "epa_ocr_01",
+          "relevant_in_corpus": 4,
+          "eligible_candidates": 0,
+          "returned_candidates": 0,
+          "relevant_returned": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "empty_result": true
+        },
+        {
+          "query_id": "tables_01",
+          "relevant_in_corpus": 52,
+          "eligible_candidates": 0,
+          "returned_candidates": 0,
+          "relevant_returned": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "empty_result": true
+        }
+      ]
+    },
+    {
+      "threshold": 0.375,
+      "top_k": 10,
+      "mean_precision": 0.5,
+      "mean_recall": 0.2081,
+      "mean_ndcg": 0.316,
+      "macro_f1": 0.2939,
+      "queries_with_zero_results": [
+        "constitution_preamble_01",
+        "epa_ocr_01",
+        "tables_01"
+      ],
+      "per_query": [
+        {
+          "query_id": "constitution_preamble_01",
+          "relevant_in_corpus": 139,
+          "eligible_candidates": 0,
+          "returned_candidates": 0,
+          "relevant_returned": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "empty_result": true
+        },
+        {
+          "query_id": "constitution_rights_01",
+          "relevant_in_corpus": 15,
+          "eligible_candidates": 1,
+          "returned_candidates": 1,
+          "relevant_returned": 1,
+          "precision": 1.0,
+          "recall": 0.06666666666666667,
+          "ndcg": 0.3159643654927256,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_duties_01",
+          "relevant_in_corpus": 1,
+          "eligible_candidates": 1,
+          "returned_candidates": 1,
+          "relevant_returned": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_citizenship_01",
+          "relevant_in_corpus": 11,
+          "eligible_candidates": 2,
+          "returned_candidates": 2,
+          "relevant_returned": 2,
+          "precision": 1.0,
+          "recall": 0.18181818181818182,
+          "ndcg": 0.5802070435648276,
+          "empty_result": false
+        },
+        {
+          "query_id": "epa_ocr_01",
+          "relevant_in_corpus": 4,
+          "eligible_candidates": 0,
+          "returned_candidates": 0,
+          "relevant_returned": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "empty_result": true
+        },
+        {
+          "query_id": "tables_01",
+          "relevant_in_corpus": 52,
+          "eligible_candidates": 0,
+          "returned_candidates": 0,
+          "relevant_returned": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "empty_result": true
+        }
+      ]
+    },
+    {
+      "threshold": 0.4,
+      "top_k": 10,
+      "mean_precision": 0.5,
+      "mean_recall": 0.2232,
+      "mean_ndcg": 0.3287,
+      "macro_f1": 0.3087,
+      "queries_with_zero_results": [
+        "constitution_preamble_01",
+        "epa_ocr_01",
+        "tables_01"
+      ],
+      "per_query": [
+        {
+          "query_id": "constitution_preamble_01",
+          "relevant_in_corpus": 139,
+          "eligible_candidates": 0,
+          "returned_candidates": 0,
+          "relevant_returned": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "empty_result": true
+        },
+        {
+          "query_id": "constitution_rights_01",
+          "relevant_in_corpus": 15,
+          "eligible_candidates": 1,
+          "returned_candidates": 1,
+          "relevant_returned": 1,
+          "precision": 1.0,
+          "recall": 0.06666666666666667,
+          "ndcg": 0.3159643654927256,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_duties_01",
+          "relevant_in_corpus": 1,
+          "eligible_candidates": 1,
+          "returned_candidates": 1,
+          "relevant_returned": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_citizenship_01",
+          "relevant_in_corpus": 11,
+          "eligible_candidates": 3,
+          "returned_candidates": 3,
+          "relevant_returned": 3,
+          "precision": 1.0,
+          "recall": 0.2727272727272727,
+          "ndcg": 0.6564396835615104,
+          "empty_result": false
+        },
+        {
+          "query_id": "epa_ocr_01",
+          "relevant_in_corpus": 4,
+          "eligible_candidates": 0,
+          "returned_candidates": 0,
+          "relevant_returned": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "empty_result": true
+        },
+        {
+          "query_id": "tables_01",
+          "relevant_in_corpus": 52,
+          "eligible_candidates": 0,
+          "returned_candidates": 0,
+          "relevant_returned": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "empty_result": true
+        }
+      ]
+    },
+    {
+      "threshold": 0.425,
+      "top_k": 10,
+      "mean_precision": 0.6667,
+      "mean_recall": 0.2244,
+      "mean_ndcg": 0.3949,
+      "macro_f1": 0.3358,
+      "queries_with_zero_results": [
+        "epa_ocr_01",
+        "tables_01"
+      ],
+      "per_query": [
+        {
+          "query_id": "constitution_preamble_01",
+          "relevant_in_corpus": 139,
+          "eligible_candidates": 1,
+          "returned_candidates": 1,
+          "relevant_returned": 1,
+          "precision": 1.0,
+          "recall": 0.007194244604316547,
+          "ndcg": 0.39703521295870065,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_rights_01",
+          "relevant_in_corpus": 15,
+          "eligible_candidates": 1,
+          "returned_candidates": 1,
+          "relevant_returned": 1,
+          "precision": 1.0,
+          "recall": 0.06666666666666667,
+          "ndcg": 0.3159643654927256,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_duties_01",
+          "relevant_in_corpus": 1,
+          "eligible_candidates": 1,
+          "returned_candidates": 1,
+          "relevant_returned": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_citizenship_01",
+          "relevant_in_corpus": 11,
+          "eligible_candidates": 3,
+          "returned_candidates": 3,
+          "relevant_returned": 3,
+          "precision": 1.0,
+          "recall": 0.2727272727272727,
+          "ndcg": 0.6564396835615104,
+          "empty_result": false
+        },
+        {
+          "query_id": "epa_ocr_01",
+          "relevant_in_corpus": 4,
+          "eligible_candidates": 0,
+          "returned_candidates": 0,
+          "relevant_returned": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "empty_result": true
+        },
+        {
+          "query_id": "tables_01",
+          "relevant_in_corpus": 52,
+          "eligible_candidates": 0,
+          "returned_candidates": 0,
+          "relevant_returned": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "empty_result": true
+        }
+      ]
+    },
+    {
+      "threshold": 0.45,
+      "top_k": 10,
+      "mean_precision": 0.6667,
+      "mean_recall": 0.2244,
+      "mean_ndcg": 0.3949,
+      "macro_f1": 0.3358,
+      "queries_with_zero_results": [
+        "epa_ocr_01",
+        "tables_01"
+      ],
+      "per_query": [
+        {
+          "query_id": "constitution_preamble_01",
+          "relevant_in_corpus": 139,
+          "eligible_candidates": 1,
+          "returned_candidates": 1,
+          "relevant_returned": 1,
+          "precision": 1.0,
+          "recall": 0.007194244604316547,
+          "ndcg": 0.39703521295870065,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_rights_01",
+          "relevant_in_corpus": 15,
+          "eligible_candidates": 1,
+          "returned_candidates": 1,
+          "relevant_returned": 1,
+          "precision": 1.0,
+          "recall": 0.06666666666666667,
+          "ndcg": 0.3159643654927256,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_duties_01",
+          "relevant_in_corpus": 1,
+          "eligible_candidates": 1,
+          "returned_candidates": 1,
+          "relevant_returned": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_citizenship_01",
+          "relevant_in_corpus": 11,
+          "eligible_candidates": 3,
+          "returned_candidates": 3,
+          "relevant_returned": 3,
+          "precision": 1.0,
+          "recall": 0.2727272727272727,
+          "ndcg": 0.6564396835615104,
+          "empty_result": false
+        },
+        {
+          "query_id": "epa_ocr_01",
+          "relevant_in_corpus": 4,
+          "eligible_candidates": 0,
+          "returned_candidates": 0,
+          "relevant_returned": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "empty_result": true
+        },
+        {
+          "query_id": "tables_01",
+          "relevant_in_corpus": 52,
+          "eligible_candidates": 0,
+          "returned_candidates": 0,
+          "relevant_returned": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "empty_result": true
+        }
+      ]
+    },
+    {
+      "threshold": 0.475,
+      "top_k": 10,
+      "mean_precision": 0.4722,
+      "mean_recall": 0.2408,
+      "mean_ndcg": 0.4264,
+      "macro_f1": 0.3189,
+      "queries_with_zero_results": [
+        "epa_ocr_01",
+        "tables_01"
+      ],
+      "per_query": [
+        {
+          "query_id": "constitution_preamble_01",
+          "relevant_in_corpus": 139,
+          "eligible_candidates": 2,
+          "returned_candidates": 2,
+          "relevant_returned": 2,
+          "precision": 1.0,
+          "recall": 0.014388489208633094,
+          "ndcg": 0.43282111711173266,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_rights_01",
+          "relevant_in_corpus": 15,
+          "eligible_candidates": 2,
+          "returned_candidates": 2,
+          "relevant_returned": 1,
+          "precision": 0.5,
+          "recall": 0.06666666666666667,
+          "ndcg": 0.3159643654927256,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_duties_01",
+          "relevant_in_corpus": 1,
+          "eligible_candidates": 3,
+          "returned_candidates": 3,
+          "relevant_returned": 1,
+          "precision": 0.3333333333333333,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_citizenship_01",
+          "relevant_in_corpus": 11,
+          "eligible_candidates": 4,
+          "returned_candidates": 4,
+          "relevant_returned": 4,
+          "precision": 1.0,
+          "recall": 0.36363636363636365,
+          "ndcg": 0.8096538682590678,
+          "empty_result": false
+        },
+        {
+          "query_id": "epa_ocr_01",
+          "relevant_in_corpus": 4,
+          "eligible_candidates": 0,
+          "returned_candidates": 0,
+          "relevant_returned": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "empty_result": true
+        },
+        {
+          "query_id": "tables_01",
+          "relevant_in_corpus": 52,
+          "eligible_candidates": 0,
+          "returned_candidates": 0,
+          "relevant_returned": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "empty_result": true
+        }
+      ]
+    },
+    {
+      "threshold": 0.5,
+      "top_k": 10,
+      "mean_precision": 0.3968,
+      "mean_recall": 0.2853,
+      "mean_ndcg": 0.4791,
+      "macro_f1": 0.332,
+      "queries_with_zero_results": [
+        "epa_ocr_01",
+        "tables_01"
+      ],
+      "per_query": [
+        {
+          "query_id": "constitution_preamble_01",
+          "relevant_in_corpus": 139,
+          "eligible_candidates": 8,
+          "returned_candidates": 8,
+          "relevant_returned": 8,
+          "precision": 1.0,
+          "recall": 0.05755395683453238,
+          "ndcg": 0.6134090602473122,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_rights_01",
+          "relevant_in_corpus": 15,
+          "eligible_candidates": 6,
+          "returned_candidates": 6,
+          "relevant_returned": 3,
+          "precision": 0.5,
+          "recall": 0.2,
+          "ndcg": 0.4319062057519675,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_duties_01",
+          "relevant_in_corpus": 1,
+          "eligible_candidates": 6,
+          "returned_candidates": 6,
+          "relevant_returned": 1,
+          "precision": 0.16666666666666666,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_citizenship_01",
+          "relevant_in_corpus": 11,
+          "eligible_candidates": 7,
+          "returned_candidates": 7,
+          "relevant_returned": 5,
+          "precision": 0.7142857142857143,
+          "recall": 0.45454545454545453,
+          "ndcg": 0.8293144087828124,
+          "empty_result": false
+        },
+        {
+          "query_id": "epa_ocr_01",
+          "relevant_in_corpus": 4,
+          "eligible_candidates": 0,
+          "returned_candidates": 0,
+          "relevant_returned": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "empty_result": true
+        },
+        {
+          "query_id": "tables_01",
+          "relevant_in_corpus": 52,
+          "eligible_candidates": 0,
+          "returned_candidates": 0,
+          "relevant_returned": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "empty_result": true
+        }
+      ]
+    },
+    {
+      "threshold": 0.525,
+      "top_k": 10,
+      "mean_precision": 0.35,
+      "mean_recall": 0.31,
+      "mean_ndcg": 0.504,
+      "macro_f1": 0.3288,
+      "queries_with_zero_results": [
+        "epa_ocr_01",
+        "tables_01"
+      ],
+      "per_query": [
+        {
+          "query_id": "constitution_preamble_01",
+          "relevant_in_corpus": 139,
+          "eligible_candidates": 24,
+          "returned_candidates": 10,
+          "relevant_returned": 10,
+          "precision": 1.0,
+          "recall": 0.07194244604316546,
+          "ndcg": 0.6810272659876279,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_rights_01",
+          "relevant_in_corpus": 15,
+          "eligible_candidates": 14,
+          "returned_candidates": 10,
+          "relevant_returned": 5,
+          "precision": 0.5,
+          "recall": 0.3333333333333333,
+          "ndcg": 0.5137675674930989,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_duties_01",
+          "relevant_in_corpus": 1,
+          "eligible_candidates": 10,
+          "returned_candidates": 10,
+          "relevant_returned": 1,
+          "precision": 0.1,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_citizenship_01",
+          "relevant_in_corpus": 11,
+          "eligible_candidates": 23,
+          "returned_candidates": 10,
+          "relevant_returned": 5,
+          "precision": 0.5,
+          "recall": 0.45454545454545453,
+          "ndcg": 0.8293144087828124,
+          "empty_result": false
+        },
+        {
+          "query_id": "epa_ocr_01",
+          "relevant_in_corpus": 4,
+          "eligible_candidates": 0,
+          "returned_candidates": 0,
+          "relevant_returned": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "empty_result": true
+        },
+        {
+          "query_id": "tables_01",
+          "relevant_in_corpus": 52,
+          "eligible_candidates": 0,
+          "returned_candidates": 0,
+          "relevant_returned": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "empty_result": true
+        }
+      ]
+    },
+    {
+      "threshold": 0.55,
+      "top_k": 10,
+      "mean_precision": 0.5167,
+      "mean_recall": 0.3292,
+      "mean_ndcg": 0.5715,
+      "macro_f1": 0.4022,
+      "queries_with_zero_results": [
+        "epa_ocr_01"
+      ],
+      "per_query": [
+        {
+          "query_id": "constitution_preamble_01",
+          "relevant_in_corpus": 139,
+          "eligible_candidates": 36,
+          "returned_candidates": 10,
+          "relevant_returned": 10,
+          "precision": 1.0,
+          "recall": 0.07194244604316546,
+          "ndcg": 0.6810272659876279,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_rights_01",
+          "relevant_in_corpus": 15,
+          "eligible_candidates": 22,
+          "returned_candidates": 10,
+          "relevant_returned": 5,
+          "precision": 0.5,
+          "recall": 0.3333333333333333,
+          "ndcg": 0.5137675674930989,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_duties_01",
+          "relevant_in_corpus": 1,
+          "eligible_candidates": 32,
+          "returned_candidates": 10,
+          "relevant_returned": 1,
+          "precision": 0.1,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_citizenship_01",
+          "relevant_in_corpus": 11,
+          "eligible_candidates": 65,
+          "returned_candidates": 10,
+          "relevant_returned": 5,
+          "precision": 0.5,
+          "recall": 0.45454545454545453,
+          "ndcg": 0.8293144087828124,
+          "empty_result": false
+        },
+        {
+          "query_id": "epa_ocr_01",
+          "relevant_in_corpus": 4,
+          "eligible_candidates": 0,
+          "returned_candidates": 0,
+          "relevant_returned": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "empty_result": true
+        },
+        {
+          "query_id": "tables_01",
+          "relevant_in_corpus": 52,
+          "eligible_candidates": 6,
+          "returned_candidates": 6,
+          "relevant_returned": 6,
+          "precision": 1.0,
+          "recall": 0.11538461538461539,
+          "ndcg": 0.40516501134467875,
+          "empty_result": false
+        }
+      ]
+    },
+    {
+      "threshold": 0.575,
+      "top_k": 10,
+      "mean_precision": 0.6833,
+      "mean_recall": 0.3837,
+      "mean_ndcg": 0.6386,
+      "macro_f1": 0.4914,
+      "queries_with_zero_results": [],
+      "per_query": [
+        {
+          "query_id": "constitution_preamble_01",
+          "relevant_in_corpus": 139,
+          "eligible_candidates": 43,
+          "returned_candidates": 10,
+          "relevant_returned": 10,
+          "precision": 1.0,
+          "recall": 0.07194244604316546,
+          "ndcg": 0.6810272659876279,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_rights_01",
+          "relevant_in_corpus": 15,
+          "eligible_candidates": 40,
+          "returned_candidates": 10,
+          "relevant_returned": 5,
+          "precision": 0.5,
+          "recall": 0.3333333333333333,
+          "ndcg": 0.5137675674930989,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_duties_01",
+          "relevant_in_corpus": 1,
+          "eligible_candidates": 63,
+          "returned_candidates": 10,
+          "relevant_returned": 1,
+          "precision": 0.1,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_citizenship_01",
+          "relevant_in_corpus": 11,
+          "eligible_candidates": 93,
+          "returned_candidates": 10,
+          "relevant_returned": 5,
+          "precision": 0.5,
+          "recall": 0.45454545454545453,
+          "ndcg": 0.8293144087828124,
+          "empty_result": false
+        },
+        {
+          "query_id": "epa_ocr_01",
+          "relevant_in_corpus": 4,
+          "eligible_candidates": 1,
+          "returned_candidates": 1,
+          "relevant_returned": 1,
+          "precision": 1.0,
+          "recall": 0.25,
+          "ndcg": 0.21114065435315313,
+          "empty_result": false
+        },
+        {
+          "query_id": "tables_01",
+          "relevant_in_corpus": 52,
+          "eligible_candidates": 10,
+          "returned_candidates": 10,
+          "relevant_returned": 10,
+          "precision": 1.0,
+          "recall": 0.19230769230769232,
+          "ndcg": 0.5962379418706498,
+          "empty_result": false
+        }
+      ]
+    },
+    {
+      "threshold": 0.6,
+      "top_k": 10,
+      "mean_precision": 0.6833,
+      "mean_recall": 0.4254,
+      "mean_ndcg": 0.6904,
+      "macro_f1": 0.5243,
+      "queries_with_zero_results": [],
+      "per_query": [
+        {
+          "query_id": "constitution_preamble_01",
+          "relevant_in_corpus": 139,
+          "eligible_candidates": 53,
+          "returned_candidates": 10,
+          "relevant_returned": 10,
+          "precision": 1.0,
+          "recall": 0.07194244604316546,
+          "ndcg": 0.6810272659876279,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_rights_01",
+          "relevant_in_corpus": 15,
+          "eligible_candidates": 74,
+          "returned_candidates": 10,
+          "relevant_returned": 5,
+          "precision": 0.5,
+          "recall": 0.3333333333333333,
+          "ndcg": 0.5137675674930989,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_duties_01",
+          "relevant_in_corpus": 1,
+          "eligible_candidates": 86,
+          "returned_candidates": 10,
+          "relevant_returned": 1,
+          "precision": 0.1,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_citizenship_01",
+          "relevant_in_corpus": 11,
+          "eligible_candidates": 121,
+          "returned_candidates": 10,
+          "relevant_returned": 5,
+          "precision": 0.5,
+          "recall": 0.45454545454545453,
+          "ndcg": 0.8293144087828124,
+          "empty_result": false
+        },
+        {
+          "query_id": "epa_ocr_01",
+          "relevant_in_corpus": 4,
+          "eligible_candidates": 2,
+          "returned_candidates": 2,
+          "relevant_returned": 2,
+          "precision": 1.0,
+          "recall": 0.5,
+          "ndcg": 0.5219754700663726,
+          "empty_result": false
+        },
+        {
+          "query_id": "tables_01",
+          "relevant_in_corpus": 52,
+          "eligible_candidates": 12,
+          "returned_candidates": 10,
+          "relevant_returned": 10,
+          "precision": 1.0,
+          "recall": 0.19230769230769232,
+          "ndcg": 0.5962379418706498,
+          "empty_result": false
+        }
+      ]
+    },
+    {
+      "threshold": 0.625,
+      "top_k": 10,
+      "mean_precision": 0.6833,
+      "mean_recall": 0.4254,
+      "mean_ndcg": 0.6904,
+      "macro_f1": 0.5243,
+      "queries_with_zero_results": [],
+      "per_query": [
+        {
+          "query_id": "constitution_preamble_01",
+          "relevant_in_corpus": 139,
+          "eligible_candidates": 74,
+          "returned_candidates": 10,
+          "relevant_returned": 10,
+          "precision": 1.0,
+          "recall": 0.07194244604316546,
+          "ndcg": 0.6810272659876279,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_rights_01",
+          "relevant_in_corpus": 15,
+          "eligible_candidates": 93,
+          "returned_candidates": 10,
+          "relevant_returned": 5,
+          "precision": 0.5,
+          "recall": 0.3333333333333333,
+          "ndcg": 0.5137675674930989,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_duties_01",
+          "relevant_in_corpus": 1,
+          "eligible_candidates": 124,
+          "returned_candidates": 10,
+          "relevant_returned": 1,
+          "precision": 0.1,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_citizenship_01",
+          "relevant_in_corpus": 11,
+          "eligible_candidates": 145,
+          "returned_candidates": 10,
+          "relevant_returned": 5,
+          "precision": 0.5,
+          "recall": 0.45454545454545453,
+          "ndcg": 0.8293144087828124,
+          "empty_result": false
+        },
+        {
+          "query_id": "epa_ocr_01",
+          "relevant_in_corpus": 4,
+          "eligible_candidates": 2,
+          "returned_candidates": 2,
+          "relevant_returned": 2,
+          "precision": 1.0,
+          "recall": 0.5,
+          "ndcg": 0.5219754700663726,
+          "empty_result": false
+        },
+        {
+          "query_id": "tables_01",
+          "relevant_in_corpus": 52,
+          "eligible_candidates": 18,
+          "returned_candidates": 10,
+          "relevant_returned": 10,
+          "precision": 1.0,
+          "recall": 0.19230769230769232,
+          "ndcg": 0.5962379418706498,
+          "empty_result": false
+        }
+      ]
+    },
+    {
+      "threshold": 0.65,
+      "top_k": 10,
+      "mean_precision": 0.6833,
+      "mean_recall": 0.467,
+      "mean_ndcg": 0.7314,
+      "macro_f1": 0.5548,
+      "queries_with_zero_results": [],
+      "per_query": [
+        {
+          "query_id": "constitution_preamble_01",
+          "relevant_in_corpus": 139,
+          "eligible_candidates": 95,
+          "returned_candidates": 10,
+          "relevant_returned": 10,
+          "precision": 1.0,
+          "recall": 0.07194244604316546,
+          "ndcg": 0.6810272659876279,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_rights_01",
+          "relevant_in_corpus": 15,
+          "eligible_candidates": 117,
+          "returned_candidates": 10,
+          "relevant_returned": 5,
+          "precision": 0.5,
+          "recall": 0.3333333333333333,
+          "ndcg": 0.5137675674930989,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_duties_01",
+          "relevant_in_corpus": 1,
+          "eligible_candidates": 149,
+          "returned_candidates": 10,
+          "relevant_returned": 1,
+          "precision": 0.1,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_citizenship_01",
+          "relevant_in_corpus": 11,
+          "eligible_candidates": 163,
+          "returned_candidates": 10,
+          "relevant_returned": 5,
+          "precision": 0.5,
+          "recall": 0.45454545454545453,
+          "ndcg": 0.8293144087828124,
+          "empty_result": false
+        },
+        {
+          "query_id": "epa_ocr_01",
+          "relevant_in_corpus": 4,
+          "eligible_candidates": 3,
+          "returned_candidates": 3,
+          "relevant_returned": 3,
+          "precision": 1.0,
+          "recall": 0.75,
+          "ndcg": 0.7683062334783846,
+          "empty_result": false
+        },
+        {
+          "query_id": "tables_01",
+          "relevant_in_corpus": 52,
+          "eligible_candidates": 32,
+          "returned_candidates": 10,
+          "relevant_returned": 10,
+          "precision": 1.0,
+          "recall": 0.19230769230769232,
+          "ndcg": 0.5962379418706498,
+          "empty_result": false
+        }
+      ]
+    },
+    {
+      "threshold": 0.675,
+      "top_k": 10,
+      "mean_precision": 0.6833,
+      "mean_recall": 0.467,
+      "mean_ndcg": 0.7314,
+      "macro_f1": 0.5548,
+      "queries_with_zero_results": [],
+      "per_query": [
+        {
+          "query_id": "constitution_preamble_01",
+          "relevant_in_corpus": 139,
+          "eligible_candidates": 120,
+          "returned_candidates": 10,
+          "relevant_returned": 10,
+          "precision": 1.0,
+          "recall": 0.07194244604316546,
+          "ndcg": 0.6810272659876279,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_rights_01",
+          "relevant_in_corpus": 15,
+          "eligible_candidates": 144,
+          "returned_candidates": 10,
+          "relevant_returned": 5,
+          "precision": 0.5,
+          "recall": 0.3333333333333333,
+          "ndcg": 0.5137675674930989,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_duties_01",
+          "relevant_in_corpus": 1,
+          "eligible_candidates": 169,
+          "returned_candidates": 10,
+          "relevant_returned": 1,
+          "precision": 0.1,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_citizenship_01",
+          "relevant_in_corpus": 11,
+          "eligible_candidates": 181,
+          "returned_candidates": 10,
+          "relevant_returned": 5,
+          "precision": 0.5,
+          "recall": 0.45454545454545453,
+          "ndcg": 0.8293144087828124,
+          "empty_result": false
+        },
+        {
+          "query_id": "epa_ocr_01",
+          "relevant_in_corpus": 4,
+          "eligible_candidates": 3,
+          "returned_candidates": 3,
+          "relevant_returned": 3,
+          "precision": 1.0,
+          "recall": 0.75,
+          "ndcg": 0.7683062334783846,
+          "empty_result": false
+        },
+        {
+          "query_id": "tables_01",
+          "relevant_in_corpus": 52,
+          "eligible_candidates": 32,
+          "returned_candidates": 10,
+          "relevant_returned": 10,
+          "precision": 1.0,
+          "recall": 0.19230769230769232,
+          "ndcg": 0.5962379418706498,
+          "empty_result": false
+        }
+      ]
+    },
+    {
+      "threshold": 0.7,
+      "top_k": 10,
+      "mean_precision": 0.6417,
+      "mean_recall": 0.467,
+      "mean_ndcg": 0.7314,
+      "macro_f1": 0.5406,
+      "queries_with_zero_results": [],
+      "per_query": [
+        {
+          "query_id": "constitution_preamble_01",
+          "relevant_in_corpus": 139,
+          "eligible_candidates": 141,
+          "returned_candidates": 10,
+          "relevant_returned": 10,
+          "precision": 1.0,
+          "recall": 0.07194244604316546,
+          "ndcg": 0.6810272659876279,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_rights_01",
+          "relevant_in_corpus": 15,
+          "eligible_candidates": 162,
+          "returned_candidates": 10,
+          "relevant_returned": 5,
+          "precision": 0.5,
+          "recall": 0.3333333333333333,
+          "ndcg": 0.5137675674930989,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_duties_01",
+          "relevant_in_corpus": 1,
+          "eligible_candidates": 182,
+          "returned_candidates": 10,
+          "relevant_returned": 1,
+          "precision": 0.1,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_citizenship_01",
+          "relevant_in_corpus": 11,
+          "eligible_candidates": 185,
+          "returned_candidates": 10,
+          "relevant_returned": 5,
+          "precision": 0.5,
+          "recall": 0.45454545454545453,
+          "ndcg": 0.8293144087828124,
+          "empty_result": false
+        },
+        {
+          "query_id": "epa_ocr_01",
+          "relevant_in_corpus": 4,
+          "eligible_candidates": 4,
+          "returned_candidates": 4,
+          "relevant_returned": 3,
+          "precision": 0.75,
+          "recall": 0.75,
+          "ndcg": 0.7683062334783846,
+          "empty_result": false
+        },
+        {
+          "query_id": "tables_01",
+          "relevant_in_corpus": 52,
+          "eligible_candidates": 36,
+          "returned_candidates": 10,
+          "relevant_returned": 10,
+          "precision": 1.0,
+          "recall": 0.19230769230769232,
+          "ndcg": 0.5962379418706498,
+          "empty_result": false
+        }
+      ]
+    },
+    {
+      "threshold": 0.3,
+      "top_k": 50,
+      "mean_precision": 0.1667,
+      "mean_recall": 0.0152,
+      "mean_ndcg": 0.0585,
+      "macro_f1": 0.0278,
+      "queries_with_zero_results": [
+        "constitution_preamble_01",
+        "constitution_rights_01",
+        "constitution_duties_01",
+        "epa_ocr_01",
+        "tables_01"
+      ],
+      "per_query": [
+        {
+          "query_id": "constitution_preamble_01",
+          "relevant_in_corpus": 139,
+          "eligible_candidates": 0,
+          "returned_candidates": 0,
+          "relevant_returned": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "empty_result": true
+        },
+        {
+          "query_id": "constitution_rights_01",
+          "relevant_in_corpus": 15,
+          "eligible_candidates": 0,
+          "returned_candidates": 0,
+          "relevant_returned": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "empty_result": true
+        },
+        {
+          "query_id": "constitution_duties_01",
+          "relevant_in_corpus": 1,
+          "eligible_candidates": 0,
+          "returned_candidates": 0,
+          "relevant_returned": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "empty_result": true
+        },
+        {
+          "query_id": "constitution_citizenship_01",
+          "relevant_in_corpus": 11,
+          "eligible_candidates": 1,
+          "returned_candidates": 1,
+          "relevant_returned": 1,
+          "precision": 1.0,
+          "recall": 0.09090909090909091,
+          "ndcg": 0.3507795389479096,
+          "empty_result": false
+        },
+        {
+          "query_id": "epa_ocr_01",
+          "relevant_in_corpus": 4,
+          "eligible_candidates": 0,
+          "returned_candidates": 0,
+          "relevant_returned": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "empty_result": true
+        },
+        {
+          "query_id": "tables_01",
+          "relevant_in_corpus": 52,
+          "eligible_candidates": 0,
+          "returned_candidates": 0,
+          "relevant_returned": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "empty_result": true
+        }
+      ]
+    },
+    {
+      "threshold": 0.325,
+      "top_k": 50,
+      "mean_precision": 0.3333,
+      "mean_recall": 0.1818,
+      "mean_ndcg": 0.2251,
+      "macro_f1": 0.2353,
+      "queries_with_zero_results": [
+        "constitution_preamble_01",
+        "constitution_rights_01",
+        "epa_ocr_01",
+        "tables_01"
+      ],
+      "per_query": [
+        {
+          "query_id": "constitution_preamble_01",
+          "relevant_in_corpus": 139,
+          "eligible_candidates": 0,
+          "returned_candidates": 0,
+          "relevant_returned": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "empty_result": true
+        },
+        {
+          "query_id": "constitution_rights_01",
+          "relevant_in_corpus": 15,
+          "eligible_candidates": 0,
+          "returned_candidates": 0,
+          "relevant_returned": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "empty_result": true
+        },
+        {
+          "query_id": "constitution_duties_01",
+          "relevant_in_corpus": 1,
+          "eligible_candidates": 1,
+          "returned_candidates": 1,
+          "relevant_returned": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_citizenship_01",
+          "relevant_in_corpus": 11,
+          "eligible_candidates": 1,
+          "returned_candidates": 1,
+          "relevant_returned": 1,
+          "precision": 1.0,
+          "recall": 0.09090909090909091,
+          "ndcg": 0.3507795389479096,
+          "empty_result": false
+        },
+        {
+          "query_id": "epa_ocr_01",
+          "relevant_in_corpus": 4,
+          "eligible_candidates": 0,
+          "returned_candidates": 0,
+          "relevant_returned": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "empty_result": true
+        },
+        {
+          "query_id": "tables_01",
+          "relevant_in_corpus": 52,
+          "eligible_candidates": 0,
+          "returned_candidates": 0,
+          "relevant_returned": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "empty_result": true
+        }
+      ]
+    },
+    {
+      "threshold": 0.35,
+      "top_k": 50,
+      "mean_precision": 0.3333,
+      "mean_recall": 0.197,
+      "mean_ndcg": 0.262,
+      "macro_f1": 0.2476,
+      "queries_with_zero_results": [
+        "constitution_preamble_01",
+        "constitution_rights_01",
+        "epa_ocr_01",
+        "tables_01"
+      ],
+      "per_query": [
+        {
+          "query_id": "constitution_preamble_01",
+          "relevant_in_corpus": 139,
+          "eligible_candidates": 0,
+          "returned_candidates": 0,
+          "relevant_returned": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "empty_result": true
+        },
+        {
+          "query_id": "constitution_rights_01",
+          "relevant_in_corpus": 15,
+          "eligible_candidates": 0,
+          "returned_candidates": 0,
+          "relevant_returned": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "empty_result": true
+        },
+        {
+          "query_id": "constitution_duties_01",
+          "relevant_in_corpus": 1,
+          "eligible_candidates": 1,
+          "returned_candidates": 1,
+          "relevant_returned": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_citizenship_01",
+          "relevant_in_corpus": 11,
+          "eligible_candidates": 2,
+          "returned_candidates": 2,
+          "relevant_returned": 2,
+          "precision": 1.0,
+          "recall": 0.18181818181818182,
+          "ndcg": 0.5720967870142236,
+          "empty_result": false
+        },
+        {
+          "query_id": "epa_ocr_01",
+          "relevant_in_corpus": 4,
+          "eligible_candidates": 0,
+          "returned_candidates": 0,
+          "relevant_returned": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "empty_result": true
+        },
+        {
+          "query_id": "tables_01",
+          "relevant_in_corpus": 52,
+          "eligible_candidates": 0,
+          "returned_candidates": 0,
+          "relevant_returned": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "empty_result": true
+        }
+      ]
+    },
+    {
+      "threshold": 0.375,
+      "top_k": 50,
+      "mean_precision": 0.5,
+      "mean_recall": 0.2081,
+      "mean_ndcg": 0.3085,
+      "macro_f1": 0.2939,
+      "queries_with_zero_results": [
+        "constitution_preamble_01",
+        "epa_ocr_01",
+        "tables_01"
+      ],
+      "per_query": [
+        {
+          "query_id": "constitution_preamble_01",
+          "relevant_in_corpus": 139,
+          "eligible_candidates": 0,
+          "returned_candidates": 0,
+          "relevant_returned": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "empty_result": true
+        },
+        {
+          "query_id": "constitution_rights_01",
+          "relevant_in_corpus": 15,
+          "eligible_candidates": 1,
+          "returned_candidates": 1,
+          "relevant_returned": 1,
+          "precision": 1.0,
+          "recall": 0.06666666666666667,
+          "ndcg": 0.2789306139584654,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_duties_01",
+          "relevant_in_corpus": 1,
+          "eligible_candidates": 1,
+          "returned_candidates": 1,
+          "relevant_returned": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_citizenship_01",
+          "relevant_in_corpus": 11,
+          "eligible_candidates": 2,
+          "returned_candidates": 2,
+          "relevant_returned": 2,
+          "precision": 1.0,
+          "recall": 0.18181818181818182,
+          "ndcg": 0.5720967870142236,
+          "empty_result": false
+        },
+        {
+          "query_id": "epa_ocr_01",
+          "relevant_in_corpus": 4,
+          "eligible_candidates": 0,
+          "returned_candidates": 0,
+          "relevant_returned": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "empty_result": true
+        },
+        {
+          "query_id": "tables_01",
+          "relevant_in_corpus": 52,
+          "eligible_candidates": 0,
+          "returned_candidates": 0,
+          "relevant_returned": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "empty_result": true
+        }
+      ]
+    },
+    {
+      "threshold": 0.4,
+      "top_k": 50,
+      "mean_precision": 0.5,
+      "mean_recall": 0.2232,
+      "mean_ndcg": 0.321,
+      "macro_f1": 0.3087,
+      "queries_with_zero_results": [
+        "constitution_preamble_01",
+        "epa_ocr_01",
+        "tables_01"
+      ],
+      "per_query": [
+        {
+          "query_id": "constitution_preamble_01",
+          "relevant_in_corpus": 139,
+          "eligible_candidates": 0,
+          "returned_candidates": 0,
+          "relevant_returned": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "empty_result": true
+        },
+        {
+          "query_id": "constitution_rights_01",
+          "relevant_in_corpus": 15,
+          "eligible_candidates": 1,
+          "returned_candidates": 1,
+          "relevant_returned": 1,
+          "precision": 1.0,
+          "recall": 0.06666666666666667,
+          "ndcg": 0.2789306139584654,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_duties_01",
+          "relevant_in_corpus": 1,
+          "eligible_candidates": 1,
+          "returned_candidates": 1,
+          "relevant_returned": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_citizenship_01",
+          "relevant_in_corpus": 11,
+          "eligible_candidates": 3,
+          "returned_candidates": 3,
+          "relevant_returned": 3,
+          "precision": 1.0,
+          "recall": 0.2727272727272727,
+          "ndcg": 0.6472638310744899,
+          "empty_result": false
+        },
+        {
+          "query_id": "epa_ocr_01",
+          "relevant_in_corpus": 4,
+          "eligible_candidates": 0,
+          "returned_candidates": 0,
+          "relevant_returned": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "empty_result": true
+        },
+        {
+          "query_id": "tables_01",
+          "relevant_in_corpus": 52,
+          "eligible_candidates": 0,
+          "returned_candidates": 0,
+          "relevant_returned": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "empty_result": true
+        }
+      ]
+    },
+    {
+      "threshold": 0.425,
+      "top_k": 50,
+      "mean_precision": 0.6667,
+      "mean_recall": 0.2244,
+      "mean_ndcg": 0.3558,
+      "macro_f1": 0.3358,
+      "queries_with_zero_results": [
+        "epa_ocr_01",
+        "tables_01"
+      ],
+      "per_query": [
+        {
+          "query_id": "constitution_preamble_01",
+          "relevant_in_corpus": 139,
+          "eligible_candidates": 1,
+          "returned_candidates": 1,
+          "relevant_returned": 1,
+          "precision": 1.0,
+          "recall": 0.007194244604316547,
+          "ndcg": 0.20844572244079582,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_rights_01",
+          "relevant_in_corpus": 15,
+          "eligible_candidates": 1,
+          "returned_candidates": 1,
+          "relevant_returned": 1,
+          "precision": 1.0,
+          "recall": 0.06666666666666667,
+          "ndcg": 0.2789306139584654,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_duties_01",
+          "relevant_in_corpus": 1,
+          "eligible_candidates": 1,
+          "returned_candidates": 1,
+          "relevant_returned": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_citizenship_01",
+          "relevant_in_corpus": 11,
+          "eligible_candidates": 3,
+          "returned_candidates": 3,
+          "relevant_returned": 3,
+          "precision": 1.0,
+          "recall": 0.2727272727272727,
+          "ndcg": 0.6472638310744899,
+          "empty_result": false
+        },
+        {
+          "query_id": "epa_ocr_01",
+          "relevant_in_corpus": 4,
+          "eligible_candidates": 0,
+          "returned_candidates": 0,
+          "relevant_returned": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "empty_result": true
+        },
+        {
+          "query_id": "tables_01",
+          "relevant_in_corpus": 52,
+          "eligible_candidates": 0,
+          "returned_candidates": 0,
+          "relevant_returned": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "empty_result": true
+        }
+      ]
+    },
+    {
+      "threshold": 0.45,
+      "top_k": 50,
+      "mean_precision": 0.6667,
+      "mean_recall": 0.2244,
+      "mean_ndcg": 0.3558,
+      "macro_f1": 0.3358,
+      "queries_with_zero_results": [
+        "epa_ocr_01",
+        "tables_01"
+      ],
+      "per_query": [
+        {
+          "query_id": "constitution_preamble_01",
+          "relevant_in_corpus": 139,
+          "eligible_candidates": 1,
+          "returned_candidates": 1,
+          "relevant_returned": 1,
+          "precision": 1.0,
+          "recall": 0.007194244604316547,
+          "ndcg": 0.20844572244079582,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_rights_01",
+          "relevant_in_corpus": 15,
+          "eligible_candidates": 1,
+          "returned_candidates": 1,
+          "relevant_returned": 1,
+          "precision": 1.0,
+          "recall": 0.06666666666666667,
+          "ndcg": 0.2789306139584654,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_duties_01",
+          "relevant_in_corpus": 1,
+          "eligible_candidates": 1,
+          "returned_candidates": 1,
+          "relevant_returned": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_citizenship_01",
+          "relevant_in_corpus": 11,
+          "eligible_candidates": 3,
+          "returned_candidates": 3,
+          "relevant_returned": 3,
+          "precision": 1.0,
+          "recall": 0.2727272727272727,
+          "ndcg": 0.6472638310744899,
+          "empty_result": false
+        },
+        {
+          "query_id": "epa_ocr_01",
+          "relevant_in_corpus": 4,
+          "eligible_candidates": 0,
+          "returned_candidates": 0,
+          "relevant_returned": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "empty_result": true
+        },
+        {
+          "query_id": "tables_01",
+          "relevant_in_corpus": 52,
+          "eligible_candidates": 0,
+          "returned_candidates": 0,
+          "relevant_returned": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "empty_result": true
+        }
+      ]
+    },
+    {
+      "threshold": 0.475,
+      "top_k": 50,
+      "mean_precision": 0.4722,
+      "mean_recall": 0.2408,
+      "mean_ndcg": 0.3841,
+      "macro_f1": 0.3189,
+      "queries_with_zero_results": [
+        "epa_ocr_01",
+        "tables_01"
+      ],
+      "per_query": [
+        {
+          "query_id": "constitution_preamble_01",
+          "relevant_in_corpus": 139,
+          "eligible_candidates": 2,
+          "returned_candidates": 2,
+          "relevant_returned": 2,
+          "precision": 1.0,
+          "recall": 0.014388489208633094,
+          "ndcg": 0.22723352362545235,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_rights_01",
+          "relevant_in_corpus": 15,
+          "eligible_candidates": 2,
+          "returned_candidates": 2,
+          "relevant_returned": 1,
+          "precision": 0.5,
+          "recall": 0.06666666666666667,
+          "ndcg": 0.2789306139584654,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_duties_01",
+          "relevant_in_corpus": 1,
+          "eligible_candidates": 3,
+          "returned_candidates": 3,
+          "relevant_returned": 1,
+          "precision": 0.3333333333333333,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_citizenship_01",
+          "relevant_in_corpus": 11,
+          "eligible_candidates": 4,
+          "returned_candidates": 4,
+          "relevant_returned": 4,
+          "precision": 1.0,
+          "recall": 0.36363636363636365,
+          "ndcg": 0.7983363555511473,
+          "empty_result": false
+        },
+        {
+          "query_id": "epa_ocr_01",
+          "relevant_in_corpus": 4,
+          "eligible_candidates": 0,
+          "returned_candidates": 0,
+          "relevant_returned": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "empty_result": true
+        },
+        {
+          "query_id": "tables_01",
+          "relevant_in_corpus": 52,
+          "eligible_candidates": 0,
+          "returned_candidates": 0,
+          "relevant_returned": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "empty_result": true
+        }
+      ]
+    },
+    {
+      "threshold": 0.5,
+      "top_k": 50,
+      "mean_precision": 0.3968,
+      "mean_recall": 0.2853,
+      "mean_ndcg": 0.4202,
+      "macro_f1": 0.332,
+      "queries_with_zero_results": [
+        "epa_ocr_01",
+        "tables_01"
+      ],
+      "per_query": [
+        {
+          "query_id": "constitution_preamble_01",
+          "relevant_in_corpus": 139,
+          "eligible_candidates": 8,
+          "returned_candidates": 8,
+          "relevant_returned": 8,
+          "precision": 1.0,
+          "recall": 0.05755395683453238,
+          "ndcg": 0.3220432106314984,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_rights_01",
+          "relevant_in_corpus": 15,
+          "eligible_candidates": 6,
+          "returned_candidates": 6,
+          "relevant_returned": 3,
+          "precision": 0.5,
+          "recall": 0.2,
+          "ndcg": 0.3812830695480474,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_duties_01",
+          "relevant_in_corpus": 1,
+          "eligible_candidates": 6,
+          "returned_candidates": 6,
+          "relevant_returned": 1,
+          "precision": 0.16666666666666666,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_citizenship_01",
+          "relevant_in_corpus": 11,
+          "eligible_candidates": 7,
+          "returned_candidates": 7,
+          "relevant_returned": 5,
+          "precision": 0.7142857142857143,
+          "recall": 0.45454545454545453,
+          "ndcg": 0.8177220768886383,
+          "empty_result": false
+        },
+        {
+          "query_id": "epa_ocr_01",
+          "relevant_in_corpus": 4,
+          "eligible_candidates": 0,
+          "returned_candidates": 0,
+          "relevant_returned": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "empty_result": true
+        },
+        {
+          "query_id": "tables_01",
+          "relevant_in_corpus": 52,
+          "eligible_candidates": 0,
+          "returned_candidates": 0,
+          "relevant_returned": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "empty_result": true
+        }
+      ]
+    },
+    {
+      "threshold": 0.525,
+      "top_k": 50,
+      "mean_precision": 0.2863,
+      "mean_recall": 0.3419,
+      "mean_ndcg": 0.4604,
+      "macro_f1": 0.3117,
+      "queries_with_zero_results": [
+        "epa_ocr_01",
+        "tables_01"
+      ],
+      "per_query": [
+        {
+          "query_id": "constitution_preamble_01",
+          "relevant_in_corpus": 139,
+          "eligible_candidates": 24,
+          "returned_candidates": 24,
+          "relevant_returned": 24,
+          "precision": 1.0,
+          "recall": 0.17266187050359713,
+          "ndcg": 0.4580574684488587,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_rights_01",
+          "relevant_in_corpus": 15,
+          "eligible_candidates": 14,
+          "returned_candidates": 14,
+          "relevant_returned": 5,
+          "precision": 0.35714285714285715,
+          "recall": 0.3333333333333333,
+          "ndcg": 0.45354957293782766,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_duties_01",
+          "relevant_in_corpus": 1,
+          "eligible_candidates": 10,
+          "returned_candidates": 10,
+          "relevant_returned": 1,
+          "precision": 0.1,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_citizenship_01",
+          "relevant_in_corpus": 11,
+          "eligible_candidates": 23,
+          "returned_candidates": 23,
+          "relevant_returned": 6,
+          "precision": 0.2608695652173913,
+          "recall": 0.5454545454545454,
+          "ndcg": 0.8505105867394577,
+          "empty_result": false
+        },
+        {
+          "query_id": "epa_ocr_01",
+          "relevant_in_corpus": 4,
+          "eligible_candidates": 0,
+          "returned_candidates": 0,
+          "relevant_returned": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "empty_result": true
+        },
+        {
+          "query_id": "tables_01",
+          "relevant_in_corpus": 52,
+          "eligible_candidates": 0,
+          "returned_candidates": 0,
+          "relevant_returned": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "empty_result": true
+        }
+      ]
+    },
+    {
+      "threshold": 0.55,
+      "top_k": 50,
+      "mean_precision": 0.4191,
+      "mean_recall": 0.4089,
+      "mean_ndcg": 0.5292,
+      "macro_f1": 0.4139,
+      "queries_with_zero_results": [
+        "epa_ocr_01"
+      ],
+      "per_query": [
+        {
+          "query_id": "constitution_preamble_01",
+          "relevant_in_corpus": 139,
+          "eligible_candidates": 36,
+          "returned_candidates": 36,
+          "relevant_returned": 36,
+          "precision": 1.0,
+          "recall": 0.2589928057553957,
+          "ndcg": 0.5418582144447621,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_rights_01",
+          "relevant_in_corpus": 15,
+          "eligible_candidates": 22,
+          "returned_candidates": 22,
+          "relevant_returned": 8,
+          "precision": 0.36363636363636365,
+          "recall": 0.5333333333333333,
+          "ndcg": 0.5608853097373914,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_duties_01",
+          "relevant_in_corpus": 1,
+          "eligible_candidates": 32,
+          "returned_candidates": 32,
+          "relevant_returned": 1,
+          "precision": 0.03125,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_citizenship_01",
+          "relevant_in_corpus": 11,
+          "eligible_candidates": 65,
+          "returned_candidates": 50,
+          "relevant_returned": 6,
+          "precision": 0.12,
+          "recall": 0.5454545454545454,
+          "ndcg": 0.8505105867394577,
+          "empty_result": false
+        },
+        {
+          "query_id": "epa_ocr_01",
+          "relevant_in_corpus": 4,
+          "eligible_candidates": 0,
+          "returned_candidates": 0,
+          "relevant_returned": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "empty_result": true
+        },
+        {
+          "query_id": "tables_01",
+          "relevant_in_corpus": 52,
+          "eligible_candidates": 6,
+          "returned_candidates": 6,
+          "relevant_returned": 6,
+          "precision": 1.0,
+          "recall": 0.11538461538461539,
+          "ndcg": 0.2221949969754376,
+          "empty_result": false
+        }
+      ]
+    },
+    {
+      "threshold": 0.575,
+      "top_k": 50,
+      "mean_precision": 0.5653,
+      "mean_recall": 0.5039,
+      "mean_ndcg": 0.6088,
+      "macro_f1": 0.5328,
+      "queries_with_zero_results": [],
+      "per_query": [
+        {
+          "query_id": "constitution_preamble_01",
+          "relevant_in_corpus": 139,
+          "eligible_candidates": 43,
+          "returned_candidates": 43,
+          "relevant_returned": 42,
+          "precision": 0.9767441860465116,
+          "recall": 0.302158273381295,
+          "ndcg": 0.5974216954048436,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_rights_01",
+          "relevant_in_corpus": 15,
+          "eligible_candidates": 40,
+          "returned_candidates": 40,
+          "relevant_returned": 11,
+          "precision": 0.275,
+          "recall": 0.7333333333333333,
+          "ndcg": 0.6667034638740112,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_duties_01",
+          "relevant_in_corpus": 1,
+          "eligible_candidates": 63,
+          "returned_candidates": 50,
+          "relevant_returned": 1,
+          "precision": 0.02,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_citizenship_01",
+          "relevant_in_corpus": 11,
+          "eligible_candidates": 93,
+          "returned_candidates": 50,
+          "relevant_returned": 6,
+          "precision": 0.12,
+          "recall": 0.5454545454545454,
+          "ndcg": 0.8505105867394577,
+          "empty_result": false
+        },
+        {
+          "query_id": "epa_ocr_01",
+          "relevant_in_corpus": 4,
+          "eligible_candidates": 1,
+          "returned_candidates": 1,
+          "relevant_returned": 1,
+          "precision": 1.0,
+          "recall": 0.25,
+          "ndcg": 0.21114065435315313,
+          "empty_result": false
+        },
+        {
+          "query_id": "tables_01",
+          "relevant_in_corpus": 52,
+          "eligible_candidates": 10,
+          "returned_candidates": 10,
+          "relevant_returned": 10,
+          "precision": 1.0,
+          "recall": 0.19230769230769232,
+          "ndcg": 0.32698057330001506,
+          "empty_result": false
+        }
+      ]
+    },
+    {
+      "threshold": 0.6,
+      "top_k": 50,
+      "mean_precision": 0.5567,
+      "mean_recall": 0.5603,
+      "mean_ndcg": 0.6779,
+      "macro_f1": 0.5585,
+      "queries_with_zero_results": [],
+      "per_query": [
+        {
+          "query_id": "constitution_preamble_01",
+          "relevant_in_corpus": 139,
+          "eligible_candidates": 53,
+          "returned_candidates": 50,
+          "relevant_returned": 49,
+          "precision": 0.98,
+          "recall": 0.35251798561151076,
+          "ndcg": 0.6347570907777618,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_rights_01",
+          "relevant_in_corpus": 15,
+          "eligible_candidates": 74,
+          "returned_candidates": 50,
+          "relevant_returned": 11,
+          "precision": 0.22,
+          "recall": 0.7333333333333333,
+          "ndcg": 0.6667034638740112,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_duties_01",
+          "relevant_in_corpus": 1,
+          "eligible_candidates": 86,
+          "returned_candidates": 50,
+          "relevant_returned": 1,
+          "precision": 0.02,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_citizenship_01",
+          "relevant_in_corpus": 11,
+          "eligible_candidates": 121,
+          "returned_candidates": 50,
+          "relevant_returned": 6,
+          "precision": 0.12,
+          "recall": 0.5454545454545454,
+          "ndcg": 0.8505105867394577,
+          "empty_result": false
+        },
+        {
+          "query_id": "epa_ocr_01",
+          "relevant_in_corpus": 4,
+          "eligible_candidates": 2,
+          "returned_candidates": 2,
+          "relevant_returned": 2,
+          "precision": 1.0,
+          "recall": 0.5,
+          "ndcg": 0.5219754700663726,
+          "empty_result": false
+        },
+        {
+          "query_id": "tables_01",
+          "relevant_in_corpus": 52,
+          "eligible_candidates": 12,
+          "returned_candidates": 12,
+          "relevant_returned": 12,
+          "precision": 1.0,
+          "recall": 0.23076923076923078,
+          "ndcg": 0.3932665592292128,
+          "empty_result": false
+        }
+      ]
+    },
+    {
+      "threshold": 0.625,
+      "top_k": 50,
+      "mean_precision": 0.5567,
+      "mean_recall": 0.5796,
+      "mean_ndcg": 0.6936,
+      "macro_f1": 0.5679,
+      "queries_with_zero_results": [],
+      "per_query": [
+        {
+          "query_id": "constitution_preamble_01",
+          "relevant_in_corpus": 139,
+          "eligible_candidates": 74,
+          "returned_candidates": 50,
+          "relevant_returned": 49,
+          "precision": 0.98,
+          "recall": 0.35251798561151076,
+          "ndcg": 0.6347570907777618,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_rights_01",
+          "relevant_in_corpus": 15,
+          "eligible_candidates": 93,
+          "returned_candidates": 50,
+          "relevant_returned": 11,
+          "precision": 0.22,
+          "recall": 0.7333333333333333,
+          "ndcg": 0.6667034638740112,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_duties_01",
+          "relevant_in_corpus": 1,
+          "eligible_candidates": 124,
+          "returned_candidates": 50,
+          "relevant_returned": 1,
+          "precision": 0.02,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_citizenship_01",
+          "relevant_in_corpus": 11,
+          "eligible_candidates": 145,
+          "returned_candidates": 50,
+          "relevant_returned": 6,
+          "precision": 0.12,
+          "recall": 0.5454545454545454,
+          "ndcg": 0.8505105867394577,
+          "empty_result": false
+        },
+        {
+          "query_id": "epa_ocr_01",
+          "relevant_in_corpus": 4,
+          "eligible_candidates": 2,
+          "returned_candidates": 2,
+          "relevant_returned": 2,
+          "precision": 1.0,
+          "recall": 0.5,
+          "ndcg": 0.5219754700663726,
+          "empty_result": false
+        },
+        {
+          "query_id": "tables_01",
+          "relevant_in_corpus": 52,
+          "eligible_candidates": 18,
+          "returned_candidates": 18,
+          "relevant_returned": 18,
+          "precision": 1.0,
+          "recall": 0.34615384615384615,
+          "ndcg": 0.48790797943640957,
+          "empty_result": false
+        }
+      ]
+    },
+    {
+      "threshold": 0.65,
+      "top_k": 50,
+      "mean_precision": 0.5567,
+      "mean_recall": 0.6661,
+      "mean_ndcg": 0.7724,
+      "macro_f1": 0.6065,
+      "queries_with_zero_results": [],
+      "per_query": [
+        {
+          "query_id": "constitution_preamble_01",
+          "relevant_in_corpus": 139,
+          "eligible_candidates": 95,
+          "returned_candidates": 50,
+          "relevant_returned": 49,
+          "precision": 0.98,
+          "recall": 0.35251798561151076,
+          "ndcg": 0.6347570907777618,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_rights_01",
+          "relevant_in_corpus": 15,
+          "eligible_candidates": 117,
+          "returned_candidates": 50,
+          "relevant_returned": 11,
+          "precision": 0.22,
+          "recall": 0.7333333333333333,
+          "ndcg": 0.6667034638740112,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_duties_01",
+          "relevant_in_corpus": 1,
+          "eligible_candidates": 149,
+          "returned_candidates": 50,
+          "relevant_returned": 1,
+          "precision": 0.02,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_citizenship_01",
+          "relevant_in_corpus": 11,
+          "eligible_candidates": 163,
+          "returned_candidates": 50,
+          "relevant_returned": 6,
+          "precision": 0.12,
+          "recall": 0.5454545454545454,
+          "ndcg": 0.8505105867394577,
+          "empty_result": false
+        },
+        {
+          "query_id": "epa_ocr_01",
+          "relevant_in_corpus": 4,
+          "eligible_candidates": 3,
+          "returned_candidates": 3,
+          "relevant_returned": 3,
+          "precision": 1.0,
+          "recall": 0.75,
+          "ndcg": 0.7683062334783846,
+          "empty_result": false
+        },
+        {
+          "query_id": "tables_01",
+          "relevant_in_corpus": 52,
+          "eligible_candidates": 32,
+          "returned_candidates": 32,
+          "relevant_returned": 32,
+          "precision": 1.0,
+          "recall": 0.6153846153846154,
+          "ndcg": 0.7139538218297404,
+          "empty_result": false
+        }
+      ]
+    },
+    {
+      "threshold": 0.675,
+      "top_k": 50,
+      "mean_precision": 0.5567,
+      "mean_recall": 0.6661,
+      "mean_ndcg": 0.7724,
+      "macro_f1": 0.6065,
+      "queries_with_zero_results": [],
+      "per_query": [
+        {
+          "query_id": "constitution_preamble_01",
+          "relevant_in_corpus": 139,
+          "eligible_candidates": 120,
+          "returned_candidates": 50,
+          "relevant_returned": 49,
+          "precision": 0.98,
+          "recall": 0.35251798561151076,
+          "ndcg": 0.6347570907777618,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_rights_01",
+          "relevant_in_corpus": 15,
+          "eligible_candidates": 144,
+          "returned_candidates": 50,
+          "relevant_returned": 11,
+          "precision": 0.22,
+          "recall": 0.7333333333333333,
+          "ndcg": 0.6667034638740112,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_duties_01",
+          "relevant_in_corpus": 1,
+          "eligible_candidates": 169,
+          "returned_candidates": 50,
+          "relevant_returned": 1,
+          "precision": 0.02,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_citizenship_01",
+          "relevant_in_corpus": 11,
+          "eligible_candidates": 181,
+          "returned_candidates": 50,
+          "relevant_returned": 6,
+          "precision": 0.12,
+          "recall": 0.5454545454545454,
+          "ndcg": 0.8505105867394577,
+          "empty_result": false
+        },
+        {
+          "query_id": "epa_ocr_01",
+          "relevant_in_corpus": 4,
+          "eligible_candidates": 3,
+          "returned_candidates": 3,
+          "relevant_returned": 3,
+          "precision": 1.0,
+          "recall": 0.75,
+          "ndcg": 0.7683062334783846,
+          "empty_result": false
+        },
+        {
+          "query_id": "tables_01",
+          "relevant_in_corpus": 52,
+          "eligible_candidates": 32,
+          "returned_candidates": 32,
+          "relevant_returned": 32,
+          "precision": 1.0,
+          "recall": 0.6153846153846154,
+          "ndcg": 0.7139538218297404,
+          "empty_result": false
+        }
+      ]
+    },
+    {
+      "threshold": 0.7,
+      "top_k": 50,
+      "mean_precision": 0.515,
+      "mean_recall": 0.6789,
+      "mean_ndcg": 0.7768,
+      "macro_f1": 0.5857,
+      "queries_with_zero_results": [],
+      "per_query": [
+        {
+          "query_id": "constitution_preamble_01",
+          "relevant_in_corpus": 139,
+          "eligible_candidates": 141,
+          "returned_candidates": 50,
+          "relevant_returned": 49,
+          "precision": 0.98,
+          "recall": 0.35251798561151076,
+          "ndcg": 0.6347570907777618,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_rights_01",
+          "relevant_in_corpus": 15,
+          "eligible_candidates": 162,
+          "returned_candidates": 50,
+          "relevant_returned": 11,
+          "precision": 0.22,
+          "recall": 0.7333333333333333,
+          "ndcg": 0.6667034638740112,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_duties_01",
+          "relevant_in_corpus": 1,
+          "eligible_candidates": 182,
+          "returned_candidates": 50,
+          "relevant_returned": 1,
+          "precision": 0.02,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_citizenship_01",
+          "relevant_in_corpus": 11,
+          "eligible_candidates": 185,
+          "returned_candidates": 50,
+          "relevant_returned": 6,
+          "precision": 0.12,
+          "recall": 0.5454545454545454,
+          "ndcg": 0.8505105867394577,
+          "empty_result": false
+        },
+        {
+          "query_id": "epa_ocr_01",
+          "relevant_in_corpus": 4,
+          "eligible_candidates": 4,
+          "returned_candidates": 4,
+          "relevant_returned": 3,
+          "precision": 0.75,
+          "recall": 0.75,
+          "ndcg": 0.7683062334783846,
+          "empty_result": false
+        },
+        {
+          "query_id": "tables_01",
+          "relevant_in_corpus": 52,
+          "eligible_candidates": 36,
+          "returned_candidates": 36,
+          "relevant_returned": 36,
+          "precision": 1.0,
+          "recall": 0.6923076923076923,
+          "ndcg": 0.7406401088438644,
+          "empty_result": false
+        }
+      ]
+    },
+    {
+      "threshold": 0.3,
+      "top_k": 100,
+      "mean_precision": 0.1667,
+      "mean_recall": 0.0152,
+      "mean_ndcg": 0.0585,
+      "macro_f1": 0.0278,
+      "queries_with_zero_results": [
+        "constitution_preamble_01",
+        "constitution_rights_01",
+        "constitution_duties_01",
+        "epa_ocr_01",
+        "tables_01"
+      ],
+      "per_query": [
+        {
+          "query_id": "constitution_preamble_01",
+          "relevant_in_corpus": 139,
+          "eligible_candidates": 0,
+          "returned_candidates": 0,
+          "relevant_returned": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "empty_result": true
+        },
+        {
+          "query_id": "constitution_rights_01",
+          "relevant_in_corpus": 15,
+          "eligible_candidates": 0,
+          "returned_candidates": 0,
+          "relevant_returned": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "empty_result": true
+        },
+        {
+          "query_id": "constitution_duties_01",
+          "relevant_in_corpus": 1,
+          "eligible_candidates": 0,
+          "returned_candidates": 0,
+          "relevant_returned": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "empty_result": true
+        },
+        {
+          "query_id": "constitution_citizenship_01",
+          "relevant_in_corpus": 11,
+          "eligible_candidates": 1,
+          "returned_candidates": 1,
+          "relevant_returned": 1,
+          "precision": 1.0,
+          "recall": 0.09090909090909091,
+          "ndcg": 0.3507795389479096,
+          "empty_result": false
+        },
+        {
+          "query_id": "epa_ocr_01",
+          "relevant_in_corpus": 4,
+          "eligible_candidates": 0,
+          "returned_candidates": 0,
+          "relevant_returned": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "empty_result": true
+        },
+        {
+          "query_id": "tables_01",
+          "relevant_in_corpus": 52,
+          "eligible_candidates": 0,
+          "returned_candidates": 0,
+          "relevant_returned": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "empty_result": true
+        }
+      ]
+    },
+    {
+      "threshold": 0.325,
+      "top_k": 100,
+      "mean_precision": 0.3333,
+      "mean_recall": 0.1818,
+      "mean_ndcg": 0.2251,
+      "macro_f1": 0.2353,
+      "queries_with_zero_results": [
+        "constitution_preamble_01",
+        "constitution_rights_01",
+        "epa_ocr_01",
+        "tables_01"
+      ],
+      "per_query": [
+        {
+          "query_id": "constitution_preamble_01",
+          "relevant_in_corpus": 139,
+          "eligible_candidates": 0,
+          "returned_candidates": 0,
+          "relevant_returned": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "empty_result": true
+        },
+        {
+          "query_id": "constitution_rights_01",
+          "relevant_in_corpus": 15,
+          "eligible_candidates": 0,
+          "returned_candidates": 0,
+          "relevant_returned": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "empty_result": true
+        },
+        {
+          "query_id": "constitution_duties_01",
+          "relevant_in_corpus": 1,
+          "eligible_candidates": 1,
+          "returned_candidates": 1,
+          "relevant_returned": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_citizenship_01",
+          "relevant_in_corpus": 11,
+          "eligible_candidates": 1,
+          "returned_candidates": 1,
+          "relevant_returned": 1,
+          "precision": 1.0,
+          "recall": 0.09090909090909091,
+          "ndcg": 0.3507795389479096,
+          "empty_result": false
+        },
+        {
+          "query_id": "epa_ocr_01",
+          "relevant_in_corpus": 4,
+          "eligible_candidates": 0,
+          "returned_candidates": 0,
+          "relevant_returned": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "empty_result": true
+        },
+        {
+          "query_id": "tables_01",
+          "relevant_in_corpus": 52,
+          "eligible_candidates": 0,
+          "returned_candidates": 0,
+          "relevant_returned": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "empty_result": true
+        }
+      ]
+    },
+    {
+      "threshold": 0.35,
+      "top_k": 100,
+      "mean_precision": 0.3333,
+      "mean_recall": 0.197,
+      "mean_ndcg": 0.262,
+      "macro_f1": 0.2476,
+      "queries_with_zero_results": [
+        "constitution_preamble_01",
+        "constitution_rights_01",
+        "epa_ocr_01",
+        "tables_01"
+      ],
+      "per_query": [
+        {
+          "query_id": "constitution_preamble_01",
+          "relevant_in_corpus": 139,
+          "eligible_candidates": 0,
+          "returned_candidates": 0,
+          "relevant_returned": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "empty_result": true
+        },
+        {
+          "query_id": "constitution_rights_01",
+          "relevant_in_corpus": 15,
+          "eligible_candidates": 0,
+          "returned_candidates": 0,
+          "relevant_returned": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "empty_result": true
+        },
+        {
+          "query_id": "constitution_duties_01",
+          "relevant_in_corpus": 1,
+          "eligible_candidates": 1,
+          "returned_candidates": 1,
+          "relevant_returned": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_citizenship_01",
+          "relevant_in_corpus": 11,
+          "eligible_candidates": 2,
+          "returned_candidates": 2,
+          "relevant_returned": 2,
+          "precision": 1.0,
+          "recall": 0.18181818181818182,
+          "ndcg": 0.5720967870142236,
+          "empty_result": false
+        },
+        {
+          "query_id": "epa_ocr_01",
+          "relevant_in_corpus": 4,
+          "eligible_candidates": 0,
+          "returned_candidates": 0,
+          "relevant_returned": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "empty_result": true
+        },
+        {
+          "query_id": "tables_01",
+          "relevant_in_corpus": 52,
+          "eligible_candidates": 0,
+          "returned_candidates": 0,
+          "relevant_returned": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "empty_result": true
+        }
+      ]
+    },
+    {
+      "threshold": 0.375,
+      "top_k": 100,
+      "mean_precision": 0.5,
+      "mean_recall": 0.2081,
+      "mean_ndcg": 0.3085,
+      "macro_f1": 0.2939,
+      "queries_with_zero_results": [
+        "constitution_preamble_01",
+        "epa_ocr_01",
+        "tables_01"
+      ],
+      "per_query": [
+        {
+          "query_id": "constitution_preamble_01",
+          "relevant_in_corpus": 139,
+          "eligible_candidates": 0,
+          "returned_candidates": 0,
+          "relevant_returned": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "empty_result": true
+        },
+        {
+          "query_id": "constitution_rights_01",
+          "relevant_in_corpus": 15,
+          "eligible_candidates": 1,
+          "returned_candidates": 1,
+          "relevant_returned": 1,
+          "precision": 1.0,
+          "recall": 0.06666666666666667,
+          "ndcg": 0.2789306139584654,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_duties_01",
+          "relevant_in_corpus": 1,
+          "eligible_candidates": 1,
+          "returned_candidates": 1,
+          "relevant_returned": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_citizenship_01",
+          "relevant_in_corpus": 11,
+          "eligible_candidates": 2,
+          "returned_candidates": 2,
+          "relevant_returned": 2,
+          "precision": 1.0,
+          "recall": 0.18181818181818182,
+          "ndcg": 0.5720967870142236,
+          "empty_result": false
+        },
+        {
+          "query_id": "epa_ocr_01",
+          "relevant_in_corpus": 4,
+          "eligible_candidates": 0,
+          "returned_candidates": 0,
+          "relevant_returned": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "empty_result": true
+        },
+        {
+          "query_id": "tables_01",
+          "relevant_in_corpus": 52,
+          "eligible_candidates": 0,
+          "returned_candidates": 0,
+          "relevant_returned": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "empty_result": true
+        }
+      ]
+    },
+    {
+      "threshold": 0.4,
+      "top_k": 100,
+      "mean_precision": 0.5,
+      "mean_recall": 0.2232,
+      "mean_ndcg": 0.321,
+      "macro_f1": 0.3087,
+      "queries_with_zero_results": [
+        "constitution_preamble_01",
+        "epa_ocr_01",
+        "tables_01"
+      ],
+      "per_query": [
+        {
+          "query_id": "constitution_preamble_01",
+          "relevant_in_corpus": 139,
+          "eligible_candidates": 0,
+          "returned_candidates": 0,
+          "relevant_returned": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "empty_result": true
+        },
+        {
+          "query_id": "constitution_rights_01",
+          "relevant_in_corpus": 15,
+          "eligible_candidates": 1,
+          "returned_candidates": 1,
+          "relevant_returned": 1,
+          "precision": 1.0,
+          "recall": 0.06666666666666667,
+          "ndcg": 0.2789306139584654,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_duties_01",
+          "relevant_in_corpus": 1,
+          "eligible_candidates": 1,
+          "returned_candidates": 1,
+          "relevant_returned": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_citizenship_01",
+          "relevant_in_corpus": 11,
+          "eligible_candidates": 3,
+          "returned_candidates": 3,
+          "relevant_returned": 3,
+          "precision": 1.0,
+          "recall": 0.2727272727272727,
+          "ndcg": 0.6472638310744899,
+          "empty_result": false
+        },
+        {
+          "query_id": "epa_ocr_01",
+          "relevant_in_corpus": 4,
+          "eligible_candidates": 0,
+          "returned_candidates": 0,
+          "relevant_returned": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "empty_result": true
+        },
+        {
+          "query_id": "tables_01",
+          "relevant_in_corpus": 52,
+          "eligible_candidates": 0,
+          "returned_candidates": 0,
+          "relevant_returned": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "empty_result": true
+        }
+      ]
+    },
+    {
+      "threshold": 0.425,
+      "top_k": 100,
+      "mean_precision": 0.6667,
+      "mean_recall": 0.2244,
+      "mean_ndcg": 0.3491,
+      "macro_f1": 0.3358,
+      "queries_with_zero_results": [
+        "epa_ocr_01",
+        "tables_01"
+      ],
+      "per_query": [
+        {
+          "query_id": "constitution_preamble_01",
+          "relevant_in_corpus": 139,
+          "eligible_candidates": 1,
+          "returned_candidates": 1,
+          "relevant_returned": 1,
+          "precision": 1.0,
+          "recall": 0.007194244604316547,
+          "ndcg": 0.1681769685998776,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_rights_01",
+          "relevant_in_corpus": 15,
+          "eligible_candidates": 1,
+          "returned_candidates": 1,
+          "relevant_returned": 1,
+          "precision": 1.0,
+          "recall": 0.06666666666666667,
+          "ndcg": 0.2789306139584654,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_duties_01",
+          "relevant_in_corpus": 1,
+          "eligible_candidates": 1,
+          "returned_candidates": 1,
+          "relevant_returned": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_citizenship_01",
+          "relevant_in_corpus": 11,
+          "eligible_candidates": 3,
+          "returned_candidates": 3,
+          "relevant_returned": 3,
+          "precision": 1.0,
+          "recall": 0.2727272727272727,
+          "ndcg": 0.6472638310744899,
+          "empty_result": false
+        },
+        {
+          "query_id": "epa_ocr_01",
+          "relevant_in_corpus": 4,
+          "eligible_candidates": 0,
+          "returned_candidates": 0,
+          "relevant_returned": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "empty_result": true
+        },
+        {
+          "query_id": "tables_01",
+          "relevant_in_corpus": 52,
+          "eligible_candidates": 0,
+          "returned_candidates": 0,
+          "relevant_returned": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "empty_result": true
+        }
+      ]
+    },
+    {
+      "threshold": 0.45,
+      "top_k": 100,
+      "mean_precision": 0.6667,
+      "mean_recall": 0.2244,
+      "mean_ndcg": 0.3491,
+      "macro_f1": 0.3358,
+      "queries_with_zero_results": [
+        "epa_ocr_01",
+        "tables_01"
+      ],
+      "per_query": [
+        {
+          "query_id": "constitution_preamble_01",
+          "relevant_in_corpus": 139,
+          "eligible_candidates": 1,
+          "returned_candidates": 1,
+          "relevant_returned": 1,
+          "precision": 1.0,
+          "recall": 0.007194244604316547,
+          "ndcg": 0.1681769685998776,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_rights_01",
+          "relevant_in_corpus": 15,
+          "eligible_candidates": 1,
+          "returned_candidates": 1,
+          "relevant_returned": 1,
+          "precision": 1.0,
+          "recall": 0.06666666666666667,
+          "ndcg": 0.2789306139584654,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_duties_01",
+          "relevant_in_corpus": 1,
+          "eligible_candidates": 1,
+          "returned_candidates": 1,
+          "relevant_returned": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_citizenship_01",
+          "relevant_in_corpus": 11,
+          "eligible_candidates": 3,
+          "returned_candidates": 3,
+          "relevant_returned": 3,
+          "precision": 1.0,
+          "recall": 0.2727272727272727,
+          "ndcg": 0.6472638310744899,
+          "empty_result": false
+        },
+        {
+          "query_id": "epa_ocr_01",
+          "relevant_in_corpus": 4,
+          "eligible_candidates": 0,
+          "returned_candidates": 0,
+          "relevant_returned": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "empty_result": true
+        },
+        {
+          "query_id": "tables_01",
+          "relevant_in_corpus": 52,
+          "eligible_candidates": 0,
+          "returned_candidates": 0,
+          "relevant_returned": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "empty_result": true
+        }
+      ]
+    },
+    {
+      "threshold": 0.475,
+      "top_k": 100,
+      "mean_precision": 0.4722,
+      "mean_recall": 0.2408,
+      "mean_ndcg": 0.3768,
+      "macro_f1": 0.3189,
+      "queries_with_zero_results": [
+        "epa_ocr_01",
+        "tables_01"
+      ],
+      "per_query": [
+        {
+          "query_id": "constitution_preamble_01",
+          "relevant_in_corpus": 139,
+          "eligible_candidates": 2,
+          "returned_candidates": 2,
+          "relevant_returned": 2,
+          "precision": 1.0,
+          "recall": 0.014388489208633094,
+          "ndcg": 0.18333523336489413,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_rights_01",
+          "relevant_in_corpus": 15,
+          "eligible_candidates": 2,
+          "returned_candidates": 2,
+          "relevant_returned": 1,
+          "precision": 0.5,
+          "recall": 0.06666666666666667,
+          "ndcg": 0.2789306139584654,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_duties_01",
+          "relevant_in_corpus": 1,
+          "eligible_candidates": 3,
+          "returned_candidates": 3,
+          "relevant_returned": 1,
+          "precision": 0.3333333333333333,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_citizenship_01",
+          "relevant_in_corpus": 11,
+          "eligible_candidates": 4,
+          "returned_candidates": 4,
+          "relevant_returned": 4,
+          "precision": 1.0,
+          "recall": 0.36363636363636365,
+          "ndcg": 0.7983363555511473,
+          "empty_result": false
+        },
+        {
+          "query_id": "epa_ocr_01",
+          "relevant_in_corpus": 4,
+          "eligible_candidates": 0,
+          "returned_candidates": 0,
+          "relevant_returned": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "empty_result": true
+        },
+        {
+          "query_id": "tables_01",
+          "relevant_in_corpus": 52,
+          "eligible_candidates": 0,
+          "returned_candidates": 0,
+          "relevant_returned": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "empty_result": true
+        }
+      ]
+    },
+    {
+      "threshold": 0.5,
+      "top_k": 100,
+      "mean_precision": 0.3968,
+      "mean_recall": 0.2853,
+      "mean_ndcg": 0.4098,
+      "macro_f1": 0.332,
+      "queries_with_zero_results": [
+        "epa_ocr_01",
+        "tables_01"
+      ],
+      "per_query": [
+        {
+          "query_id": "constitution_preamble_01",
+          "relevant_in_corpus": 139,
+          "eligible_candidates": 8,
+          "returned_candidates": 8,
+          "relevant_returned": 8,
+          "precision": 1.0,
+          "recall": 0.05755395683453238,
+          "ndcg": 0.25982903505040855,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_rights_01",
+          "relevant_in_corpus": 15,
+          "eligible_candidates": 6,
+          "returned_candidates": 6,
+          "relevant_returned": 3,
+          "precision": 0.5,
+          "recall": 0.2,
+          "ndcg": 0.3812830695480474,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_duties_01",
+          "relevant_in_corpus": 1,
+          "eligible_candidates": 6,
+          "returned_candidates": 6,
+          "relevant_returned": 1,
+          "precision": 0.16666666666666666,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_citizenship_01",
+          "relevant_in_corpus": 11,
+          "eligible_candidates": 7,
+          "returned_candidates": 7,
+          "relevant_returned": 5,
+          "precision": 0.7142857142857143,
+          "recall": 0.45454545454545453,
+          "ndcg": 0.8177220768886383,
+          "empty_result": false
+        },
+        {
+          "query_id": "epa_ocr_01",
+          "relevant_in_corpus": 4,
+          "eligible_candidates": 0,
+          "returned_candidates": 0,
+          "relevant_returned": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "empty_result": true
+        },
+        {
+          "query_id": "tables_01",
+          "relevant_in_corpus": 52,
+          "eligible_candidates": 0,
+          "returned_candidates": 0,
+          "relevant_returned": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "empty_result": true
+        }
+      ]
+    },
+    {
+      "threshold": 0.525,
+      "top_k": 100,
+      "mean_precision": 0.2863,
+      "mean_recall": 0.3419,
+      "mean_ndcg": 0.4456,
+      "macro_f1": 0.3117,
+      "queries_with_zero_results": [
+        "epa_ocr_01",
+        "tables_01"
+      ],
+      "per_query": [
+        {
+          "query_id": "constitution_preamble_01",
+          "relevant_in_corpus": 139,
+          "eligible_candidates": 24,
+          "returned_candidates": 24,
+          "relevant_returned": 24,
+          "precision": 1.0,
+          "recall": 0.17266187050359713,
+          "ndcg": 0.36956726953292635,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_rights_01",
+          "relevant_in_corpus": 15,
+          "eligible_candidates": 14,
+          "returned_candidates": 14,
+          "relevant_returned": 5,
+          "precision": 0.35714285714285715,
+          "recall": 0.3333333333333333,
+          "ndcg": 0.45354957293782766,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_duties_01",
+          "relevant_in_corpus": 1,
+          "eligible_candidates": 10,
+          "returned_candidates": 10,
+          "relevant_returned": 1,
+          "precision": 0.1,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_citizenship_01",
+          "relevant_in_corpus": 11,
+          "eligible_candidates": 23,
+          "returned_candidates": 23,
+          "relevant_returned": 6,
+          "precision": 0.2608695652173913,
+          "recall": 0.5454545454545454,
+          "ndcg": 0.8505105867394577,
+          "empty_result": false
+        },
+        {
+          "query_id": "epa_ocr_01",
+          "relevant_in_corpus": 4,
+          "eligible_candidates": 0,
+          "returned_candidates": 0,
+          "relevant_returned": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "empty_result": true
+        },
+        {
+          "query_id": "tables_01",
+          "relevant_in_corpus": 52,
+          "eligible_candidates": 0,
+          "returned_candidates": 0,
+          "relevant_returned": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "empty_result": true
+        }
+      ]
+    },
+    {
+      "threshold": 0.55,
+      "top_k": 100,
+      "mean_precision": 0.4171,
+      "mean_recall": 0.424,
+      "mean_ndcg": 0.513,
+      "macro_f1": 0.4205,
+      "queries_with_zero_results": [
+        "epa_ocr_01"
+      ],
+      "per_query": [
+        {
+          "query_id": "constitution_preamble_01",
+          "relevant_in_corpus": 139,
+          "eligible_candidates": 36,
+          "returned_candidates": 36,
+          "relevant_returned": 36,
+          "precision": 1.0,
+          "recall": 0.2589928057553957,
+          "ndcg": 0.4371789012947739,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_rights_01",
+          "relevant_in_corpus": 15,
+          "eligible_candidates": 22,
+          "returned_candidates": 22,
+          "relevant_returned": 8,
+          "precision": 0.36363636363636365,
+          "recall": 0.5333333333333333,
+          "ndcg": 0.5608853097373914,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_duties_01",
+          "relevant_in_corpus": 1,
+          "eligible_candidates": 32,
+          "returned_candidates": 32,
+          "relevant_returned": 1,
+          "precision": 0.03125,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_citizenship_01",
+          "relevant_in_corpus": 11,
+          "eligible_candidates": 65,
+          "returned_candidates": 65,
+          "relevant_returned": 7,
+          "precision": 0.1076923076923077,
+          "recall": 0.6363636363636364,
+          "ndcg": 0.8588942266807341,
+          "empty_result": false
+        },
+        {
+          "query_id": "epa_ocr_01",
+          "relevant_in_corpus": 4,
+          "eligible_candidates": 0,
+          "returned_candidates": 0,
+          "relevant_returned": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "empty_result": true
+        },
+        {
+          "query_id": "tables_01",
+          "relevant_in_corpus": 52,
+          "eligible_candidates": 6,
+          "returned_candidates": 6,
+          "relevant_returned": 6,
+          "precision": 1.0,
+          "recall": 0.11538461538461539,
+          "ndcg": 0.22086206553948579,
+          "empty_result": false
+        }
+      ]
+    },
+    {
+      "threshold": 0.575,
+      "top_k": 100,
+      "mean_precision": 0.5589,
+      "mean_recall": 0.5342,
+      "mean_ndcg": 0.5946,
+      "macro_f1": 0.5463,
+      "queries_with_zero_results": [],
+      "per_query": [
+        {
+          "query_id": "constitution_preamble_01",
+          "relevant_in_corpus": 139,
+          "eligible_candidates": 43,
+          "returned_candidates": 43,
+          "relevant_returned": 42,
+          "precision": 0.9767441860465116,
+          "recall": 0.302158273381295,
+          "ndcg": 0.48200830668292044,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_rights_01",
+          "relevant_in_corpus": 15,
+          "eligible_candidates": 40,
+          "returned_candidates": 40,
+          "relevant_returned": 11,
+          "precision": 0.275,
+          "recall": 0.7333333333333333,
+          "ndcg": 0.6667034638740112,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_duties_01",
+          "relevant_in_corpus": 1,
+          "eligible_candidates": 63,
+          "returned_candidates": 63,
+          "relevant_returned": 1,
+          "precision": 0.015873015873015872,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_citizenship_01",
+          "relevant_in_corpus": 11,
+          "eligible_candidates": 93,
+          "returned_candidates": 93,
+          "relevant_returned": 8,
+          "precision": 0.08602150537634409,
+          "recall": 0.7272727272727273,
+          "ndcg": 0.8829556594993865,
+          "empty_result": false
+        },
+        {
+          "query_id": "epa_ocr_01",
+          "relevant_in_corpus": 4,
+          "eligible_candidates": 1,
+          "returned_candidates": 1,
+          "relevant_returned": 1,
+          "precision": 1.0,
+          "recall": 0.25,
+          "ndcg": 0.21114065435315313,
+          "empty_result": false
+        },
+        {
+          "query_id": "tables_01",
+          "relevant_in_corpus": 52,
+          "eligible_candidates": 10,
+          "returned_candidates": 10,
+          "relevant_returned": 10,
+          "precision": 1.0,
+          "recall": 0.19230769230769232,
+          "ndcg": 0.32501904090266176,
+          "empty_result": false
+        }
+      ]
+    },
+    {
+      "threshold": 0.6,
+      "top_k": 100,
+      "mean_precision": 0.5459,
+      "mean_recall": 0.6387,
+      "mean_ndcg": 0.6755,
+      "macro_f1": 0.5887,
+      "queries_with_zero_results": [],
+      "per_query": [
+        {
+          "query_id": "constitution_preamble_01",
+          "relevant_in_corpus": 139,
+          "eligible_candidates": 53,
+          "returned_candidates": 53,
+          "relevant_returned": 52,
+          "precision": 0.9811320754716981,
+          "recall": 0.37410071942446044,
+          "ndcg": 0.5247148475196527,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_rights_01",
+          "relevant_in_corpus": 15,
+          "eligible_candidates": 74,
+          "returned_candidates": 74,
+          "relevant_returned": 15,
+          "precision": 0.20270270270270271,
+          "recall": 1.0,
+          "ndcg": 0.7325699363085998,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_duties_01",
+          "relevant_in_corpus": 1,
+          "eligible_candidates": 86,
+          "returned_candidates": 86,
+          "relevant_returned": 1,
+          "precision": 0.011627906976744186,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_citizenship_01",
+          "relevant_in_corpus": 11,
+          "eligible_candidates": 121,
+          "returned_candidates": 100,
+          "relevant_returned": 8,
+          "precision": 0.08,
+          "recall": 0.7272727272727273,
+          "ndcg": 0.8829556594993865,
+          "empty_result": false
+        },
+        {
+          "query_id": "epa_ocr_01",
+          "relevant_in_corpus": 4,
+          "eligible_candidates": 2,
+          "returned_candidates": 2,
+          "relevant_returned": 2,
+          "precision": 1.0,
+          "recall": 0.5,
+          "ndcg": 0.5219754700663726,
+          "empty_result": false
+        },
+        {
+          "query_id": "tables_01",
+          "relevant_in_corpus": 52,
+          "eligible_candidates": 12,
+          "returned_candidates": 12,
+          "relevant_returned": 12,
+          "precision": 1.0,
+          "recall": 0.23076923076923078,
+          "ndcg": 0.3909073820801288,
+          "empty_result": false
+        }
+      ]
+    },
+    {
+      "threshold": 0.625,
+      "top_k": 100,
+      "mean_precision": 0.5351,
+      "mean_recall": 0.6807,
+      "mean_ndcg": 0.7092,
+      "macro_f1": 0.5992,
+      "queries_with_zero_results": [],
+      "per_query": [
+        {
+          "query_id": "constitution_preamble_01",
+          "relevant_in_corpus": 139,
+          "eligible_candidates": 74,
+          "returned_candidates": 74,
+          "relevant_returned": 71,
+          "precision": 0.9594594594594594,
+          "recall": 0.5107913669064749,
+          "ndcg": 0.632464915079523,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_rights_01",
+          "relevant_in_corpus": 15,
+          "eligible_candidates": 93,
+          "returned_candidates": 93,
+          "relevant_returned": 15,
+          "precision": 0.16129032258064516,
+          "recall": 1.0,
+          "ndcg": 0.7325699363085998,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_duties_01",
+          "relevant_in_corpus": 1,
+          "eligible_candidates": 124,
+          "returned_candidates": 100,
+          "relevant_returned": 1,
+          "precision": 0.01,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_citizenship_01",
+          "relevant_in_corpus": 11,
+          "eligible_candidates": 145,
+          "returned_candidates": 100,
+          "relevant_returned": 8,
+          "precision": 0.08,
+          "recall": 0.7272727272727273,
+          "ndcg": 0.8829556594993865,
+          "empty_result": false
+        },
+        {
+          "query_id": "epa_ocr_01",
+          "relevant_in_corpus": 4,
+          "eligible_candidates": 2,
+          "returned_candidates": 2,
+          "relevant_returned": 2,
+          "precision": 1.0,
+          "recall": 0.5,
+          "ndcg": 0.5219754700663726,
+          "empty_result": false
+        },
+        {
+          "query_id": "tables_01",
+          "relevant_in_corpus": 52,
+          "eligible_candidates": 18,
+          "returned_candidates": 18,
+          "relevant_returned": 18,
+          "precision": 1.0,
+          "recall": 0.34615384615384615,
+          "ndcg": 0.48498105537198327,
+          "empty_result": false
+        }
+      ]
+    },
+    {
+      "threshold": 0.65,
+      "top_k": 100,
+      "mean_precision": 0.5312,
+      "mean_recall": 0.79,
+      "mean_ndcg": 0.802,
+      "macro_f1": 0.6353,
+      "queries_with_zero_results": [],
+      "per_query": [
+        {
+          "query_id": "constitution_preamble_01",
+          "relevant_in_corpus": 139,
+          "eligible_candidates": 95,
+          "returned_candidates": 95,
+          "relevant_returned": 90,
+          "precision": 0.9473684210526315,
+          "recall": 0.6474820143884892,
+          "ndcg": 0.718623355302893,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_rights_01",
+          "relevant_in_corpus": 15,
+          "eligible_candidates": 117,
+          "returned_candidates": 100,
+          "relevant_returned": 15,
+          "precision": 0.15,
+          "recall": 1.0,
+          "ndcg": 0.7325699363085998,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_duties_01",
+          "relevant_in_corpus": 1,
+          "eligible_candidates": 149,
+          "returned_candidates": 100,
+          "relevant_returned": 1,
+          "precision": 0.01,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_citizenship_01",
+          "relevant_in_corpus": 11,
+          "eligible_candidates": 163,
+          "returned_candidates": 100,
+          "relevant_returned": 8,
+          "precision": 0.08,
+          "recall": 0.7272727272727273,
+          "ndcg": 0.8829556594993865,
+          "empty_result": false
+        },
+        {
+          "query_id": "epa_ocr_01",
+          "relevant_in_corpus": 4,
+          "eligible_candidates": 3,
+          "returned_candidates": 3,
+          "relevant_returned": 3,
+          "precision": 1.0,
+          "recall": 0.75,
+          "ndcg": 0.7683062334783846,
+          "empty_result": false
+        },
+        {
+          "query_id": "tables_01",
+          "relevant_in_corpus": 52,
+          "eligible_candidates": 32,
+          "returned_candidates": 32,
+          "relevant_returned": 32,
+          "precision": 1.0,
+          "recall": 0.6153846153846154,
+          "ndcg": 0.7096708653910768,
+          "empty_result": false
+        }
+      ]
+    },
+    {
+      "threshold": 0.675,
+      "top_k": 100,
+      "mean_precision": 0.5283,
+      "mean_recall": 0.7936,
+      "mean_ndcg": 0.8038,
+      "macro_f1": 0.6344,
+      "queries_with_zero_results": [],
+      "per_query": [
+        {
+          "query_id": "constitution_preamble_01",
+          "relevant_in_corpus": 139,
+          "eligible_candidates": 120,
+          "returned_candidates": 100,
+          "relevant_returned": 93,
+          "precision": 0.93,
+          "recall": 0.6690647482014388,
+          "ndcg": 0.7294956938296087,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_rights_01",
+          "relevant_in_corpus": 15,
+          "eligible_candidates": 144,
+          "returned_candidates": 100,
+          "relevant_returned": 15,
+          "precision": 0.15,
+          "recall": 1.0,
+          "ndcg": 0.7325699363085998,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_duties_01",
+          "relevant_in_corpus": 1,
+          "eligible_candidates": 169,
+          "returned_candidates": 100,
+          "relevant_returned": 1,
+          "precision": 0.01,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_citizenship_01",
+          "relevant_in_corpus": 11,
+          "eligible_candidates": 181,
+          "returned_candidates": 100,
+          "relevant_returned": 8,
+          "precision": 0.08,
+          "recall": 0.7272727272727273,
+          "ndcg": 0.8829556594993865,
+          "empty_result": false
+        },
+        {
+          "query_id": "epa_ocr_01",
+          "relevant_in_corpus": 4,
+          "eligible_candidates": 3,
+          "returned_candidates": 3,
+          "relevant_returned": 3,
+          "precision": 1.0,
+          "recall": 0.75,
+          "ndcg": 0.7683062334783846,
+          "empty_result": false
+        },
+        {
+          "query_id": "tables_01",
+          "relevant_in_corpus": 52,
+          "eligible_candidates": 32,
+          "returned_candidates": 32,
+          "relevant_returned": 32,
+          "precision": 1.0,
+          "recall": 0.6153846153846154,
+          "ndcg": 0.7096708653910768,
+          "empty_result": false
+        }
+      ]
+    },
+    {
+      "threshold": 0.7,
+      "top_k": 100,
+      "mean_precision": 0.4867,
+      "mean_recall": 0.8064,
+      "mean_ndcg": 0.8083,
+      "macro_f1": 0.607,
+      "queries_with_zero_results": [],
+      "per_query": [
+        {
+          "query_id": "constitution_preamble_01",
+          "relevant_in_corpus": 139,
+          "eligible_candidates": 141,
+          "returned_candidates": 100,
+          "relevant_returned": 93,
+          "precision": 0.93,
+          "recall": 0.6690647482014388,
+          "ndcg": 0.7294956938296087,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_rights_01",
+          "relevant_in_corpus": 15,
+          "eligible_candidates": 162,
+          "returned_candidates": 100,
+          "relevant_returned": 15,
+          "precision": 0.15,
+          "recall": 1.0,
+          "ndcg": 0.7325699363085998,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_duties_01",
+          "relevant_in_corpus": 1,
+          "eligible_candidates": 182,
+          "returned_candidates": 100,
+          "relevant_returned": 1,
+          "precision": 0.01,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "empty_result": false
+        },
+        {
+          "query_id": "constitution_citizenship_01",
+          "relevant_in_corpus": 11,
+          "eligible_candidates": 185,
+          "returned_candidates": 100,
+          "relevant_returned": 8,
+          "precision": 0.08,
+          "recall": 0.7272727272727273,
+          "ndcg": 0.8829556594993865,
+          "empty_result": false
+        },
+        {
+          "query_id": "epa_ocr_01",
+          "relevant_in_corpus": 4,
+          "eligible_candidates": 4,
+          "returned_candidates": 4,
+          "relevant_returned": 3,
+          "precision": 0.75,
+          "recall": 0.75,
+          "ndcg": 0.7683062334783846,
+          "empty_result": false
+        },
+        {
+          "query_id": "tables_01",
+          "relevant_in_corpus": 52,
+          "eligible_candidates": 36,
+          "returned_candidates": 36,
+          "relevant_returned": 36,
+          "precision": 1.0,
+          "recall": 0.6923076923076923,
+          "ndcg": 0.7361970633331957,
+          "empty_result": false
+        }
+      ]
+    }
+  ]
+}
