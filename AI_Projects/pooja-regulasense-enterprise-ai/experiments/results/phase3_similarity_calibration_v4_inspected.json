@@ -1,0 +1,1975 @@
+{
+  "created_at": "2026-12-26T15:09:46.188396+00:00",
+  "tenant_id": "d88e1cf1-645c-4051-b574-72a3e6841f27",
+  "embedding_model": "text-embedding-3-small",
+  "embedding_dimensions": 1536,
+  "query_count": 6,
+  "candidate_limit": 274,
+  "top_k": 10,
+  "evaluation_type": "proxy_relevance_not_human_judged",
+  "relevance_rules": {
+    "default": "document_match_and_expected_page_and_any_phrase",
+    "tables_01": "document_match_and_expected_page_and_all_phrases",
+    "epa_ocr_01": "document_match_and_expected_page_and_ocr_normalized_date"
+  },
+  "threshold_results": [
+    {
+      "threshold": 0.35,
+      "mean_candidates": 0.5,
+      "mean_precision_returned": 0.3333,
+      "mean_precision_at_10": 0.05,
+      "mean_candidate_pool_recall": 0.3333,
+      "queries_without_proxy_relevant_candidates": [],
+      "per_query": [
+        {
+          "query_id": "constitution_preamble_01",
+          "candidate_count": 0,
+          "returned_count": 0,
+          "relevant_in_candidate_pool": 1,
+          "relevant_returned": 0,
+          "precision_returned": 0.0,
+          "precision_at_10": 0.0,
+          "candidate_pool_recall": 0.0,
+          "minimum_distance": 0.4020719351459596,
+          "maximum_returned_distance": null,
+          "proxy_relevant_chunks": [
+            {
+              "chunk_id": "aa7f5443-ffd1-4f4f-b29d-76aeec03cfdd",
+              "page_start": 1,
+              "page_end": 1,
+              "distance": 0.4020719351459596
+            }
+          ]
+        },
+        {
+          "query_id": "constitution_rights_01",
+          "candidate_count": 0,
+          "returned_count": 0,
+          "relevant_in_candidate_pool": 7,
+          "relevant_returned": 0,
+          "precision_returned": 0.0,
+          "precision_at_10": 0.0,
+          "candidate_pool_recall": 0.0,
+          "minimum_distance": 0.3565926928799039,
+          "maximum_returned_distance": null,
+          "proxy_relevant_chunks": [
+            {
+              "chunk_id": "d9a6c133-2896-4d34-97fc-fafebe7f79d6",
+              "page_start": 6,
+              "page_end": 6,
+              "distance": 0.3565926928799039
+            },
+            {
+              "chunk_id": "3e928d76-c9e3-4c42-88b9-3389f4c483fa",
+              "page_start": 14,
+              "page_end": 14,
+              "distance": 0.49446672749652376
+            },
+            {
+              "chunk_id": "0194818d-2c6a-439b-8313-f1559498438d",
+              "page_start": 8,
+              "page_end": 8,
+              "distance": 0.5158059996923086
+            },
+            {
+              "chunk_id": "7480b1af-27bb-4c8b-a6a1-72c74ad8247d",
+              "page_start": 11,
+              "page_end": 11,
+              "distance": 0.5277898233292426
+            },
+            {
+              "chunk_id": "2d2757eb-fae2-4d54-8ffa-01ec0f9b5209",
+              "page_start": 11,
+              "page_end": 11,
+              "distance": 0.5576435142433742
+            },
+            {
+              "chunk_id": "f580b58d-23ed-49e5-bd38-6b2d40c3d4ac",
+              "page_start": 11,
+              "page_end": 12,
+              "distance": 0.5921058431056643
+            },
+            {
+              "chunk_id": "e9ad3df4-ee49-4f6c-a839-2e0a19668162",
+              "page_start": 10,
+              "page_end": 10,
+              "distance": 0.5944259578200792
+            }
+          ]
+        },
+        {
+          "query_id": "constitution_duties_01",
+          "candidate_count": 1,
+          "returned_count": 1,
+          "relevant_in_candidate_pool": 1,
+          "relevant_returned": 1,
+          "precision_returned": 1.0,
+          "precision_at_10": 0.1,
+          "candidate_pool_recall": 1.0,
+          "minimum_distance": 0.30938139432563516,
+          "maximum_returned_distance": 0.30938139432563516,
+          "proxy_relevant_chunks": [
+            {
+              "chunk_id": "9c6f52e3-1b81-4ebb-92d3-f592a8c09980",
+              "page_start": 19,
+              "page_end": 20,
+              "distance": 0.30938139432563516
+            }
+          ]
+        },
+        {
+          "query_id": "constitution_citizenship_01",
+          "candidate_count": 2,
+          "returned_count": 2,
+          "relevant_in_candidate_pool": 2,
+          "relevant_returned": 2,
+          "precision_returned": 1.0,
+          "precision_at_10": 0.2,
+          "candidate_pool_recall": 1.0,
+          "minimum_distance": 0.2942826536897596,
+          "maximum_returned_distance": 0.34451220642704017,
+          "proxy_relevant_chunks": [
+            {
+              "chunk_id": "cd1a7685-3810-488d-9bb0-34f3aa933ac9",
+              "page_start": 4,
+              "page_end": 4,
+              "distance": 0.2942826536897596
+            },
+            {
+              "chunk_id": "3dcc3858-7bb5-4a4b-96e6-a4cd8bc44886",
+              "page_start": 5,
+              "page_end": 5,
+              "distance": 0.34451220642704017
+            }
+          ]
+        },
+        {
+          "query_id": "epa_ocr_01",
+          "candidate_count": 0,
+          "returned_count": 0,
+          "relevant_in_candidate_pool": 1,
+          "relevant_returned": 0,
+          "precision_returned": 0.0,
+          "precision_at_10": 0.0,
+          "candidate_pool_recall": 0.0,
+          "minimum_distance": 0.5567313039674463,
+          "maximum_returned_distance": null,
+          "proxy_relevant_chunks": [
+            {
+              "chunk_id": "42a104e8-1f41-495b-8675-7750715d3a7a",
+              "page_start": 1,
+              "page_end": 1,
+              "distance": 0.5870230585917793
+            }
+          ]
+        },
+        {
+          "query_id": "tables_01",
+          "candidate_count": 0,
+          "returned_count": 0,
+          "relevant_in_candidate_pool": 2,
+          "relevant_returned": 0,
+          "precision_returned": 0.0,
+          "precision_at_10": 0.0,
+          "candidate_pool_recall": 0.0,
+          "minimum_distance": 0.5253725823646498,
+          "maximum_returned_distance": null,
+          "proxy_relevant_chunks": [
+            {
+              "chunk_id": "b4593bc7-7c81-474e-b49d-311ea3b79d2a",
+              "page_start": 7,
+              "page_end": 9,
+              "distance": 0.6404174411472372
+            },
+            {
+              "chunk_id": "1905db25-fedc-4002-9181-80e31ff50176",
+              "page_start": 7,
+              "page_end": 9,
+              "distance": 0.6404174411472372
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "threshold": 0.4,
+      "mean_candidates": 0.8333,
+      "mean_precision_returned": 0.4444,
+      "mean_precision_at_10": 0.0667,
+      "mean_candidate_pool_recall": 0.3571,
+      "queries_without_proxy_relevant_candidates": [],
+      "per_query": [
+        {
+          "query_id": "constitution_preamble_01",
+          "candidate_count": 0,
+          "returned_count": 0,
+          "relevant_in_candidate_pool": 1,
+          "relevant_returned": 0,
+          "precision_returned": 0.0,
+          "precision_at_10": 0.0,
+          "candidate_pool_recall": 0.0,
+          "minimum_distance": 0.4020719351459596,
+          "maximum_returned_distance": null,
+          "proxy_relevant_chunks": [
+            {
+              "chunk_id": "aa7f5443-ffd1-4f4f-b29d-76aeec03cfdd",
+              "page_start": 1,
+              "page_end": 1,
+              "distance": 0.4020719351459596
+            }
+          ]
+        },
+        {
+          "query_id": "constitution_rights_01",
+          "candidate_count": 1,
+          "returned_count": 1,
+          "relevant_in_candidate_pool": 7,
+          "relevant_returned": 1,
+          "precision_returned": 1.0,
+          "precision_at_10": 0.1,
+          "candidate_pool_recall": 0.14285714285714285,
+          "minimum_distance": 0.3565926928799039,
+          "maximum_returned_distance": 0.3565926928799039,
+          "proxy_relevant_chunks": [
+            {
+              "chunk_id": "d9a6c133-2896-4d34-97fc-fafebe7f79d6",
+              "page_start": 6,
+              "page_end": 6,
+              "distance": 0.3565926928799039
+            },
+            {
+              "chunk_id": "3e928d76-c9e3-4c42-88b9-3389f4c483fa",
+              "page_start": 14,
+              "page_end": 14,
+              "distance": 0.49446672749652376
+            },
+            {
+              "chunk_id": "0194818d-2c6a-439b-8313-f1559498438d",
+              "page_start": 8,
+              "page_end": 8,
+              "distance": 0.5158059996923086
+            },
+            {
+              "chunk_id": "7480b1af-27bb-4c8b-a6a1-72c74ad8247d",
+              "page_start": 11,
+              "page_end": 11,
+              "distance": 0.5277898233292426
+            },
+            {
+              "chunk_id": "2d2757eb-fae2-4d54-8ffa-01ec0f9b5209",
+              "page_start": 11,
+              "page_end": 11,
+              "distance": 0.5576435142433742
+            },
+            {
+              "chunk_id": "f580b58d-23ed-49e5-bd38-6b2d40c3d4ac",
+              "page_start": 11,
+              "page_end": 12,
+              "distance": 0.5921058431056643
+            },
+            {
+              "chunk_id": "e9ad3df4-ee49-4f6c-a839-2e0a19668162",
+              "page_start": 10,
+              "page_end": 10,
+              "distance": 0.5944259578200792
+            }
+          ]
+        },
+        {
+          "query_id": "constitution_duties_01",
+          "candidate_count": 1,
+          "returned_count": 1,
+          "relevant_in_candidate_pool": 1,
+          "relevant_returned": 1,
+          "precision_returned": 1.0,
+          "precision_at_10": 0.1,
+          "candidate_pool_recall": 1.0,
+          "minimum_distance": 0.30938139432563516,
+          "maximum_returned_distance": 0.30938139432563516,
+          "proxy_relevant_chunks": [
+            {
+              "chunk_id": "9c6f52e3-1b81-4ebb-92d3-f592a8c09980",
+              "page_start": 19,
+              "page_end": 20,
+              "distance": 0.30938139432563516
+            }
+          ]
+        },
+        {
+          "query_id": "constitution_citizenship_01",
+          "candidate_count": 3,
+          "returned_count": 3,
+          "relevant_in_candidate_pool": 2,
+          "relevant_returned": 2,
+          "precision_returned": 0.6666666666666666,
+          "precision_at_10": 0.2,
+          "candidate_pool_recall": 1.0,
+          "minimum_distance": 0.2942826536897596,
+          "maximum_returned_distance": 0.39832112297569944,
+          "proxy_relevant_chunks": [
+            {
+              "chunk_id": "cd1a7685-3810-488d-9bb0-34f3aa933ac9",
+              "page_start": 4,
+              "page_end": 4,
+              "distance": 0.2942826536897596
+            },
+            {
+              "chunk_id": "3dcc3858-7bb5-4a4b-96e6-a4cd8bc44886",
+              "page_start": 5,
+              "page_end": 5,
+              "distance": 0.34451220642704017
+            }
+          ]
+        },
+        {
+          "query_id": "epa_ocr_01",
+          "candidate_count": 0,
+          "returned_count": 0,
+          "relevant_in_candidate_pool": 1,
+          "relevant_returned": 0,
+          "precision_returned": 0.0,
+          "precision_at_10": 0.0,
+          "candidate_pool_recall": 0.0,
+          "minimum_distance": 0.5567313039674463,
+          "maximum_returned_distance": null,
+          "proxy_relevant_chunks": [
+            {
+              "chunk_id": "42a104e8-1f41-495b-8675-7750715d3a7a",
+              "page_start": 1,
+              "page_end": 1,
+              "distance": 0.5870230585917793
+            }
+          ]
+        },
+        {
+          "query_id": "tables_01",
+          "candidate_count": 0,
+          "returned_count": 0,
+          "relevant_in_candidate_pool": 2,
+          "relevant_returned": 0,
+          "precision_returned": 0.0,
+          "precision_at_10": 0.0,
+          "candidate_pool_recall": 0.0,
+          "minimum_distance": 0.5253725823646498,
+          "maximum_returned_distance": null,
+          "proxy_relevant_chunks": [
+            {
+              "chunk_id": "b4593bc7-7c81-474e-b49d-311ea3b79d2a",
+              "page_start": 7,
+              "page_end": 9,
+              "distance": 0.6404174411472372
+            },
+            {
+              "chunk_id": "1905db25-fedc-4002-9181-80e31ff50176",
+              "page_start": 7,
+              "page_end": 9,
+              "distance": 0.6404174411472372
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "threshold": 0.45,
+      "mean_candidates": 1.0,
+      "mean_precision_returned": 0.6111,
+      "mean_precision_at_10": 0.0833,
+      "mean_candidate_pool_recall": 0.5238,
+      "queries_without_proxy_relevant_candidates": [],
+      "per_query": [
+        {
+          "query_id": "constitution_preamble_01",
+          "candidate_count": 1,
+          "returned_count": 1,
+          "relevant_in_candidate_pool": 1,
+          "relevant_returned": 1,
+          "precision_returned": 1.0,
+          "precision_at_10": 0.1,
+          "candidate_pool_recall": 1.0,
+          "minimum_distance": 0.4020719351459596,
+          "maximum_returned_distance": 0.4020719351459596,
+          "proxy_relevant_chunks": [
+            {
+              "chunk_id": "aa7f5443-ffd1-4f4f-b29d-76aeec03cfdd",
+              "page_start": 1,
+              "page_end": 1,
+              "distance": 0.4020719351459596
+            }
+          ]
+        },
+        {
+          "query_id": "constitution_rights_01",
+          "candidate_count": 1,
+          "returned_count": 1,
+          "relevant_in_candidate_pool": 7,
+          "relevant_returned": 1,
+          "precision_returned": 1.0,
+          "precision_at_10": 0.1,
+          "candidate_pool_recall": 0.14285714285714285,
+          "minimum_distance": 0.3565926928799039,
+          "maximum_returned_distance": 0.3565926928799039,
+          "proxy_relevant_chunks": [
+            {
+              "chunk_id": "d9a6c133-2896-4d34-97fc-fafebe7f79d6",
+              "page_start": 6,
+              "page_end": 6,
+              "distance": 0.3565926928799039
+            },
+            {
+              "chunk_id": "3e928d76-c9e3-4c42-88b9-3389f4c483fa",
+              "page_start": 14,
+              "page_end": 14,
+              "distance": 0.49446672749652376
+            },
+            {
+              "chunk_id": "0194818d-2c6a-439b-8313-f1559498438d",
+              "page_start": 8,
+              "page_end": 8,
+              "distance": 0.5158059996923086
+            },
+            {
+              "chunk_id": "7480b1af-27bb-4c8b-a6a1-72c74ad8247d",
+              "page_start": 11,
+              "page_end": 11,
+              "distance": 0.5277898233292426
+            },
+            {
+              "chunk_id": "2d2757eb-fae2-4d54-8ffa-01ec0f9b5209",
+              "page_start": 11,
+              "page_end": 11,
+              "distance": 0.5576435142433742
+            },
+            {
+              "chunk_id": "f580b58d-23ed-49e5-bd38-6b2d40c3d4ac",
+              "page_start": 11,
+              "page_end": 12,
+              "distance": 0.5921058431056643
+            },
+            {
+              "chunk_id": "e9ad3df4-ee49-4f6c-a839-2e0a19668162",
+              "page_start": 10,
+              "page_end": 10,
+              "distance": 0.5944259578200792
+            }
+          ]
+        },
+        {
+          "query_id": "constitution_duties_01",
+          "candidate_count": 1,
+          "returned_count": 1,
+          "relevant_in_candidate_pool": 1,
+          "relevant_returned": 1,
+          "precision_returned": 1.0,
+          "precision_at_10": 0.1,
+          "candidate_pool_recall": 1.0,
+          "minimum_distance": 0.30938139432563516,
+          "maximum_returned_distance": 0.30938139432563516,
+          "proxy_relevant_chunks": [
+            {
+              "chunk_id": "9c6f52e3-1b81-4ebb-92d3-f592a8c09980",
+              "page_start": 19,
+              "page_end": 20,
+              "distance": 0.30938139432563516
+            }
+          ]
+        },
+        {
+          "query_id": "constitution_citizenship_01",
+          "candidate_count": 3,
+          "returned_count": 3,
+          "relevant_in_candidate_pool": 2,
+          "relevant_returned": 2,
+          "precision_returned": 0.6666666666666666,
+          "precision_at_10": 0.2,
+          "candidate_pool_recall": 1.0,
+          "minimum_distance": 0.2942826536897596,
+          "maximum_returned_distance": 0.39832112297569944,
+          "proxy_relevant_chunks": [
+            {
+              "chunk_id": "cd1a7685-3810-488d-9bb0-34f3aa933ac9",
+              "page_start": 4,
+              "page_end": 4,
+              "distance": 0.2942826536897596
+            },
+            {
+              "chunk_id": "3dcc3858-7bb5-4a4b-96e6-a4cd8bc44886",
+              "page_start": 5,
+              "page_end": 5,
+              "distance": 0.34451220642704017
+            }
+          ]
+        },
+        {
+          "query_id": "epa_ocr_01",
+          "candidate_count": 0,
+          "returned_count": 0,
+          "relevant_in_candidate_pool": 1,
+          "relevant_returned": 0,
+          "precision_returned": 0.0,
+          "precision_at_10": 0.0,
+          "candidate_pool_recall": 0.0,
+          "minimum_distance": 0.5567313039674463,
+          "maximum_returned_distance": null,
+          "proxy_relevant_chunks": [
+            {
+              "chunk_id": "42a104e8-1f41-495b-8675-7750715d3a7a",
+              "page_start": 1,
+              "page_end": 1,
+              "distance": 0.5870230585917793
+            }
+          ]
+        },
+        {
+          "query_id": "tables_01",
+          "candidate_count": 0,
+          "returned_count": 0,
+          "relevant_in_candidate_pool": 2,
+          "relevant_returned": 0,
+          "precision_returned": 0.0,
+          "precision_at_10": 0.0,
+          "candidate_pool_recall": 0.0,
+          "minimum_distance": 0.5253725823646498,
+          "maximum_returned_distance": null,
+          "proxy_relevant_chunks": [
+            {
+              "chunk_id": "b4593bc7-7c81-474e-b49d-311ea3b79d2a",
+              "page_start": 7,
+              "page_end": 9,
+              "distance": 0.6404174411472372
+            },
+            {
+              "chunk_id": "1905db25-fedc-4002-9181-80e31ff50176",
+              "page_start": 7,
+              "page_end": 9,
+              "distance": 0.6404174411472372
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "threshold": 0.5,
+      "mean_candidates": 4.5,
+      "mean_precision_returned": 0.1518,
+      "mean_precision_at_10": 0.1,
+      "mean_candidate_pool_recall": 0.5476,
+      "queries_without_proxy_relevant_candidates": [],
+      "per_query": [
+        {
+          "query_id": "constitution_preamble_01",
+          "candidate_count": 8,
+          "returned_count": 8,
+          "relevant_in_candidate_pool": 1,
+          "relevant_returned": 1,
+          "precision_returned": 0.125,
+          "precision_at_10": 0.1,
+          "candidate_pool_recall": 1.0,
+          "minimum_distance": 0.4020719351459596,
+          "maximum_returned_distance": 0.49956337497488845,
+          "proxy_relevant_chunks": [
+            {
+              "chunk_id": "aa7f5443-ffd1-4f4f-b29d-76aeec03cfdd",
+              "page_start": 1,
+              "page_end": 1,
+              "distance": 0.4020719351459596
+            }
+          ]
+        },
+        {
+          "query_id": "constitution_rights_01",
+          "candidate_count": 6,
+          "returned_count": 6,
+          "relevant_in_candidate_pool": 7,
+          "relevant_returned": 2,
+          "precision_returned": 0.3333333333333333,
+          "precision_at_10": 0.2,
+          "candidate_pool_recall": 0.2857142857142857,
+          "minimum_distance": 0.3565926928799039,
+          "maximum_returned_distance": 0.49446672749652376,
+          "proxy_relevant_chunks": [
+            {
+              "chunk_id": "d9a6c133-2896-4d34-97fc-fafebe7f79d6",
+              "page_start": 6,
+              "page_end": 6,
+              "distance": 0.3565926928799039
+            },
+            {
+              "chunk_id": "3e928d76-c9e3-4c42-88b9-3389f4c483fa",
+              "page_start": 14,
+              "page_end": 14,
+              "distance": 0.49446672749652376
+            },
+            {
+              "chunk_id": "0194818d-2c6a-439b-8313-f1559498438d",
+              "page_start": 8,
+              "page_end": 8,
+              "distance": 0.5158059996923086
+            },
+            {
+              "chunk_id": "7480b1af-27bb-4c8b-a6a1-72c74ad8247d",
+              "page_start": 11,
+              "page_end": 11,
+              "distance": 0.5277898233292426
+            },
+            {
+              "chunk_id": "2d2757eb-fae2-4d54-8ffa-01ec0f9b5209",
+              "page_start": 11,
+              "page_end": 11,
+              "distance": 0.5576435142433742
+            },
+            {
+              "chunk_id": "f580b58d-23ed-49e5-bd38-6b2d40c3d4ac",
+              "page_start": 11,
+              "page_end": 12,
+              "distance": 0.5921058431056643
+            },
+            {
+              "chunk_id": "e9ad3df4-ee49-4f6c-a839-2e0a19668162",
+              "page_start": 10,
+              "page_end": 10,
+              "distance": 0.5944259578200792
+            }
+          ]
+        },
+        {
+          "query_id": "constitution_duties_01",
+          "candidate_count": 6,
+          "returned_count": 6,
+          "relevant_in_candidate_pool": 1,
+          "relevant_returned": 1,
+          "precision_returned": 0.16666666666666666,
+          "precision_at_10": 0.1,
+          "candidate_pool_recall": 1.0,
+          "minimum_distance": 0.30938139432563516,
+          "maximum_returned_distance": 0.4969040039664031,
+          "proxy_relevant_chunks": [
+            {
+              "chunk_id": "9c6f52e3-1b81-4ebb-92d3-f592a8c09980",
+              "page_start": 19,
+              "page_end": 20,
+              "distance": 0.30938139432563516
+            }
+          ]
+        },
+        {
+          "query_id": "constitution_citizenship_01",
+          "candidate_count": 7,
+          "returned_count": 7,
+          "relevant_in_candidate_pool": 2,
+          "relevant_returned": 2,
+          "precision_returned": 0.2857142857142857,
+          "precision_at_10": 0.2,
+          "candidate_pool_recall": 1.0,
+          "minimum_distance": 0.2942826536897596,
+          "maximum_returned_distance": 0.4997704959048096,
+          "proxy_relevant_chunks": [
+            {
+              "chunk_id": "cd1a7685-3810-488d-9bb0-34f3aa933ac9",
+              "page_start": 4,
+              "page_end": 4,
+              "distance": 0.2942826536897596
+            },
+            {
+              "chunk_id": "3dcc3858-7bb5-4a4b-96e6-a4cd8bc44886",
+              "page_start": 5,
+              "page_end": 5,
+              "distance": 0.34451220642704017
+            }
+          ]
+        },
+        {
+          "query_id": "epa_ocr_01",
+          "candidate_count": 0,
+          "returned_count": 0,
+          "relevant_in_candidate_pool": 1,
+          "relevant_returned": 0,
+          "precision_returned": 0.0,
+          "precision_at_10": 0.0,
+          "candidate_pool_recall": 0.0,
+          "minimum_distance": 0.5567313039674463,
+          "maximum_returned_distance": null,
+          "proxy_relevant_chunks": [
+            {
+              "chunk_id": "42a104e8-1f41-495b-8675-7750715d3a7a",
+              "page_start": 1,
+              "page_end": 1,
+              "distance": 0.5870230585917793
+            }
+          ]
+        },
+        {
+          "query_id": "tables_01",
+          "candidate_count": 0,
+          "returned_count": 0,
+          "relevant_in_candidate_pool": 2,
+          "relevant_returned": 0,
+          "precision_returned": 0.0,
+          "precision_at_10": 0.0,
+          "candidate_pool_recall": 0.0,
+          "minimum_distance": 0.5253725823646498,
+          "maximum_returned_distance": null,
+          "proxy_relevant_chunks": [
+            {
+              "chunk_id": "b4593bc7-7c81-474e-b49d-311ea3b79d2a",
+              "page_start": 7,
+              "page_end": 9,
+              "distance": 0.6404174411472372
+            },
+            {
+              "chunk_id": "1905db25-fedc-4002-9181-80e31ff50176",
+              "page_start": 7,
+              "page_end": 9,
+              "distance": 0.6404174411472372
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "threshold": 0.525,
+      "mean_candidates": 11.8333,
+      "mean_precision_returned": 0.1167,
+      "mean_precision_at_10": 0.1167,
+      "mean_candidate_pool_recall": 0.5714,
+      "queries_without_proxy_relevant_candidates": [],
+      "per_query": [
+        {
+          "query_id": "constitution_preamble_01",
+          "candidate_count": 24,
+          "returned_count": 10,
+          "relevant_in_candidate_pool": 1,
+          "relevant_returned": 1,
+          "precision_returned": 0.1,
+          "precision_at_10": 0.1,
+          "candidate_pool_recall": 1.0,
+          "minimum_distance": 0.4020719351459596,
+          "maximum_returned_distance": 0.5033979969499709,
+          "proxy_relevant_chunks": [
+            {
+              "chunk_id": "aa7f5443-ffd1-4f4f-b29d-76aeec03cfdd",
+              "page_start": 1,
+              "page_end": 1,
+              "distance": 0.4020719351459596
+            }
+          ]
+        },
+        {
+          "query_id": "constitution_rights_01",
+          "candidate_count": 14,
+          "returned_count": 10,
+          "relevant_in_candidate_pool": 7,
+          "relevant_returned": 3,
+          "precision_returned": 0.3,
+          "precision_at_10": 0.3,
+          "candidate_pool_recall": 0.42857142857142855,
+          "minimum_distance": 0.3565926928799039,
+          "maximum_returned_distance": 0.5158059996923086,
+          "proxy_relevant_chunks": [
+            {
+              "chunk_id": "d9a6c133-2896-4d34-97fc-fafebe7f79d6",
+              "page_start": 6,
+              "page_end": 6,
+              "distance": 0.3565926928799039
+            },
+            {
+              "chunk_id": "3e928d76-c9e3-4c42-88b9-3389f4c483fa",
+              "page_start": 14,
+              "page_end": 14,
+              "distance": 0.49446672749652376
+            },
+            {
+              "chunk_id": "0194818d-2c6a-439b-8313-f1559498438d",
+              "page_start": 8,
+              "page_end": 8,
+              "distance": 0.5158059996923086
+            },
+            {
+              "chunk_id": "7480b1af-27bb-4c8b-a6a1-72c74ad8247d",
+              "page_start": 11,
+              "page_end": 11,
+              "distance": 0.5277898233292426
+            },
+            {
+              "chunk_id": "2d2757eb-fae2-4d54-8ffa-01ec0f9b5209",
+              "page_start": 11,
+              "page_end": 11,
+              "distance": 0.5576435142433742
+            },
+            {
+              "chunk_id": "f580b58d-23ed-49e5-bd38-6b2d40c3d4ac",
+              "page_start": 11,
+              "page_end": 12,
+              "distance": 0.5921058431056643
+            },
+            {
+              "chunk_id": "e9ad3df4-ee49-4f6c-a839-2e0a19668162",
+              "page_start": 10,
+              "page_end": 10,
+              "distance": 0.5944259578200792
+            }
+          ]
+        },
+        {
+          "query_id": "constitution_duties_01",
+          "candidate_count": 10,
+          "returned_count": 10,
+          "relevant_in_candidate_pool": 1,
+          "relevant_returned": 1,
+          "precision_returned": 0.1,
+          "precision_at_10": 0.1,
+          "candidate_pool_recall": 1.0,
+          "minimum_distance": 0.30938139432563516,
+          "maximum_returned_distance": 0.5201535408935749,
+          "proxy_relevant_chunks": [
+            {
+              "chunk_id": "9c6f52e3-1b81-4ebb-92d3-f592a8c09980",
+              "page_start": 19,
+              "page_end": 20,
+              "distance": 0.30938139432563516
+            }
+          ]
+        },
+        {
+          "query_id": "constitution_citizenship_01",
+          "candidate_count": 23,
+          "returned_count": 10,
+          "relevant_in_candidate_pool": 2,
+          "relevant_returned": 2,
+          "precision_returned": 0.2,
+          "precision_at_10": 0.2,
+          "candidate_pool_recall": 1.0,
+          "minimum_distance": 0.2942826536897596,
+          "maximum_returned_distance": 0.5049688875453751,
+          "proxy_relevant_chunks": [
+            {
+              "chunk_id": "cd1a7685-3810-488d-9bb0-34f3aa933ac9",
+              "page_start": 4,
+              "page_end": 4,
+              "distance": 0.2942826536897596
+            },
+            {
+              "chunk_id": "3dcc3858-7bb5-4a4b-96e6-a4cd8bc44886",
+              "page_start": 5,
+              "page_end": 5,
+              "distance": 0.34451220642704017
+            }
+          ]
+        },
+        {
+          "query_id": "epa_ocr_01",
+          "candidate_count": 0,
+          "returned_count": 0,
+          "relevant_in_candidate_pool": 1,
+          "relevant_returned": 0,
+          "precision_returned": 0.0,
+          "precision_at_10": 0.0,
+          "candidate_pool_recall": 0.0,
+          "minimum_distance": 0.5567313039674463,
+          "maximum_returned_distance": null,
+          "proxy_relevant_chunks": [
+            {
+              "chunk_id": "42a104e8-1f41-495b-8675-7750715d3a7a",
+              "page_start": 1,
+              "page_end": 1,
+              "distance": 0.5870230585917793
+            }
+          ]
+        },
+        {
+          "query_id": "tables_01",
+          "candidate_count": 0,
+          "returned_count": 0,
+          "relevant_in_candidate_pool": 2,
+          "relevant_returned": 0,
+          "precision_returned": 0.0,
+          "precision_at_10": 0.0,
+          "candidate_pool_recall": 0.0,
+          "minimum_distance": 0.5253725823646498,
+          "maximum_returned_distance": null,
+          "proxy_relevant_chunks": [
+            {
+              "chunk_id": "b4593bc7-7c81-474e-b49d-311ea3b79d2a",
+              "page_start": 7,
+              "page_end": 9,
+              "distance": 0.6404174411472372
+            },
+            {
+              "chunk_id": "1905db25-fedc-4002-9181-80e31ff50176",
+              "page_start": 7,
+              "page_end": 9,
+              "distance": 0.6404174411472372
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "threshold": 0.55,
+      "mean_candidates": 26.8333,
+      "mean_precision_returned": 0.1167,
+      "mean_precision_at_10": 0.1167,
+      "mean_candidate_pool_recall": 0.5714,
+      "queries_without_proxy_relevant_candidates": [],
+      "per_query": [
+        {
+          "query_id": "constitution_preamble_01",
+          "candidate_count": 36,
+          "returned_count": 10,
+          "relevant_in_candidate_pool": 1,
+          "relevant_returned": 1,
+          "precision_returned": 0.1,
+          "precision_at_10": 0.1,
+          "candidate_pool_recall": 1.0,
+          "minimum_distance": 0.4020719351459596,
+          "maximum_returned_distance": 0.5033979969499709,
+          "proxy_relevant_chunks": [
+            {
+              "chunk_id": "aa7f5443-ffd1-4f4f-b29d-76aeec03cfdd",
+              "page_start": 1,
+              "page_end": 1,
+              "distance": 0.4020719351459596
+            }
+          ]
+        },
+        {
+          "query_id": "constitution_rights_01",
+          "candidate_count": 22,
+          "returned_count": 10,
+          "relevant_in_candidate_pool": 7,
+          "relevant_returned": 3,
+          "precision_returned": 0.3,
+          "precision_at_10": 0.3,
+          "candidate_pool_recall": 0.42857142857142855,
+          "minimum_distance": 0.3565926928799039,
+          "maximum_returned_distance": 0.5158059996923086,
+          "proxy_relevant_chunks": [
+            {
+              "chunk_id": "d9a6c133-2896-4d34-97fc-fafebe7f79d6",
+              "page_start": 6,
+              "page_end": 6,
+              "distance": 0.3565926928799039
+            },
+            {
+              "chunk_id": "3e928d76-c9e3-4c42-88b9-3389f4c483fa",
+              "page_start": 14,
+              "page_end": 14,
+              "distance": 0.49446672749652376
+            },
+            {
+              "chunk_id": "0194818d-2c6a-439b-8313-f1559498438d",
+              "page_start": 8,
+              "page_end": 8,
+              "distance": 0.5158059996923086
+            },
+            {
+              "chunk_id": "7480b1af-27bb-4c8b-a6a1-72c74ad8247d",
+              "page_start": 11,
+              "page_end": 11,
+              "distance": 0.5277898233292426
+            },
+            {
+              "chunk_id": "2d2757eb-fae2-4d54-8ffa-01ec0f9b5209",
+              "page_start": 11,
+              "page_end": 11,
+              "distance": 0.5576435142433742
+            },
+            {
+              "chunk_id": "f580b58d-23ed-49e5-bd38-6b2d40c3d4ac",
+              "page_start": 11,
+              "page_end": 12,
+              "distance": 0.5921058431056643
+            },
+            {
+              "chunk_id": "e9ad3df4-ee49-4f6c-a839-2e0a19668162",
+              "page_start": 10,
+              "page_end": 10,
+              "distance": 0.5944259578200792
+            }
+          ]
+        },
+        {
+          "query_id": "constitution_duties_01",
+          "candidate_count": 32,
+          "returned_count": 10,
+          "relevant_in_candidate_pool": 1,
+          "relevant_returned": 1,
+          "precision_returned": 0.1,
+          "precision_at_10": 0.1,
+          "candidate_pool_recall": 1.0,
+          "minimum_distance": 0.30938139432563516,
+          "maximum_returned_distance": 0.5201535408935749,
+          "proxy_relevant_chunks": [
+            {
+              "chunk_id": "9c6f52e3-1b81-4ebb-92d3-f592a8c09980",
+              "page_start": 19,
+              "page_end": 20,
+              "distance": 0.30938139432563516
+            }
+          ]
+        },
+        {
+          "query_id": "constitution_citizenship_01",
+          "candidate_count": 65,
+          "returned_count": 10,
+          "relevant_in_candidate_pool": 2,
+          "relevant_returned": 2,
+          "precision_returned": 0.2,
+          "precision_at_10": 0.2,
+          "candidate_pool_recall": 1.0,
+          "minimum_distance": 0.2942826536897596,
+          "maximum_returned_distance": 0.5049688875453751,
+          "proxy_relevant_chunks": [
+            {
+              "chunk_id": "cd1a7685-3810-488d-9bb0-34f3aa933ac9",
+              "page_start": 4,
+              "page_end": 4,
+              "distance": 0.2942826536897596
+            },
+            {
+              "chunk_id": "3dcc3858-7bb5-4a4b-96e6-a4cd8bc44886",
+              "page_start": 5,
+              "page_end": 5,
+              "distance": 0.34451220642704017
+            }
+          ]
+        },
+        {
+          "query_id": "epa_ocr_01",
+          "candidate_count": 0,
+          "returned_count": 0,
+          "relevant_in_candidate_pool": 1,
+          "relevant_returned": 0,
+          "precision_returned": 0.0,
+          "precision_at_10": 0.0,
+          "candidate_pool_recall": 0.0,
+          "minimum_distance": 0.5567313039674463,
+          "maximum_returned_distance": null,
+          "proxy_relevant_chunks": [
+            {
+              "chunk_id": "42a104e8-1f41-495b-8675-7750715d3a7a",
+              "page_start": 1,
+              "page_end": 1,
+              "distance": 0.5870230585917793
+            }
+          ]
+        },
+        {
+          "query_id": "tables_01",
+          "candidate_count": 6,
+          "returned_count": 6,
+          "relevant_in_candidate_pool": 2,
+          "relevant_returned": 0,
+          "precision_returned": 0.0,
+          "precision_at_10": 0.0,
+          "candidate_pool_recall": 0.0,
+          "minimum_distance": 0.5253725823646498,
+          "maximum_returned_distance": 0.5481509484272349,
+          "proxy_relevant_chunks": [
+            {
+              "chunk_id": "b4593bc7-7c81-474e-b49d-311ea3b79d2a",
+              "page_start": 7,
+              "page_end": 9,
+              "distance": 0.6404174411472372
+            },
+            {
+              "chunk_id": "1905db25-fedc-4002-9181-80e31ff50176",
+              "page_start": 7,
+              "page_end": 9,
+              "distance": 0.6404174411472372
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "threshold": 0.575,
+      "mean_candidates": 41.6667,
+      "mean_precision_returned": 0.1167,
+      "mean_precision_at_10": 0.1167,
+      "mean_candidate_pool_recall": 0.5714,
+      "queries_without_proxy_relevant_candidates": [],
+      "per_query": [
+        {
+          "query_id": "constitution_preamble_01",
+          "candidate_count": 43,
+          "returned_count": 10,
+          "relevant_in_candidate_pool": 1,
+          "relevant_returned": 1,
+          "precision_returned": 0.1,
+          "precision_at_10": 0.1,
+          "candidate_pool_recall": 1.0,
+          "minimum_distance": 0.4020719351459596,
+          "maximum_returned_distance": 0.5033979969499709,
+          "proxy_relevant_chunks": [
+            {
+              "chunk_id": "aa7f5443-ffd1-4f4f-b29d-76aeec03cfdd",
+              "page_start": 1,
+              "page_end": 1,
+              "distance": 0.4020719351459596
+            }
+          ]
+        },
+        {
+          "query_id": "constitution_rights_01",
+          "candidate_count": 40,
+          "returned_count": 10,
+          "relevant_in_candidate_pool": 7,
+          "relevant_returned": 3,
+          "precision_returned": 0.3,
+          "precision_at_10": 0.3,
+          "candidate_pool_recall": 0.42857142857142855,
+          "minimum_distance": 0.3565926928799039,
+          "maximum_returned_distance": 0.5158059996923086,
+          "proxy_relevant_chunks": [
+            {
+              "chunk_id": "d9a6c133-2896-4d34-97fc-fafebe7f79d6",
+              "page_start": 6,
+              "page_end": 6,
+              "distance": 0.3565926928799039
+            },
+            {
+              "chunk_id": "3e928d76-c9e3-4c42-88b9-3389f4c483fa",
+              "page_start": 14,
+              "page_end": 14,
+              "distance": 0.49446672749652376
+            },
+            {
+              "chunk_id": "0194818d-2c6a-439b-8313-f1559498438d",
+              "page_start": 8,
+              "page_end": 8,
+              "distance": 0.5158059996923086
+            },
+            {
+              "chunk_id": "7480b1af-27bb-4c8b-a6a1-72c74ad8247d",
+              "page_start": 11,
+              "page_end": 11,
+              "distance": 0.5277898233292426
+            },
+            {
+              "chunk_id": "2d2757eb-fae2-4d54-8ffa-01ec0f9b5209",
+              "page_start": 11,
+              "page_end": 11,
+              "distance": 0.5576435142433742
+            },
+            {
+              "chunk_id": "f580b58d-23ed-49e5-bd38-6b2d40c3d4ac",
+              "page_start": 11,
+              "page_end": 12,
+              "distance": 0.5921058431056643
+            },
+            {
+              "chunk_id": "e9ad3df4-ee49-4f6c-a839-2e0a19668162",
+              "page_start": 10,
+              "page_end": 10,
+              "distance": 0.5944259578200792
+            }
+          ]
+        },
+        {
+          "query_id": "constitution_duties_01",
+          "candidate_count": 63,
+          "returned_count": 10,
+          "relevant_in_candidate_pool": 1,
+          "relevant_returned": 1,
+          "precision_returned": 0.1,
+          "precision_at_10": 0.1,
+          "candidate_pool_recall": 1.0,
+          "minimum_distance": 0.30938139432563516,
+          "maximum_returned_distance": 0.5201535408935749,
+          "proxy_relevant_chunks": [
+            {
+              "chunk_id": "9c6f52e3-1b81-4ebb-92d3-f592a8c09980",
+              "page_start": 19,
+              "page_end": 20,
+              "distance": 0.30938139432563516
+            }
+          ]
+        },
+        {
+          "query_id": "constitution_citizenship_01",
+          "candidate_count": 93,
+          "returned_count": 10,
+          "relevant_in_candidate_pool": 2,
+          "relevant_returned": 2,
+          "precision_returned": 0.2,
+          "precision_at_10": 0.2,
+          "candidate_pool_recall": 1.0,
+          "minimum_distance": 0.2942826536897596,
+          "maximum_returned_distance": 0.5049688875453751,
+          "proxy_relevant_chunks": [
+            {
+              "chunk_id": "cd1a7685-3810-488d-9bb0-34f3aa933ac9",
+              "page_start": 4,
+              "page_end": 4,
+              "distance": 0.2942826536897596
+            },
+            {
+              "chunk_id": "3dcc3858-7bb5-4a4b-96e6-a4cd8bc44886",
+              "page_start": 5,
+              "page_end": 5,
+              "distance": 0.34451220642704017
+            }
+          ]
+        },
+        {
+          "query_id": "epa_ocr_01",
+          "candidate_count": 1,
+          "returned_count": 1,
+          "relevant_in_candidate_pool": 1,
+          "relevant_returned": 0,
+          "precision_returned": 0.0,
+          "precision_at_10": 0.0,
+          "candidate_pool_recall": 0.0,
+          "minimum_distance": 0.5567313039674463,
+          "maximum_returned_distance": 0.5567313039674463,
+          "proxy_relevant_chunks": [
+            {
+              "chunk_id": "42a104e8-1f41-495b-8675-7750715d3a7a",
+              "page_start": 1,
+              "page_end": 1,
+              "distance": 0.5870230585917793
+            }
+          ]
+        },
+        {
+          "query_id": "tables_01",
+          "candidate_count": 10,
+          "returned_count": 10,
+          "relevant_in_candidate_pool": 2,
+          "relevant_returned": 0,
+          "precision_returned": 0.0,
+          "precision_at_10": 0.0,
+          "candidate_pool_recall": 0.0,
+          "minimum_distance": 0.5253725823646498,
+          "maximum_returned_distance": 0.5585250918629421,
+          "proxy_relevant_chunks": [
+            {
+              "chunk_id": "b4593bc7-7c81-474e-b49d-311ea3b79d2a",
+              "page_start": 7,
+              "page_end": 9,
+              "distance": 0.6404174411472372
+            },
+            {
+              "chunk_id": "1905db25-fedc-4002-9181-80e31ff50176",
+              "page_start": 7,
+              "page_end": 9,
+              "distance": 0.6404174411472372
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "threshold": 0.6,
+      "mean_candidates": 58.0,
+      "mean_precision_returned": 0.2,
+      "mean_precision_at_10": 0.1333,
+      "mean_candidate_pool_recall": 0.7381,
+      "queries_without_proxy_relevant_candidates": [],
+      "per_query": [
+        {
+          "query_id": "constitution_preamble_01",
+          "candidate_count": 53,
+          "returned_count": 10,
+          "relevant_in_candidate_pool": 1,
+          "relevant_returned": 1,
+          "precision_returned": 0.1,
+          "precision_at_10": 0.1,
+          "candidate_pool_recall": 1.0,
+          "minimum_distance": 0.4020719351459596,
+          "maximum_returned_distance": 0.5033979969499709,
+          "proxy_relevant_chunks": [
+            {
+              "chunk_id": "aa7f5443-ffd1-4f4f-b29d-76aeec03cfdd",
+              "page_start": 1,
+              "page_end": 1,
+              "distance": 0.4020719351459596
+            }
+          ]
+        },
+        {
+          "query_id": "constitution_rights_01",
+          "candidate_count": 74,
+          "returned_count": 10,
+          "relevant_in_candidate_pool": 7,
+          "relevant_returned": 3,
+          "precision_returned": 0.3,
+          "precision_at_10": 0.3,
+          "candidate_pool_recall": 0.42857142857142855,
+          "minimum_distance": 0.3565926928799039,
+          "maximum_returned_distance": 0.5158059996923086,
+          "proxy_relevant_chunks": [
+            {
+              "chunk_id": "d9a6c133-2896-4d34-97fc-fafebe7f79d6",
+              "page_start": 6,
+              "page_end": 6,
+              "distance": 0.3565926928799039
+            },
+            {
+              "chunk_id": "3e928d76-c9e3-4c42-88b9-3389f4c483fa",
+              "page_start": 14,
+              "page_end": 14,
+              "distance": 0.49446672749652376
+            },
+            {
+              "chunk_id": "0194818d-2c6a-439b-8313-f1559498438d",
+              "page_start": 8,
+              "page_end": 8,
+              "distance": 0.5158059996923086
+            },
+            {
+              "chunk_id": "7480b1af-27bb-4c8b-a6a1-72c74ad8247d",
+              "page_start": 11,
+              "page_end": 11,
+              "distance": 0.5277898233292426
+            },
+            {
+              "chunk_id": "2d2757eb-fae2-4d54-8ffa-01ec0f9b5209",
+              "page_start": 11,
+              "page_end": 11,
+              "distance": 0.5576435142433742
+            },
+            {
+              "chunk_id": "f580b58d-23ed-49e5-bd38-6b2d40c3d4ac",
+              "page_start": 11,
+              "page_end": 12,
+              "distance": 0.5921058431056643
+            },
+            {
+              "chunk_id": "e9ad3df4-ee49-4f6c-a839-2e0a19668162",
+              "page_start": 10,
+              "page_end": 10,
+              "distance": 0.5944259578200792
+            }
+          ]
+        },
+        {
+          "query_id": "constitution_duties_01",
+          "candidate_count": 86,
+          "returned_count": 10,
+          "relevant_in_candidate_pool": 1,
+          "relevant_returned": 1,
+          "precision_returned": 0.1,
+          "precision_at_10": 0.1,
+          "candidate_pool_recall": 1.0,
+          "minimum_distance": 0.30938139432563516,
+          "maximum_returned_distance": 0.5201535408935749,
+          "proxy_relevant_chunks": [
+            {
+              "chunk_id": "9c6f52e3-1b81-4ebb-92d3-f592a8c09980",
+              "page_start": 19,
+              "page_end": 20,
+              "distance": 0.30938139432563516
+            }
+          ]
+        },
+        {
+          "query_id": "constitution_citizenship_01",
+          "candidate_count": 121,
+          "returned_count": 10,
+          "relevant_in_candidate_pool": 2,
+          "relevant_returned": 2,
+          "precision_returned": 0.2,
+          "precision_at_10": 0.2,
+          "candidate_pool_recall": 1.0,
+          "minimum_distance": 0.2942826536897596,
+          "maximum_returned_distance": 0.5049688875453751,
+          "proxy_relevant_chunks": [
+            {
+              "chunk_id": "cd1a7685-3810-488d-9bb0-34f3aa933ac9",
+              "page_start": 4,
+              "page_end": 4,
+              "distance": 0.2942826536897596
+            },
+            {
+              "chunk_id": "3dcc3858-7bb5-4a4b-96e6-a4cd8bc44886",
+              "page_start": 5,
+              "page_end": 5,
+              "distance": 0.34451220642704017
+            }
+          ]
+        },
+        {
+          "query_id": "epa_ocr_01",
+          "candidate_count": 2,
+          "returned_count": 2,
+          "relevant_in_candidate_pool": 1,
+          "relevant_returned": 1,
+          "precision_returned": 0.5,
+          "precision_at_10": 0.1,
+          "candidate_pool_recall": 1.0,
+          "minimum_distance": 0.5567313039674463,
+          "maximum_returned_distance": 0.5870230585917793,
+          "proxy_relevant_chunks": [
+            {
+              "chunk_id": "42a104e8-1f41-495b-8675-7750715d3a7a",
+              "page_start": 1,
+              "page_end": 1,
+              "distance": 0.5870230585917793
+            }
+          ]
+        },
+        {
+          "query_id": "tables_01",
+          "candidate_count": 12,
+          "returned_count": 10,
+          "relevant_in_candidate_pool": 2,
+          "relevant_returned": 0,
+          "precision_returned": 0.0,
+          "precision_at_10": 0.0,
+          "candidate_pool_recall": 0.0,
+          "minimum_distance": 0.5253725823646498,
+          "maximum_returned_distance": 0.5585250918629421,
+          "proxy_relevant_chunks": [
+            {
+              "chunk_id": "b4593bc7-7c81-474e-b49d-311ea3b79d2a",
+              "page_start": 7,
+              "page_end": 9,
+              "distance": 0.6404174411472372
+            },
+            {
+              "chunk_id": "1905db25-fedc-4002-9181-80e31ff50176",
+              "page_start": 7,
+              "page_end": 9,
+              "distance": 0.6404174411472372
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "threshold": 0.625,
+      "mean_candidates": 76.0,
+      "mean_precision_returned": 0.2,
+      "mean_precision_at_10": 0.1333,
+      "mean_candidate_pool_recall": 0.7381,
+      "queries_without_proxy_relevant_candidates": [],
+      "per_query": [
+        {
+          "query_id": "constitution_preamble_01",
+          "candidate_count": 74,
+          "returned_count": 10,
+          "relevant_in_candidate_pool": 1,
+          "relevant_returned": 1,
+          "precision_returned": 0.1,
+          "precision_at_10": 0.1,
+          "candidate_pool_recall": 1.0,
+          "minimum_distance": 0.4020719351459596,
+          "maximum_returned_distance": 0.5033979969499709,
+          "proxy_relevant_chunks": [
+            {
+              "chunk_id": "aa7f5443-ffd1-4f4f-b29d-76aeec03cfdd",
+              "page_start": 1,
+              "page_end": 1,
+              "distance": 0.4020719351459596
+            }
+          ]
+        },
+        {
+          "query_id": "constitution_rights_01",
+          "candidate_count": 93,
+          "returned_count": 10,
+          "relevant_in_candidate_pool": 7,
+          "relevant_returned": 3,
+          "precision_returned": 0.3,
+          "precision_at_10": 0.3,
+          "candidate_pool_recall": 0.42857142857142855,
+          "minimum_distance": 0.3565926928799039,
+          "maximum_returned_distance": 0.5158059996923086,
+          "proxy_relevant_chunks": [
+            {
+              "chunk_id": "d9a6c133-2896-4d34-97fc-fafebe7f79d6",
+              "page_start": 6,
+              "page_end": 6,
+              "distance": 0.3565926928799039
+            },
+            {
+              "chunk_id": "3e928d76-c9e3-4c42-88b9-3389f4c483fa",
+              "page_start": 14,
+              "page_end": 14,
+              "distance": 0.49446672749652376
+            },
+            {
+              "chunk_id": "0194818d-2c6a-439b-8313-f1559498438d",
+              "page_start": 8,
+              "page_end": 8,
+              "distance": 0.5158059996923086
+            },
+            {
+              "chunk_id": "7480b1af-27bb-4c8b-a6a1-72c74ad8247d",
+              "page_start": 11,
+              "page_end": 11,
+              "distance": 0.5277898233292426
+            },
+            {
+              "chunk_id": "2d2757eb-fae2-4d54-8ffa-01ec0f9b5209",
+              "page_start": 11,
+              "page_end": 11,
+              "distance": 0.5576435142433742
+            },
+            {
+              "chunk_id": "f580b58d-23ed-49e5-bd38-6b2d40c3d4ac",
+              "page_start": 11,
+              "page_end": 12,
+              "distance": 0.5921058431056643
+            },
+            {
+              "chunk_id": "e9ad3df4-ee49-4f6c-a839-2e0a19668162",
+              "page_start": 10,
+              "page_end": 10,
+              "distance": 0.5944259578200792
+            }
+          ]
+        },
+        {
+          "query_id": "constitution_duties_01",
+          "candidate_count": 124,
+          "returned_count": 10,
+          "relevant_in_candidate_pool": 1,
+          "relevant_returned": 1,
+          "precision_returned": 0.1,
+          "precision_at_10": 0.1,
+          "candidate_pool_recall": 1.0,
+          "minimum_distance": 0.30938139432563516,
+          "maximum_returned_distance": 0.5201535408935749,
+          "proxy_relevant_chunks": [
+            {
+              "chunk_id": "9c6f52e3-1b81-4ebb-92d3-f592a8c09980",
+              "page_start": 19,
+              "page_end": 20,
+              "distance": 0.30938139432563516
+            }
+          ]
+        },
+        {
+          "query_id": "constitution_citizenship_01",
+          "candidate_count": 145,
+          "returned_count": 10,
+          "relevant_in_candidate_pool": 2,
+          "relevant_returned": 2,
+          "precision_returned": 0.2,
+          "precision_at_10": 0.2,
+          "candidate_pool_recall": 1.0,
+          "minimum_distance": 0.2942826536897596,
+          "maximum_returned_distance": 0.5049688875453751,
+          "proxy_relevant_chunks": [
+            {
+              "chunk_id": "cd1a7685-3810-488d-9bb0-34f3aa933ac9",
+              "page_start": 4,
+              "page_end": 4,
+              "distance": 0.2942826536897596
+            },
+            {
+              "chunk_id": "3dcc3858-7bb5-4a4b-96e6-a4cd8bc44886",
+              "page_start": 5,
+              "page_end": 5,
+              "distance": 0.34451220642704017
+            }
+          ]
+        },
+        {
+          "query_id": "epa_ocr_01",
+          "candidate_count": 2,
+          "returned_count": 2,
+          "relevant_in_candidate_pool": 1,
+          "relevant_returned": 1,
+          "precision_returned": 0.5,
+          "precision_at_10": 0.1,
+          "candidate_pool_recall": 1.0,
+          "minimum_distance": 0.5567313039674463,
+          "maximum_returned_distance": 0.5870230585917793,
+          "proxy_relevant_chunks": [
+            {
+              "chunk_id": "42a104e8-1f41-495b-8675-7750715d3a7a",
+              "page_start": 1,
+              "page_end": 1,
+              "distance": 0.5870230585917793
+            }
+          ]
+        },
+        {
+          "query_id": "tables_01",
+          "candidate_count": 18,
+          "returned_count": 10,
+          "relevant_in_candidate_pool": 2,
+          "relevant_returned": 0,
+          "precision_returned": 0.0,
+          "precision_at_10": 0.0,
+          "candidate_pool_recall": 0.0,
+          "minimum_distance": 0.5253725823646498,
+          "maximum_returned_distance": 0.5585250918629421,
+          "proxy_relevant_chunks": [
+            {
+              "chunk_id": "b4593bc7-7c81-474e-b49d-311ea3b79d2a",
+              "page_start": 7,
+              "page_end": 9,
+              "distance": 0.6404174411472372
+            },
+            {
+              "chunk_id": "1905db25-fedc-4002-9181-80e31ff50176",
+              "page_start": 7,
+              "page_end": 9,
+              "distance": 0.6404174411472372
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "threshold": 0.65,
+      "mean_candidates": 93.1667,
+      "mean_precision_returned": 0.1722,
+      "mean_precision_at_10": 0.1333,
+      "mean_candidate_pool_recall": 0.7381,
+      "queries_without_proxy_relevant_candidates": [],
+      "per_query": [
+        {
+          "query_id": "constitution_preamble_01",
+          "candidate_count": 95,
+          "returned_count": 10,
+          "relevant_in_candidate_pool": 1,
+          "relevant_returned": 1,
+          "precision_returned": 0.1,
+          "precision_at_10": 0.1,
+          "candidate_pool_recall": 1.0,
+          "minimum_distance": 0.4020719351459596,
+          "maximum_returned_distance": 0.5033979969499709,
+          "proxy_relevant_chunks": [
+            {
+              "chunk_id": "aa7f5443-ffd1-4f4f-b29d-76aeec03cfdd",
+              "page_start": 1,
+              "page_end": 1,
+              "distance": 0.4020719351459596
+            }
+          ]
+        },
+        {
+          "query_id": "constitution_rights_01",
+          "candidate_count": 117,
+          "returned_count": 10,
+          "relevant_in_candidate_pool": 7,
+          "relevant_returned": 3,
+          "precision_returned": 0.3,
+          "precision_at_10": 0.3,
+          "candidate_pool_recall": 0.42857142857142855,
+          "minimum_distance": 0.3565926928799039,
+          "maximum_returned_distance": 0.5158059996923086,
+          "proxy_relevant_chunks": [
+            {
+              "chunk_id": "d9a6c133-2896-4d34-97fc-fafebe7f79d6",
+              "page_start": 6,
+              "page_end": 6,
+              "distance": 0.3565926928799039
+            },
+            {
+              "chunk_id": "3e928d76-c9e3-4c42-88b9-3389f4c483fa",
+              "page_start": 14,
+              "page_end": 14,
+              "distance": 0.49446672749652376
+            },
+            {
+              "chunk_id": "0194818d-2c6a-439b-8313-f1559498438d",
+              "page_start": 8,
+              "page_end": 8,
+              "distance": 0.5158059996923086
+            },
+            {
+              "chunk_id": "7480b1af-27bb-4c8b-a6a1-72c74ad8247d",
+              "page_start": 11,
+              "page_end": 11,
+              "distance": 0.5277898233292426
+            },
+            {
+              "chunk_id": "2d2757eb-fae2-4d54-8ffa-01ec0f9b5209",
+              "page_start": 11,
+              "page_end": 11,
+              "distance": 0.5576435142433742
+            },
+            {
+              "chunk_id": "f580b58d-23ed-49e5-bd38-6b2d40c3d4ac",
+              "page_start": 11,
+              "page_end": 12,
+              "distance": 0.5921058431056643
+            },
+            {
+              "chunk_id": "e9ad3df4-ee49-4f6c-a839-2e0a19668162",
+              "page_start": 10,
+              "page_end": 10,
+              "distance": 0.5944259578200792
+            }
+          ]
+        },
+        {
+          "query_id": "constitution_duties_01",
+          "candidate_count": 149,
+          "returned_count": 10,
+          "relevant_in_candidate_pool": 1,
+          "relevant_returned": 1,
+          "precision_returned": 0.1,
+          "precision_at_10": 0.1,
+          "candidate_pool_recall": 1.0,
+          "minimum_distance": 0.30938139432563516,
+          "maximum_returned_distance": 0.5201535408935749,
+          "proxy_relevant_chunks": [
+            {
+              "chunk_id": "9c6f52e3-1b81-4ebb-92d3-f592a8c09980",
+              "page_start": 19,
+              "page_end": 20,
+              "distance": 0.30938139432563516
+            }
+          ]
+        },
+        {
+          "query_id": "constitution_citizenship_01",
+          "candidate_count": 163,
+          "returned_count": 10,
+          "relevant_in_candidate_pool": 2,
+          "relevant_returned": 2,
+          "precision_returned": 0.2,
+          "precision_at_10": 0.2,
+          "candidate_pool_recall": 1.0,
+          "minimum_distance": 0.2942826536897596,
+          "maximum_returned_distance": 0.5049688875453751,
+          "proxy_relevant_chunks": [
+            {
+              "chunk_id": "cd1a7685-3810-488d-9bb0-34f3aa933ac9",
+              "page_start": 4,
+              "page_end": 4,
+              "distance": 0.2942826536897596
+            },
+            {
+              "chunk_id": "3dcc3858-7bb5-4a4b-96e6-a4cd8bc44886",
+              "page_start": 5,
+              "page_end": 5,
+              "distance": 0.34451220642704017
+            }
+          ]
+        },
+        {
+          "query_id": "epa_ocr_01",
+          "candidate_count": 3,
+          "returned_count": 3,
+          "relevant_in_candidate_pool": 1,
+          "relevant_returned": 1,
+          "precision_returned": 0.3333333333333333,
+          "precision_at_10": 0.1,
+          "candidate_pool_recall": 1.0,
+          "minimum_distance": 0.5567313039674463,
+          "maximum_returned_distance": 0.6472089736913764,
+          "proxy_relevant_chunks": [
+            {
+              "chunk_id": "42a104e8-1f41-495b-8675-7750715d3a7a",
+              "page_start": 1,
+              "page_end": 1,
+              "distance": 0.5870230585917793
+            }
+          ]
+        },
+        {
+          "query_id": "tables_01",
+          "candidate_count": 32,
+          "returned_count": 10,
+          "relevant_in_candidate_pool": 2,
+          "relevant_returned": 0,
+          "precision_returned": 0.0,
+          "precision_at_10": 0.0,
+          "candidate_pool_recall": 0.0,
+          "minimum_distance": 0.5253725823646498,
+          "maximum_returned_distance": 0.5585250918629421,
+          "proxy_relevant_chunks": [
+            {
+              "chunk_id": "b4593bc7-7c81-474e-b49d-311ea3b79d2a",
+              "page_start": 7,
+              "page_end": 9,
+              "distance": 0.6404174411472372
+            },
+            {
+              "chunk_id": "1905db25-fedc-4002-9181-80e31ff50176",
+              "page_start": 7,
+              "page_end": 9,
+              "distance": 0.6404174411472372
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "threshold": 0.7,
+      "mean_candidates": 118.3333,
+      "mean_precision_returned": 0.1583,
+      "mean_precision_at_10": 0.1333,
+      "mean_candidate_pool_recall": 0.7381,
+      "queries_without_proxy_relevant_candidates": [],
+      "per_query": [
+        {
+          "query_id": "constitution_preamble_01",
+          "candidate_count": 141,
+          "returned_count": 10,
+          "relevant_in_candidate_pool": 1,
+          "relevant_returned": 1,
+          "precision_returned": 0.1,
+          "precision_at_10": 0.1,
+          "candidate_pool_recall": 1.0,
+          "minimum_distance": 0.4020719351459596,
+          "maximum_returned_distance": 0.5033979969499709,
+          "proxy_relevant_chunks": [
+            {
+              "chunk_id": "aa7f5443-ffd1-4f4f-b29d-76aeec03cfdd",
+              "page_start": 1,
+              "page_end": 1,
+              "distance": 0.4020719351459596
+            }
+          ]
+        },
+        {
+          "query_id": "constitution_rights_01",
+          "candidate_count": 162,
+          "returned_count": 10,
+          "relevant_in_candidate_pool": 7,
+          "relevant_returned": 3,
+          "precision_returned": 0.3,
+          "precision_at_10": 0.3,
+          "candidate_pool_recall": 0.42857142857142855,
+          "minimum_distance": 0.3565926928799039,
+          "maximum_returned_distance": 0.5158059996923086,
+          "proxy_relevant_chunks": [
+            {
+              "chunk_id": "d9a6c133-2896-4d34-97fc-fafebe7f79d6",
+              "page_start": 6,
+              "page_end": 6,
+              "distance": 0.3565926928799039
+            },
+            {
+              "chunk_id": "3e928d76-c9e3-4c42-88b9-3389f4c483fa",
+              "page_start": 14,
+              "page_end": 14,
+              "distance": 0.49446672749652376
+            },
+            {
+              "chunk_id": "0194818d-2c6a-439b-8313-f1559498438d",
+              "page_start": 8,
+              "page_end": 8,
+              "distance": 0.5158059996923086
+            },
+            {
+              "chunk_id": "7480b1af-27bb-4c8b-a6a1-72c74ad8247d",
+              "page_start": 11,
+              "page_end": 11,
+              "distance": 0.5277898233292426
+            },
+            {
+              "chunk_id": "2d2757eb-fae2-4d54-8ffa-01ec0f9b5209",
+              "page_start": 11,
+              "page_end": 11,
+              "distance": 0.5576435142433742
+            },
+            {
+              "chunk_id": "f580b58d-23ed-49e5-bd38-6b2d40c3d4ac",
+              "page_start": 11,
+              "page_end": 12,
+              "distance": 0.5921058431056643
+            },
+            {
+              "chunk_id": "e9ad3df4-ee49-4f6c-a839-2e0a19668162",
+              "page_start": 10,
+              "page_end": 10,
+              "distance": 0.5944259578200792
+            }
+          ]
+        },
+        {
+          "query_id": "constitution_duties_01",
+          "candidate_count": 182,
+          "returned_count": 10,
+          "relevant_in_candidate_pool": 1,
+          "relevant_returned": 1,
+          "precision_returned": 0.1,
+          "precision_at_10": 0.1,
+          "candidate_pool_recall": 1.0,
+          "minimum_distance": 0.30938139432563516,
+          "maximum_returned_distance": 0.5201535408935749,
+          "proxy_relevant_chunks": [
+            {
+              "chunk_id": "9c6f52e3-1b81-4ebb-92d3-f592a8c09980",
+              "page_start": 19,
+              "page_end": 20,
+              "distance": 0.30938139432563516
+            }
+          ]
+        },
+        {
+          "query_id": "constitution_citizenship_01",
+          "candidate_count": 185,
+          "returned_count": 10,
+          "relevant_in_candidate_pool": 2,
+          "relevant_returned": 2,
+          "precision_returned": 0.2,
+          "precision_at_10": 0.2,
+          "candidate_pool_recall": 1.0,
+          "minimum_distance": 0.2942826536897596,
+          "maximum_returned_distance": 0.5049688875453751,
+          "proxy_relevant_chunks": [
+            {
+              "chunk_id": "cd1a7685-3810-488d-9bb0-34f3aa933ac9",
+              "page_start": 4,
+              "page_end": 4,
+              "distance": 0.2942826536897596
+            },
+            {
+              "chunk_id": "3dcc3858-7bb5-4a4b-96e6-a4cd8bc44886",
+              "page_start": 5,
+              "page_end": 5,
+              "distance": 0.34451220642704017
+            }
+          ]
+        },
+        {
+          "query_id": "epa_ocr_01",
+          "candidate_count": 4,
+          "returned_count": 4,
+          "relevant_in_candidate_pool": 1,
+          "relevant_returned": 1,
+          "precision_returned": 0.25,
+          "precision_at_10": 0.1,
+          "candidate_pool_recall": 1.0,
+          "minimum_distance": 0.5567313039674463,
+          "maximum_returned_distance": 0.6862806953427782,
+          "proxy_relevant_chunks": [
+            {
+              "chunk_id": "42a104e8-1f41-495b-8675-7750715d3a7a",
+              "page_start": 1,
+              "page_end": 1,
+              "distance": 0.5870230585917793
+            }
+          ]
+        },
+        {
+          "query_id": "tables_01",
+          "candidate_count": 36,
+          "returned_count": 10,
+          "relevant_in_candidate_pool": 2,
+          "relevant_returned": 0,
+          "precision_returned": 0.0,
+          "precision_at_10": 0.0,
+          "candidate_pool_recall": 0.0,
+          "minimum_distance": 0.5253725823646498,
+          "maximum_returned_distance": 0.5585250918629421,
+          "proxy_relevant_chunks": [
+            {
+              "chunk_id": "b4593bc7-7c81-474e-b49d-311ea3b79d2a",
+              "page_start": 7,
+              "page_end": 9,
+              "distance": 0.6404174411472372
+            },
+            {
+              "chunk_id": "1905db25-fedc-4002-9181-80e31ff50176",
+              "page_start": 7,
+              "page_end": 9,
+              "distance": 0.6404174411472372
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

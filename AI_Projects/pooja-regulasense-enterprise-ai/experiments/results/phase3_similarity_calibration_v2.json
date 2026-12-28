@@ -1,0 +1,936 @@
+{
+  "created_at": "2026-12-26T14:25:43.278413+00:00",
+  "tenant_id": "d88e1cf1-645c-4051-b574-72a3e6841f27",
+  "embedding_model": "text-embedding-3-small",
+  "embedding_dimensions": 1536,
+  "query_count": 6,
+  "candidate_limit": 274,
+  "top_k": 10,
+  "evaluation_type": "proxy_relevance_not_human_judged",
+  "threshold_results": [
+    {
+      "threshold": 0.35,
+      "mean_candidates": 0.5,
+      "mean_precision_returned": 0.3333,
+      "mean_precision_at_10": 0.05,
+      "mean_candidate_pool_recall": 0.4,
+      "queries_without_proxy_relevant_candidates": [
+        "epa_ocr_01"
+      ],
+      "per_query": [
+        {
+          "query_id": "constitution_preamble_01",
+          "candidate_count": 0,
+          "returned_count": 0,
+          "relevant_in_candidate_pool": 1,
+          "relevant_returned": 0,
+          "precision_returned": 0.0,
+          "precision_at_10": 0.0,
+          "candidate_pool_recall": 0.0,
+          "minimum_distance": 0.402072,
+          "maximum_returned_distance": null
+        },
+        {
+          "query_id": "constitution_rights_01",
+          "candidate_count": 0,
+          "returned_count": 0,
+          "relevant_in_candidate_pool": 7,
+          "relevant_returned": 0,
+          "precision_returned": 0.0,
+          "precision_at_10": 0.0,
+          "candidate_pool_recall": 0.0,
+          "minimum_distance": 0.356593,
+          "maximum_returned_distance": null
+        },
+        {
+          "query_id": "constitution_duties_01",
+          "candidate_count": 1,
+          "returned_count": 1,
+          "relevant_in_candidate_pool": 1,
+          "relevant_returned": 1,
+          "precision_returned": 1.0,
+          "precision_at_10": 0.1,
+          "candidate_pool_recall": 1.0,
+          "minimum_distance": 0.309381,
+          "maximum_returned_distance": 0.309381
+        },
+        {
+          "query_id": "constitution_citizenship_01",
+          "candidate_count": 2,
+          "returned_count": 2,
+          "relevant_in_candidate_pool": 2,
+          "relevant_returned": 2,
+          "precision_returned": 1.0,
+          "precision_at_10": 0.2,
+          "candidate_pool_recall": 1.0,
+          "minimum_distance": 0.294239,
+          "maximum_returned_distance": 0.344453
+        },
+        {
+          "query_id": "epa_ocr_01",
+          "candidate_count": 0,
+          "returned_count": 0,
+          "relevant_in_candidate_pool": 0,
+          "relevant_returned": 0,
+          "precision_returned": 0.0,
+          "precision_at_10": 0.0,
+          "candidate_pool_recall": null,
+          "minimum_distance": 0.556784,
+          "maximum_returned_distance": null
+        },
+        {
+          "query_id": "tables_01",
+          "candidate_count": 0,
+          "returned_count": 0,
+          "relevant_in_candidate_pool": 12,
+          "relevant_returned": 0,
+          "precision_returned": 0.0,
+          "precision_at_10": 0.0,
+          "candidate_pool_recall": 0.0,
+          "minimum_distance": 0.525373,
+          "maximum_returned_distance": null
+        }
+      ]
+    },
+    {
+      "threshold": 0.4,
+      "mean_candidates": 0.83,
+      "mean_precision_returned": 0.4445,
+      "mean_precision_at_10": 0.0667,
+      "mean_candidate_pool_recall": 0.4286,
+      "queries_without_proxy_relevant_candidates": [
+        "epa_ocr_01"
+      ],
+      "per_query": [
+        {
+          "query_id": "constitution_preamble_01",
+          "candidate_count": 0,
+          "returned_count": 0,
+          "relevant_in_candidate_pool": 1,
+          "relevant_returned": 0,
+          "precision_returned": 0.0,
+          "precision_at_10": 0.0,
+          "candidate_pool_recall": 0.0,
+          "minimum_distance": 0.402072,
+          "maximum_returned_distance": null
+        },
+        {
+          "query_id": "constitution_rights_01",
+          "candidate_count": 1,
+          "returned_count": 1,
+          "relevant_in_candidate_pool": 7,
+          "relevant_returned": 1,
+          "precision_returned": 1.0,
+          "precision_at_10": 0.1,
+          "candidate_pool_recall": 0.1429,
+          "minimum_distance": 0.356593,
+          "maximum_returned_distance": 0.356593
+        },
+        {
+          "query_id": "constitution_duties_01",
+          "candidate_count": 1,
+          "returned_count": 1,
+          "relevant_in_candidate_pool": 1,
+          "relevant_returned": 1,
+          "precision_returned": 1.0,
+          "precision_at_10": 0.1,
+          "candidate_pool_recall": 1.0,
+          "minimum_distance": 0.309381,
+          "maximum_returned_distance": 0.309381
+        },
+        {
+          "query_id": "constitution_citizenship_01",
+          "candidate_count": 3,
+          "returned_count": 3,
+          "relevant_in_candidate_pool": 2,
+          "relevant_returned": 2,
+          "precision_returned": 0.6667,
+          "precision_at_10": 0.2,
+          "candidate_pool_recall": 1.0,
+          "minimum_distance": 0.294239,
+          "maximum_returned_distance": 0.398275
+        },
+        {
+          "query_id": "epa_ocr_01",
+          "candidate_count": 0,
+          "returned_count": 0,
+          "relevant_in_candidate_pool": 0,
+          "relevant_returned": 0,
+          "precision_returned": 0.0,
+          "precision_at_10": 0.0,
+          "candidate_pool_recall": null,
+          "minimum_distance": 0.556784,
+          "maximum_returned_distance": null
+        },
+        {
+          "query_id": "tables_01",
+          "candidate_count": 0,
+          "returned_count": 0,
+          "relevant_in_candidate_pool": 12,
+          "relevant_returned": 0,
+          "precision_returned": 0.0,
+          "precision_at_10": 0.0,
+          "candidate_pool_recall": 0.0,
+          "minimum_distance": 0.525373,
+          "maximum_returned_distance": null
+        }
+      ]
+    },
+    {
+      "threshold": 0.45,
+      "mean_candidates": 1,
+      "mean_precision_returned": 0.6111,
+      "mean_precision_at_10": 0.0833,
+      "mean_candidate_pool_recall": 0.6286,
+      "queries_without_proxy_relevant_candidates": [
+        "epa_ocr_01"
+      ],
+      "per_query": [
+        {
+          "query_id": "constitution_preamble_01",
+          "candidate_count": 1,
+          "returned_count": 1,
+          "relevant_in_candidate_pool": 1,
+          "relevant_returned": 1,
+          "precision_returned": 1.0,
+          "precision_at_10": 0.1,
+          "candidate_pool_recall": 1.0,
+          "minimum_distance": 0.402072,
+          "maximum_returned_distance": 0.402072
+        },
+        {
+          "query_id": "constitution_rights_01",
+          "candidate_count": 1,
+          "returned_count": 1,
+          "relevant_in_candidate_pool": 7,
+          "relevant_returned": 1,
+          "precision_returned": 1.0,
+          "precision_at_10": 0.1,
+          "candidate_pool_recall": 0.1429,
+          "minimum_distance": 0.356593,
+          "maximum_returned_distance": 0.356593
+        },
+        {
+          "query_id": "constitution_duties_01",
+          "candidate_count": 1,
+          "returned_count": 1,
+          "relevant_in_candidate_pool": 1,
+          "relevant_returned": 1,
+          "precision_returned": 1.0,
+          "precision_at_10": 0.1,
+          "candidate_pool_recall": 1.0,
+          "minimum_distance": 0.309381,
+          "maximum_returned_distance": 0.309381
+        },
+        {
+          "query_id": "constitution_citizenship_01",
+          "candidate_count": 3,
+          "returned_count": 3,
+          "relevant_in_candidate_pool": 2,
+          "relevant_returned": 2,
+          "precision_returned": 0.6667,
+          "precision_at_10": 0.2,
+          "candidate_pool_recall": 1.0,
+          "minimum_distance": 0.294239,
+          "maximum_returned_distance": 0.398275
+        },
+        {
+          "query_id": "epa_ocr_01",
+          "candidate_count": 0,
+          "returned_count": 0,
+          "relevant_in_candidate_pool": 0,
+          "relevant_returned": 0,
+          "precision_returned": 0.0,
+          "precision_at_10": 0.0,
+          "candidate_pool_recall": null,
+          "minimum_distance": 0.556784,
+          "maximum_returned_distance": null
+        },
+        {
+          "query_id": "tables_01",
+          "candidate_count": 0,
+          "returned_count": 0,
+          "relevant_in_candidate_pool": 12,
+          "relevant_returned": 0,
+          "precision_returned": 0.0,
+          "precision_at_10": 0.0,
+          "candidate_pool_recall": 0.0,
+          "minimum_distance": 0.525373,
+          "maximum_returned_distance": null
+        }
+      ]
+    },
+    {
+      "threshold": 0.5,
+      "mean_candidates": 4.5,
+      "mean_precision_returned": 0.1518,
+      "mean_precision_at_10": 0.1,
+      "mean_candidate_pool_recall": 0.6571,
+      "queries_without_proxy_relevant_candidates": [
+        "epa_ocr_01"
+      ],
+      "per_query": [
+        {
+          "query_id": "constitution_preamble_01",
+          "candidate_count": 8,
+          "returned_count": 8,
+          "relevant_in_candidate_pool": 1,
+          "relevant_returned": 1,
+          "precision_returned": 0.125,
+          "precision_at_10": 0.1,
+          "candidate_pool_recall": 1.0,
+          "minimum_distance": 0.402072,
+          "maximum_returned_distance": 0.499563
+        },
+        {
+          "query_id": "constitution_rights_01",
+          "candidate_count": 6,
+          "returned_count": 6,
+          "relevant_in_candidate_pool": 7,
+          "relevant_returned": 2,
+          "precision_returned": 0.3333,
+          "precision_at_10": 0.2,
+          "candidate_pool_recall": 0.2857,
+          "minimum_distance": 0.356593,
+          "maximum_returned_distance": 0.494467
+        },
+        {
+          "query_id": "constitution_duties_01",
+          "candidate_count": 6,
+          "returned_count": 6,
+          "relevant_in_candidate_pool": 1,
+          "relevant_returned": 1,
+          "precision_returned": 0.1667,
+          "precision_at_10": 0.1,
+          "candidate_pool_recall": 1.0,
+          "minimum_distance": 0.309381,
+          "maximum_returned_distance": 0.496904
+        },
+        {
+          "query_id": "constitution_citizenship_01",
+          "candidate_count": 7,
+          "returned_count": 7,
+          "relevant_in_candidate_pool": 2,
+          "relevant_returned": 2,
+          "precision_returned": 0.2857,
+          "precision_at_10": 0.2,
+          "candidate_pool_recall": 1.0,
+          "minimum_distance": 0.294239,
+          "maximum_returned_distance": 0.499689
+        },
+        {
+          "query_id": "epa_ocr_01",
+          "candidate_count": 0,
+          "returned_count": 0,
+          "relevant_in_candidate_pool": 0,
+          "relevant_returned": 0,
+          "precision_returned": 0.0,
+          "precision_at_10": 0.0,
+          "candidate_pool_recall": null,
+          "minimum_distance": 0.556784,
+          "maximum_returned_distance": null
+        },
+        {
+          "query_id": "tables_01",
+          "candidate_count": 0,
+          "returned_count": 0,
+          "relevant_in_candidate_pool": 12,
+          "relevant_returned": 0,
+          "precision_returned": 0.0,
+          "precision_at_10": 0.0,
+          "candidate_pool_recall": 0.0,
+          "minimum_distance": 0.525373,
+          "maximum_returned_distance": null
+        }
+      ]
+    },
+    {
+      "threshold": 0.525,
+      "mean_candidates": 12,
+      "mean_precision_returned": 0.1167,
+      "mean_precision_at_10": 0.1167,
+      "mean_candidate_pool_recall": 0.6857,
+      "queries_without_proxy_relevant_candidates": [
+        "epa_ocr_01"
+      ],
+      "per_query": [
+        {
+          "query_id": "constitution_preamble_01",
+          "candidate_count": 24,
+          "returned_count": 10,
+          "relevant_in_candidate_pool": 1,
+          "relevant_returned": 1,
+          "precision_returned": 0.1,
+          "precision_at_10": 0.1,
+          "candidate_pool_recall": 1.0,
+          "minimum_distance": 0.402072,
+          "maximum_returned_distance": 0.503398
+        },
+        {
+          "query_id": "constitution_rights_01",
+          "candidate_count": 14,
+          "returned_count": 10,
+          "relevant_in_candidate_pool": 7,
+          "relevant_returned": 3,
+          "precision_returned": 0.3,
+          "precision_at_10": 0.3,
+          "candidate_pool_recall": 0.4286,
+          "minimum_distance": 0.356593,
+          "maximum_returned_distance": 0.515806
+        },
+        {
+          "query_id": "constitution_duties_01",
+          "candidate_count": 10,
+          "returned_count": 10,
+          "relevant_in_candidate_pool": 1,
+          "relevant_returned": 1,
+          "precision_returned": 0.1,
+          "precision_at_10": 0.1,
+          "candidate_pool_recall": 1.0,
+          "minimum_distance": 0.309381,
+          "maximum_returned_distance": 0.520154
+        },
+        {
+          "query_id": "constitution_citizenship_01",
+          "candidate_count": 24,
+          "returned_count": 10,
+          "relevant_in_candidate_pool": 2,
+          "relevant_returned": 2,
+          "precision_returned": 0.2,
+          "precision_at_10": 0.2,
+          "candidate_pool_recall": 1.0,
+          "minimum_distance": 0.294239,
+          "maximum_returned_distance": 0.504889
+        },
+        {
+          "query_id": "epa_ocr_01",
+          "candidate_count": 0,
+          "returned_count": 0,
+          "relevant_in_candidate_pool": 0,
+          "relevant_returned": 0,
+          "precision_returned": 0.0,
+          "precision_at_10": 0.0,
+          "candidate_pool_recall": null,
+          "minimum_distance": 0.556784,
+          "maximum_returned_distance": null
+        },
+        {
+          "query_id": "tables_01",
+          "candidate_count": 0,
+          "returned_count": 0,
+          "relevant_in_candidate_pool": 12,
+          "relevant_returned": 0,
+          "precision_returned": 0.0,
+          "precision_at_10": 0.0,
+          "candidate_pool_recall": 0.0,
+          "minimum_distance": 0.525373,
+          "maximum_returned_distance": null
+        }
+      ]
+    },
+    {
+      "threshold": 0.55,
+      "mean_candidates": 26.83,
+      "mean_precision_returned": 0.2278,
+      "mean_precision_at_10": 0.1833,
+      "mean_candidate_pool_recall": 0.7524,
+      "queries_without_proxy_relevant_candidates": [
+        "epa_ocr_01"
+      ],
+      "per_query": [
+        {
+          "query_id": "constitution_preamble_01",
+          "candidate_count": 36,
+          "returned_count": 10,
+          "relevant_in_candidate_pool": 1,
+          "relevant_returned": 1,
+          "precision_returned": 0.1,
+          "precision_at_10": 0.1,
+          "candidate_pool_recall": 1.0,
+          "minimum_distance": 0.402072,
+          "maximum_returned_distance": 0.503398
+        },
+        {
+          "query_id": "constitution_rights_01",
+          "candidate_count": 22,
+          "returned_count": 10,
+          "relevant_in_candidate_pool": 7,
+          "relevant_returned": 3,
+          "precision_returned": 0.3,
+          "precision_at_10": 0.3,
+          "candidate_pool_recall": 0.4286,
+          "minimum_distance": 0.356593,
+          "maximum_returned_distance": 0.515806
+        },
+        {
+          "query_id": "constitution_duties_01",
+          "candidate_count": 32,
+          "returned_count": 10,
+          "relevant_in_candidate_pool": 1,
+          "relevant_returned": 1,
+          "precision_returned": 0.1,
+          "precision_at_10": 0.1,
+          "candidate_pool_recall": 1.0,
+          "minimum_distance": 0.309381,
+          "maximum_returned_distance": 0.520154
+        },
+        {
+          "query_id": "constitution_citizenship_01",
+          "candidate_count": 65,
+          "returned_count": 10,
+          "relevant_in_candidate_pool": 2,
+          "relevant_returned": 2,
+          "precision_returned": 0.2,
+          "precision_at_10": 0.2,
+          "candidate_pool_recall": 1.0,
+          "minimum_distance": 0.294239,
+          "maximum_returned_distance": 0.504889
+        },
+        {
+          "query_id": "epa_ocr_01",
+          "candidate_count": 0,
+          "returned_count": 0,
+          "relevant_in_candidate_pool": 0,
+          "relevant_returned": 0,
+          "precision_returned": 0.0,
+          "precision_at_10": 0.0,
+          "candidate_pool_recall": null,
+          "minimum_distance": 0.556784,
+          "maximum_returned_distance": null
+        },
+        {
+          "query_id": "tables_01",
+          "candidate_count": 6,
+          "returned_count": 6,
+          "relevant_in_candidate_pool": 12,
+          "relevant_returned": 4,
+          "precision_returned": 0.6667,
+          "precision_at_10": 0.4,
+          "candidate_pool_recall": 0.3333,
+          "minimum_distance": 0.525373,
+          "maximum_returned_distance": 0.548151
+        }
+      ]
+    },
+    {
+      "threshold": 0.575,
+      "mean_candidates": 41.67,
+      "mean_precision_returned": 0.1833,
+      "mean_precision_at_10": 0.1833,
+      "mean_candidate_pool_recall": 0.7524,
+      "queries_without_proxy_relevant_candidates": [
+        "epa_ocr_01"
+      ],
+      "per_query": [
+        {
+          "query_id": "constitution_preamble_01",
+          "candidate_count": 43,
+          "returned_count": 10,
+          "relevant_in_candidate_pool": 1,
+          "relevant_returned": 1,
+          "precision_returned": 0.1,
+          "precision_at_10": 0.1,
+          "candidate_pool_recall": 1.0,
+          "minimum_distance": 0.402072,
+          "maximum_returned_distance": 0.503398
+        },
+        {
+          "query_id": "constitution_rights_01",
+          "candidate_count": 40,
+          "returned_count": 10,
+          "relevant_in_candidate_pool": 7,
+          "relevant_returned": 3,
+          "precision_returned": 0.3,
+          "precision_at_10": 0.3,
+          "candidate_pool_recall": 0.4286,
+          "minimum_distance": 0.356593,
+          "maximum_returned_distance": 0.515806
+        },
+        {
+          "query_id": "constitution_duties_01",
+          "candidate_count": 63,
+          "returned_count": 10,
+          "relevant_in_candidate_pool": 1,
+          "relevant_returned": 1,
+          "precision_returned": 0.1,
+          "precision_at_10": 0.1,
+          "candidate_pool_recall": 1.0,
+          "minimum_distance": 0.309381,
+          "maximum_returned_distance": 0.520154
+        },
+        {
+          "query_id": "constitution_citizenship_01",
+          "candidate_count": 93,
+          "returned_count": 10,
+          "relevant_in_candidate_pool": 2,
+          "relevant_returned": 2,
+          "precision_returned": 0.2,
+          "precision_at_10": 0.2,
+          "candidate_pool_recall": 1.0,
+          "minimum_distance": 0.294239,
+          "maximum_returned_distance": 0.504889
+        },
+        {
+          "query_id": "epa_ocr_01",
+          "candidate_count": 1,
+          "returned_count": 1,
+          "relevant_in_candidate_pool": 0,
+          "relevant_returned": 0,
+          "precision_returned": 0.0,
+          "precision_at_10": 0.0,
+          "candidate_pool_recall": null,
+          "minimum_distance": 0.556784,
+          "maximum_returned_distance": 0.556784
+        },
+        {
+          "query_id": "tables_01",
+          "candidate_count": 10,
+          "returned_count": 10,
+          "relevant_in_candidate_pool": 12,
+          "relevant_returned": 4,
+          "precision_returned": 0.4,
+          "precision_at_10": 0.4,
+          "candidate_pool_recall": 0.3333,
+          "minimum_distance": 0.525373,
+          "maximum_returned_distance": 0.558525
+        }
+      ]
+    },
+    {
+      "threshold": 0.6,
+      "mean_candidates": 58.17,
+      "mean_precision_returned": 0.1833,
+      "mean_precision_at_10": 0.1833,
+      "mean_candidate_pool_recall": 0.7524,
+      "queries_without_proxy_relevant_candidates": [
+        "epa_ocr_01"
+      ],
+      "per_query": [
+        {
+          "query_id": "constitution_preamble_01",
+          "candidate_count": 53,
+          "returned_count": 10,
+          "relevant_in_candidate_pool": 1,
+          "relevant_returned": 1,
+          "precision_returned": 0.1,
+          "precision_at_10": 0.1,
+          "candidate_pool_recall": 1.0,
+          "minimum_distance": 0.402072,
+          "maximum_returned_distance": 0.503398
+        },
+        {
+          "query_id": "constitution_rights_01",
+          "candidate_count": 74,
+          "returned_count": 10,
+          "relevant_in_candidate_pool": 7,
+          "relevant_returned": 3,
+          "precision_returned": 0.3,
+          "precision_at_10": 0.3,
+          "candidate_pool_recall": 0.4286,
+          "minimum_distance": 0.356593,
+          "maximum_returned_distance": 0.515806
+        },
+        {
+          "query_id": "constitution_duties_01",
+          "candidate_count": 86,
+          "returned_count": 10,
+          "relevant_in_candidate_pool": 1,
+          "relevant_returned": 1,
+          "precision_returned": 0.1,
+          "precision_at_10": 0.1,
+          "candidate_pool_recall": 1.0,
+          "minimum_distance": 0.309381,
+          "maximum_returned_distance": 0.520154
+        },
+        {
+          "query_id": "constitution_citizenship_01",
+          "candidate_count": 122,
+          "returned_count": 10,
+          "relevant_in_candidate_pool": 2,
+          "relevant_returned": 2,
+          "precision_returned": 0.2,
+          "precision_at_10": 0.2,
+          "candidate_pool_recall": 1.0,
+          "minimum_distance": 0.294239,
+          "maximum_returned_distance": 0.504889
+        },
+        {
+          "query_id": "epa_ocr_01",
+          "candidate_count": 2,
+          "returned_count": 2,
+          "relevant_in_candidate_pool": 0,
+          "relevant_returned": 0,
+          "precision_returned": 0.0,
+          "precision_at_10": 0.0,
+          "candidate_pool_recall": null,
+          "minimum_distance": 0.556784,
+          "maximum_returned_distance": 0.587083
+        },
+        {
+          "query_id": "tables_01",
+          "candidate_count": 12,
+          "returned_count": 10,
+          "relevant_in_candidate_pool": 12,
+          "relevant_returned": 4,
+          "precision_returned": 0.4,
+          "precision_at_10": 0.4,
+          "candidate_pool_recall": 0.3333,
+          "minimum_distance": 0.525373,
+          "maximum_returned_distance": 0.558525
+        }
+      ]
+    },
+    {
+      "threshold": 0.625,
+      "mean_candidates": 76,
+      "mean_precision_returned": 0.1833,
+      "mean_precision_at_10": 0.1833,
+      "mean_candidate_pool_recall": 0.7524,
+      "queries_without_proxy_relevant_candidates": [
+        "epa_ocr_01"
+      ],
+      "per_query": [
+        {
+          "query_id": "constitution_preamble_01",
+          "candidate_count": 74,
+          "returned_count": 10,
+          "relevant_in_candidate_pool": 1,
+          "relevant_returned": 1,
+          "precision_returned": 0.1,
+          "precision_at_10": 0.1,
+          "candidate_pool_recall": 1.0,
+          "minimum_distance": 0.402072,
+          "maximum_returned_distance": 0.503398
+        },
+        {
+          "query_id": "constitution_rights_01",
+          "candidate_count": 93,
+          "returned_count": 10,
+          "relevant_in_candidate_pool": 7,
+          "relevant_returned": 3,
+          "precision_returned": 0.3,
+          "precision_at_10": 0.3,
+          "candidate_pool_recall": 0.4286,
+          "minimum_distance": 0.356593,
+          "maximum_returned_distance": 0.515806
+        },
+        {
+          "query_id": "constitution_duties_01",
+          "candidate_count": 124,
+          "returned_count": 10,
+          "relevant_in_candidate_pool": 1,
+          "relevant_returned": 1,
+          "precision_returned": 0.1,
+          "precision_at_10": 0.1,
+          "candidate_pool_recall": 1.0,
+          "minimum_distance": 0.309381,
+          "maximum_returned_distance": 0.520154
+        },
+        {
+          "query_id": "constitution_citizenship_01",
+          "candidate_count": 145,
+          "returned_count": 10,
+          "relevant_in_candidate_pool": 2,
+          "relevant_returned": 2,
+          "precision_returned": 0.2,
+          "precision_at_10": 0.2,
+          "candidate_pool_recall": 1.0,
+          "minimum_distance": 0.294239,
+          "maximum_returned_distance": 0.504889
+        },
+        {
+          "query_id": "epa_ocr_01",
+          "candidate_count": 2,
+          "returned_count": 2,
+          "relevant_in_candidate_pool": 0,
+          "relevant_returned": 0,
+          "precision_returned": 0.0,
+          "precision_at_10": 0.0,
+          "candidate_pool_recall": null,
+          "minimum_distance": 0.556784,
+          "maximum_returned_distance": 0.587083
+        },
+        {
+          "query_id": "tables_01",
+          "candidate_count": 18,
+          "returned_count": 10,
+          "relevant_in_candidate_pool": 12,
+          "relevant_returned": 4,
+          "precision_returned": 0.4,
+          "precision_at_10": 0.4,
+          "candidate_pool_recall": 0.3333,
+          "minimum_distance": 0.525373,
+          "maximum_returned_distance": 0.558525
+        }
+      ]
+    },
+    {
+      "threshold": 0.65,
+      "mean_candidates": 93.17,
+      "mean_precision_returned": 0.1833,
+      "mean_precision_at_10": 0.1833,
+      "mean_candidate_pool_recall": 0.7524,
+      "queries_without_proxy_relevant_candidates": [
+        "epa_ocr_01"
+      ],
+      "per_query": [
+        {
+          "query_id": "constitution_preamble_01",
+          "candidate_count": 95,
+          "returned_count": 10,
+          "relevant_in_candidate_pool": 1,
+          "relevant_returned": 1,
+          "precision_returned": 0.1,
+          "precision_at_10": 0.1,
+          "candidate_pool_recall": 1.0,
+          "minimum_distance": 0.402072,
+          "maximum_returned_distance": 0.503398
+        },
+        {
+          "query_id": "constitution_rights_01",
+          "candidate_count": 117,
+          "returned_count": 10,
+          "relevant_in_candidate_pool": 7,
+          "relevant_returned": 3,
+          "precision_returned": 0.3,
+          "precision_at_10": 0.3,
+          "candidate_pool_recall": 0.4286,
+          "minimum_distance": 0.356593,
+          "maximum_returned_distance": 0.515806
+        },
+        {
+          "query_id": "constitution_duties_01",
+          "candidate_count": 149,
+          "returned_count": 10,
+          "relevant_in_candidate_pool": 1,
+          "relevant_returned": 1,
+          "precision_returned": 0.1,
+          "precision_at_10": 0.1,
+          "candidate_pool_recall": 1.0,
+          "minimum_distance": 0.309381,
+          "maximum_returned_distance": 0.520154
+        },
+        {
+          "query_id": "constitution_citizenship_01",
+          "candidate_count": 163,
+          "returned_count": 10,
+          "relevant_in_candidate_pool": 2,
+          "relevant_returned": 2,
+          "precision_returned": 0.2,
+          "precision_at_10": 0.2,
+          "candidate_pool_recall": 1.0,
+          "minimum_distance": 0.294239,
+          "maximum_returned_distance": 0.504889
+        },
+        {
+          "query_id": "epa_ocr_01",
+          "candidate_count": 3,
+          "returned_count": 3,
+          "relevant_in_candidate_pool": 0,
+          "relevant_returned": 0,
+          "precision_returned": 0.0,
+          "precision_at_10": 0.0,
+          "candidate_pool_recall": null,
+          "minimum_distance": 0.556784,
+          "maximum_returned_distance": 0.647256
+        },
+        {
+          "query_id": "tables_01",
+          "candidate_count": 32,
+          "returned_count": 10,
+          "relevant_in_candidate_pool": 12,
+          "relevant_returned": 4,
+          "precision_returned": 0.4,
+          "precision_at_10": 0.4,
+          "candidate_pool_recall": 0.3333,
+          "minimum_distance": 0.525373,
+          "maximum_returned_distance": 0.558525
+        }
+      ]
+    },
+    {
+      "threshold": 0.7,
+      "mean_candidates": 118.33,
+      "mean_precision_returned": 0.1833,
+      "mean_precision_at_10": 0.1833,
+      "mean_candidate_pool_recall": 0.7524,
+      "queries_without_proxy_relevant_candidates": [
+        "epa_ocr_01"
+      ],
+      "per_query": [
+        {
+          "query_id": "constitution_preamble_01",
+          "candidate_count": 141,
+          "returned_count": 10,
+          "relevant_in_candidate_pool": 1,
+          "relevant_returned": 1,
+          "precision_returned": 0.1,
+          "precision_at_10": 0.1,
+          "candidate_pool_recall": 1.0,
+          "minimum_distance": 0.402072,
+          "maximum_returned_distance": 0.503398
+        },
+        {
+          "query_id": "constitution_rights_01",
+          "candidate_count": 162,
+          "returned_count": 10,
+          "relevant_in_candidate_pool": 7,
+          "relevant_returned": 3,
+          "precision_returned": 0.3,
+          "precision_at_10": 0.3,
+          "candidate_pool_recall": 0.4286,
+          "minimum_distance": 0.356593,
+          "maximum_returned_distance": 0.515806
+        },
+        {
+          "query_id": "constitution_duties_01",
+          "candidate_count": 182,
+          "returned_count": 10,
+          "relevant_in_candidate_pool": 1,
+          "relevant_returned": 1,
+          "precision_returned": 0.1,
+          "precision_at_10": 0.1,
+          "candidate_pool_recall": 1.0,
+          "minimum_distance": 0.309381,
+          "maximum_returned_distance": 0.520154
+        },
+        {
+          "query_id": "constitution_citizenship_01",
+          "candidate_count": 185,
+          "returned_count": 10,
+          "relevant_in_candidate_pool": 2,
+          "relevant_returned": 2,
+          "precision_returned": 0.2,
+          "precision_at_10": 0.2,
+          "candidate_pool_recall": 1.0,
+          "minimum_distance": 0.294239,
+          "maximum_returned_distance": 0.504889
+        },
+        {
+          "query_id": "epa_ocr_01",
+          "candidate_count": 4,
+          "returned_count": 4,
+          "relevant_in_candidate_pool": 0,
+          "relevant_returned": 0,
+          "precision_returned": 0.0,
+          "precision_at_10": 0.0,
+          "candidate_pool_recall": null,
+          "minimum_distance": 0.556784,
+          "maximum_returned_distance": 0.686362
+        },
+        {
+          "query_id": "tables_01",
+          "candidate_count": 36,
+          "returned_count": 10,
+          "relevant_in_candidate_pool": 12,
+          "relevant_returned": 4,
+          "precision_returned": 0.4,
+          "precision_at_10": 0.4,
+          "candidate_pool_recall": 0.3333,
+          "minimum_distance": 0.525373,
+          "maximum_returned_distance": 0.558525
+        }
+      ]
+    }
+  ]
+}

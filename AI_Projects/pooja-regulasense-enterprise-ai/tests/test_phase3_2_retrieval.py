@@ -76,12 +76,11 @@ def test_vector_retrieval_uses_configured_ef_search():
     assert "hnsw.ef_search" in source
 
 
-def test_candidate_pool_remains_bounded():
-    source = compact(
-        inspect.getsource(main.retrieve_chunks)
-    )
+def test_candidate_pool_uses_configured_bounds():
+    source = inspect.getsource(main.retrieve_chunks)
 
-    assert "min(100,max(" in source
+    assert "settings.retrieval_candidate_limit" in source
+    assert "settings.retrieval_candidate_multiplier" in source
 
 
 def test_retrieval_retains_lexical_and_vector_fusion():

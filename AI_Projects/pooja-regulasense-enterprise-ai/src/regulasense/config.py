@@ -44,6 +44,8 @@ class Settings(BaseSettings):
     retrieval_lexical_weight: float = Field(default=1.0, gt=0, le=5)
     retrieval_vector_weight: float = Field(default=1.0, gt=0, le=5)
     retrieval_rrf_k: int = Field(default=60, ge=1, le=200)
+    retrieval_rrf_facet_normalization: bool = True
+    retrieval_evaluation_enabled: bool = True
     retrieval_document_diversity: bool = True
     retrieval_max_chunks_per_document: int = Field(default=3, ge=1, le=20)
     retrieval_duplicate_similarity: float = Field(default=0.92, ge=0.5, le=1.0)
@@ -57,15 +59,34 @@ class Settings(BaseSettings):
     object_storage_use_ssl: bool = False
 
     @model_validator(mode="after")
-    def production_guardrails(self):
-        if self.app_env not in ("local", "test"):
+    def validate_production_security(self):
+        if self.app_env.strip().lower() == "production":
             if self.dev_auth_enabled:
-                raise ValueError("DEV_AUTH_ENABLED must be false in production")
-            if not (self.oidc_issuer_url and self.oidc_audience and self.oidc_jwks_url):
-                raise ValueError("OIDC issuer, audience and JWKS URL are required in production")
-            if self.dev_auth_token == "local-dev-token-change-me":
-                raise ValueError("Replace the development token before production")
-        return self
+                raise ValueError(
+                    "Development authentication must be disabled in production"
+                )
 
+            if not self.oidc_issuer_url.strip():
+                raise ValueError(
+                    "OIDC_ISSUER_URL is required in production"
+                )
+
+            if not self.oidc_audience.strip():
+                raise ValueError(
+                    "OIDC_AUDIENCE is required in production"
+                )
+
+            if not self.oidc_jwks_url.strip():
+                raise ValueError(
+                    "OIDC_JWKS_URL is required in production"
+                )
+
+        if self.retrieval_candidate_limit < self.reranker_candidate_limit:
+            raise ValueError(
+                "RETRIEVAL_CANDIDATE_LIMIT must be at least "
+                "RERANKER_CANDIDATE_LIMIT"
+            )
+        
+        return self
 
 settings = Settings()

@@ -427,11 +427,13 @@ async def retrieve_chunks(
     if not facets:
         facets = [query]
 
-    candidate_limit = max(
+    candidate_limit = min(
         settings.retrieval_candidate_limit,
-        limit * settings.retrieval_candidate_multiplier,
+        max(
+            limit,
+            limit * settings.retrieval_candidate_multiplier,
+        ),
     )
-    candidate_limit = min(100, max(limit * 5, limit))
 
     # 1. Lexical retrieval
     lexical = {}
@@ -498,11 +500,14 @@ async def retrieve_chunks(
         for position, row in enumerate(rows, 1):
             key = str(row["id"])
             item = lexical.setdefault(key, dict(row))
+            item.setdefault("lexical_facet_ranks", []).append(position)
             item["lexical_rank"] = min(
                 item.get("lexical_rank", position),
                 position,
             )
-            item["lexical_facets"] = item.get("lexical_facets", 0) + 1
+            item["lexical_facets"] = (
+                item.get("lexical_facets", 0) + 1
+            )
 
     timings["lexical_ms"] = round(
         (perf_counter() - lexical_started) * 1000, 2
@@ -603,9 +608,10 @@ async def retrieve_chunks(
         (perf_counter() - vector_started) * 1000, 2
     )
 
-    # 4. Reciprocal rank fusion
+    # 4. Weighted multi-facet reciprocal rank fusion
     merged = {}
     rrf_k = settings.retrieval_rrf_k
+    facet_count = max(1, len(facets))
 
     for key in set(lexical) | set(vector):
         item = dict(lexical.get(key) or vector.get(key) or {})
@@ -616,6 +622,53 @@ async def retrieve_chunks(
                 for field, value in vector[key].items()
                 if value is not None
             })
+
+        lexical_score = 0.0
+        vector_score = 0.0
+
+        if key in lexical:
+            facet_ranks = lexical[key].get(
+                "lexical_facet_ranks",
+                [lexical[key]["lexical_rank"]],
+            )
+
+            lexical_score = sum(
+                1.0 / (rrf_k + rank)
+                for rank in facet_ranks
+            )
+
+            if settings.retrieval_rrf_facet_normalization:
+                lexical_score /= facet_count
+
+            lexical_score *= settings.retrieval_lexical_weight
+
+        if key in vector:
+            vector_score = (
+                settings.retrieval_vector_weight
+                / (rrf_k + vector[key]["vector_rank"])
+            )
+
+        item["lexical_rrf_score"] = lexical_score
+        item["vector_rrf_score"] = vector_score
+        item["retrieval_score"] = lexical_score + vector_score
+
+        item["rank"] = float(item.get("rank") or 0.0)
+
+        item["retrieval_sources"] = [
+            source
+            for source, collection in (
+                ("lexical", lexical),
+                ("vector", vector),
+            )
+            if key in collection
+        ]
+
+        item["retrieval_facet_count"] = (
+            lexical[key].get("lexical_facets", 0)
+            if key in lexical else 0
+        )
+
+        merged[key] = item
 
         score = 0.0
 
@@ -650,12 +703,11 @@ async def retrieve_chunks(
         metadata = item.get("chunk_metadata") or {}
         heading = str(metadata.get("heading") or "").lower()
 
-        matched_terms = {
-            term for term in meaningful_terms if term in content
-        }
-        heading_matches = {
-            term for term in meaningful_terms if term in heading
-        }
+        content_terms = set(re.findall(r"[a-z0-9]+", content))
+        heading_terms = set(re.findall(r"[a-z0-9]+", heading))
+
+        matched_terms = meaningful_terms & content_terms
+        heading_matches = meaningful_terms & heading_terms
 
         coverage = len(matched_terms) / max(1, len(meaningful_terms))
         heading_coverage = (
@@ -676,7 +728,7 @@ async def retrieve_chunks(
 
         table_bonus = 0.0
         if metadata.get("contains_table") and any(
-            term in query.lower()
+            term in meaningful_terms
             for term in ("table", "total", "amount", "rate", "percentage")
         ):
             table_bonus = 0.015
@@ -685,7 +737,6 @@ async def retrieve_chunks(
         item["heading_coverage"] = round(heading_coverage, 4)
         item["source_agreement"] = source_agreement
 
-        # This score is a candidate-ordering signal, not a probability.
         item["rerank_score"] = (
             item["retrieval_score"]
             + coverage * 0.025
@@ -694,6 +745,7 @@ async def retrieve_chunks(
             + (0.015 if source_agreement else 0.0)
             + table_bonus
         )
+
         item["reranking_method"] = "hybrid_feature_fallback"
 
     ranked = sorted(
@@ -804,6 +856,17 @@ async def retrieve_chunks(
         "hnsw_ef_search": settings.retrieval_hnsw_ef_search,
         "similarity_threshold": threshold if query_vector else None,
         "total_ms": round((perf_counter() - started) * 1000, 2),
+        "facet_count": len(facets),
+        "rrf_k": settings.retrieval_rrf_k,
+        "lexical_weight": settings.retrieval_lexical_weight,
+        "vector_weight": settings.retrieval_vector_weight,
+        "facet_normalization": (
+            settings.retrieval_rrf_facet_normalization
+        ),
+        "lexical_facet_matches": sum(
+            1 for item in merged.values()
+            if item.get("retrieval_facet_count", 0) > 1
+        ),
     })
 
     logger.info("retrieval_performance %s", timings)
