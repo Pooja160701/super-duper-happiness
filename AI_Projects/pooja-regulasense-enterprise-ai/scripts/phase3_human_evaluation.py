@@ -110,7 +110,7 @@ def export_candidates():
                 "document": item.get("title"),
                 "page": item.get("page"),
                 "page_end": item.get("page_end"),
-                "content": item.get("content"),
+                "content": item.get("content") or item.get("text") or "",
                 "relevance": None,
             })
 
@@ -192,31 +192,73 @@ def evaluate_query(record):
 
 
 def score_judgments():
-    if not JUDGMENTS.exists():
+    review_file = (
+        ROOT / "experiments/datasets/phase3_manual_review.jsonl"
+    )
+
+    if not review_file.exists():
         raise RuntimeError(
-            f"Judgment file not found: {JUDGMENTS}\nRun export first."
+            f"Manual review file not found: {review_file}"
         )
 
     records = [
         json.loads(line)
-        for line in JUDGMENTS.read_text(encoding="utf-8").splitlines()
+        for line in review_file.read_text(encoding="utf-8").splitlines()
         if line.strip()
     ]
 
     if not records:
-        raise RuntimeError("Judgment file is empty.")
+        raise RuntimeError("Manual review file is empty.")
+
+    grouped = {}
+
+    for item in records:
+        query_id = item.get("query_id")
+        if not query_id:
+            raise ValueError("Candidate missing query_id.")
+
+        grouped.setdefault(query_id, []).append(item)
 
     evaluated = []
-    for record in records:
+
+    for query_id, candidates in grouped.items():
+        candidates.sort(key=lambda item: int(item["rank"]))
+
+        normalized = []
+
+        for candidate in candidates:
+            relevance = candidate.get("human_relevance")
+
+            if (
+                isinstance(relevance, bool)
+                or not isinstance(relevance, int)
+                or relevance not in (0, 1, 2, 3)
+            ):
+                raise ValueError(
+                    f"Query {query_id}, rank {candidate.get('rank')}: "
+                    "human_relevance must be an integer from 0 to 3."
+                )
+
+            normalized.append({
+                "rank": candidate["rank"],
+                "relevance": relevance,
+            })
+
         evaluated.append({
-            "query_id": record.get("query_id"),
-            "metrics": evaluate_query(record),
+            "query_id": query_id,
+            "metrics": evaluate_query({
+                "query_id": query_id,
+                "candidates": normalized,
+            }),
         })
 
     metric_names = list(evaluated[0]["metrics"])
+
     aggregate = {
         name: round(
-            statistics.mean(item["metrics"][name] for item in evaluated),
+            statistics.mean(
+                item["metrics"][name] for item in evaluated
+            ),
             4,
         )
         for name in metric_names
@@ -241,8 +283,12 @@ def score_judgments():
     }
 
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-    output_path = OUTPUT_DIR / f"phase3_human_evaluation_{timestamp}.json"
+    output_path = (
+        OUTPUT_DIR / f"phase3_human_evaluation_{timestamp}.json"
+    )
+
     output_path.write_text(
         json.dumps(output, indent=2, ensure_ascii=False),
         encoding="utf-8",

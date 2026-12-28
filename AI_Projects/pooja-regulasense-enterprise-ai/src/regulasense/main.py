@@ -2,7 +2,6 @@ import asyncio
 import uuid
 import logging
 import difflib
-from time import perf_counter
 from .retrieval_cache import query_embedding_cache
 from .citation_verification import verify_citation_provenance
 from fastapi import Response
@@ -402,103 +401,44 @@ async def compare_document_versions(
     }
 
 
-
-async def retrieve_chunks(db: AsyncSession, tenant_id: uuid.UUID, query: str, limit: int):
-    """Tenant-scoped hybrid retrieval using reciprocal-rank fusion.
-
-    Lexical retrieval always runs. Vector retrieval is added when embeddings and
-    the configured provider are available; failures degrade safely to lexical.
-
-    Performance instrumentation measures each stage without changing retrieval.
-    """
-    request_started = perf_counter()
-    stage_timings = {}
-
+async def retrieve_chunks(
+    db: AsyncSession,
+    tenant_id: uuid.UUID,
+    query: str,
+    limit: int,
+):
+    """Tenant-scoped hybrid retrieval with precision-focused reranking."""
     import re
+    import hashlib
+    from collections import defaultdict
+    from time import perf_counter
+
     from .embeddings import embed_query
 
-    facets = build_retrieval_queries(query)
-    candidate_limit = min(100, max(limit * settings.retrieval_candidate_multiplier, 20))
+    started = perf_counter()
+    timings = {}
+    threshold = settings.retrieval_similarity_threshold
 
-    # ---------------------------------------------------------
-    # 1. Lexical retrieval timing
-    # ---------------------------------------------------------
+    facets = list(dict.fromkeys(
+        facet.strip()
+        for facet in build_retrieval_queries(query)
+        if facet and facet.strip()
+    ))
+    if not facets:
+        facets = [query]
+
+    candidate_limit = max(
+        settings.retrieval_candidate_limit,
+        limit * settings.retrieval_candidate_multiplier,
+    )
+    candidate_limit = min(100, max(limit * 5, limit))
+
+    # 1. Lexical retrieval
     lexical = {}
     lexical_started = perf_counter()
 
-    for facet in facets:
-        terms = list(dict.fromkeys(re.findall(r"[A-Za-z0-9]+", facet.lower())))
-        if not terms:
-            continue
-
-        ts_query = " OR ".join(terms[:50])
-
-        stmt = text("""SELECT c.id,c.document_id,c.version_id,c.content,c.page_start,c.page_end,c.chunk_no,
-          c.metadata AS chunk_metadata,d.title,v.version_no,
-          ts_rank_cd(to_tsvector('english',c.content),
-                     websearch_to_tsquery('english',:q), 32) AS rank,
-          CASE WHEN length(:phrase) >= 5
-               AND position(lower(:phrase) in lower(c.content)) > 0
-               THEN 1 ELSE 0 END AS phrase_match
-          FROM document_chunks c
-          JOIN documents d ON d.id=c.document_id
-          JOIN document_versions v ON v.id=c.version_id
-          WHERE c.tenant_id=:tenant AND d.tenant_id=:tenant AND v.tenant_id=:tenant
-          AND to_tsvector('english',c.content) @@ websearch_to_tsquery('english',:q)
-          ORDER BY phrase_match DESC, rank DESC, c.page_start ASC, c.chunk_no ASC
-          LIMIT :lim""")
-
-        rows = (
-            (
-                await db.execute(
-                    stmt,
-                    {
-                        "q": ts_query,
-                        "phrase": facet[:200],
-                        "tenant": tenant_id,
-                        "lim": candidate_limit,
-                    },
-                )
-            )
-            .mappings()
-            .all()
-        )
-
-        for position, row in enumerate(rows, 1):
-            key = str(row["id"])
-            item = lexical.setdefault(key, dict(row))
-            item["lexical_rank"] = min(item.get("lexical_rank", position), position)
-
-    stage_timings["lexical_ms"] = round(
-        (perf_counter() - lexical_started) * 1000, 2
-    )
-
-    # ---------------------------------------------------------
-    # 2. Tenant-scoped query embedding cache
-    # ---------------------------------------------------------
-    vector = {}
-
-    embedding_started = perf_counter()
-
-    query_vector, cache_hit = await query_embedding_cache.get_or_create(
-        tenant_id=str(tenant_id),
-        model=settings.openai_embedding_model,
-        query=query,
-        factory=lambda: embed_query(query),
-    )
-
-    stage_timings["embedding_ms"] = round(
-        (perf_counter() - embedding_started) * 1000, 2
-    )
-    stage_timings["embedding_cache_hit"] = cache_hit
-
-    # ---------------------------------------------------------
-    # 3. Vector database retrieval timing
-    # ---------------------------------------------------------
-    vector_started = perf_counter()
-
-    if query_vector:
-        vector_stmt = text("""SELECT
+    lexical_stmt = text("""
+        SELECT
             c.id,
             c.document_id,
             c.version_id,
@@ -509,36 +449,148 @@ async def retrieve_chunks(db: AsyncSession, tenant_id: uuid.UUID, query: str, li
             c.metadata AS chunk_metadata,
             d.title,
             v.version_no,
-            (c.embedding <=> CAST(:embedding AS vector)) AS distance
+            ts_rank_cd(
+                to_tsvector('english', c.content),
+                websearch_to_tsquery('english', :q),
+                32
+            ) AS rank,
+            CASE
+                WHEN length(:phrase) >= 5
+                 AND position(lower(:phrase) in lower(c.content)) > 0
+                THEN 1
+                ELSE 0
+            END AS phrase_match
+        FROM document_chunks c
+        JOIN documents d
+          ON d.id = c.document_id
+         AND d.tenant_id = :tenant
+        JOIN document_versions v
+          ON v.id = c.version_id
+         AND v.tenant_id = :tenant
+        WHERE c.tenant_id = :tenant
+          AND to_tsvector('english', c.content)
+              @@ websearch_to_tsquery('english', :q)
+        ORDER BY phrase_match DESC, rank DESC, c.page_start, c.chunk_no
+        LIMIT :lim
+    """)
+
+    for facet in facets:
+        terms = list(dict.fromkeys(
+            re.findall(r"[A-Za-z0-9]+", facet.lower())
+        ))
+        if not terms:
+            continue
+
+        facet_query = " OR ".join(terms[:50])
+
+        rows = (
+            await db.execute(
+                lexical_stmt,
+                {
+                    "q": facet_query,
+                    "phrase": facet[:200],
+                    "tenant": tenant_id,
+                    "lim": candidate_limit,
+                },
+            )
+        ).mappings().all()
+
+        for position, row in enumerate(rows, 1):
+            key = str(row["id"])
+            item = lexical.setdefault(key, dict(row))
+            item["lexical_rank"] = min(
+                item.get("lexical_rank", position),
+                position,
+            )
+            item["lexical_facets"] = item.get("lexical_facets", 0) + 1
+
+    timings["lexical_ms"] = round(
+        (perf_counter() - lexical_started) * 1000, 2
+    )
+
+    # 2. Query embedding
+    vector = {}
+    embedding_started = perf_counter()
+    query_vector = None
+    cache_hit = False
+
+    if settings.embedding_enabled and settings.retrieval_vector_enabled:
+        query_vector, cache_hit = await query_embedding_cache.get_or_create(
+            tenant_id=str(tenant_id),
+            model=settings.openai_embedding_model,
+            query=query,
+            factory=lambda: embed_query(query),
+        )
+
+    timings["embedding_ms"] = round(
+        (perf_counter() - embedding_started) * 1000, 2
+    )
+    timings["embedding_cache_hit"] = cache_hit
+
+    # 3. Vector retrieval
+    vector_started = perf_counter()
+
+    if query_vector:
+        embedding_literal = (
+            "[" + ",".join(str(float(value)) for value in query_vector) + "]"
+        )
+
+        vector_stmt = text("""
+            SELECT
+                c.id,
+                c.document_id,
+                c.version_id,
+                c.content,
+                c.page_start,
+                c.page_end,
+                c.chunk_no,
+                c.metadata AS chunk_metadata,
+                d.title,
+                v.version_no,
+                (c.embedding <=> CAST(:embedding AS vector)) AS distance
             FROM document_chunks c
-            JOIN documents d ON d.id=c.document_id
-            JOIN document_versions v ON v.id=c.version_id
-            WHERE c.tenant_id=:tenant
-            AND d.tenant_id=:tenant
-            AND v.tenant_id=:tenant
-            AND c.embedding IS NOT NULL
+            JOIN documents d
+              ON d.id = c.document_id
+             AND d.tenant_id = :tenant
+            JOIN document_versions v
+              ON v.id = c.version_id
+             AND v.tenant_id = :tenant
+            WHERE c.tenant_id = :tenant
+              AND c.embedding IS NOT NULL
+              AND c.embedding_status = 'ready'
+              AND (
+                  CAST(:threshold AS double precision) IS NULL
+                  OR (c.embedding <=> CAST(:embedding AS vector))
+                     <= CAST(:threshold AS double precision)
+              )
             ORDER BY c.embedding <=> CAST(:embedding AS vector)
-            LIMIT :lim""")
+            LIMIT :lim
+        """)
 
         try:
-            rows = (
-                (
-                    await db.execute(
-                        vector_stmt,
-                        {
-                            "embedding": "[" + ",".join(str(float(x)) for x in query_vector) + "]",
-                            "tenant": tenant_id,
-                            "lim": candidate_limit,
-                        },
-                    )
-                )
-                .mappings()
-                .all()
+            await db.execute(
+                text("SELECT set_config('hnsw.ef_search', :ef, true)"),
+                {"ef": str(settings.retrieval_hnsw_ef_search)},
             )
 
+            rows = (
+                await db.execute(
+                    vector_stmt,
+                    {
+                        "embedding": embedding_literal,
+                        "tenant": tenant_id,
+                        "threshold": threshold,
+                        "lim": candidate_limit,
+                    },
+                )
+            ).mappings().all()
+
             vector = {
-                str(row["id"]): {**dict(row), "vector_rank": index}
-                for index, row in enumerate(rows, 1)
+                str(row["id"]): {
+                    **dict(row),
+                    "vector_rank": position,
+                }
+                for position, row in enumerate(rows, 1)
             }
 
         except Exception as exc:
@@ -547,36 +599,38 @@ async def retrieve_chunks(db: AsyncSession, tenant_id: uuid.UUID, query: str, li
                 type(exc).__name__,
             )
 
-    stage_timings["vector_ms"] = round(
+    timings["vector_ms"] = round(
         (perf_counter() - vector_started) * 1000, 2
     )
 
-    # ---------------------------------------------------------
-    # 4. Existing reciprocal-rank fusion — unchanged
-    # ---------------------------------------------------------
+    # 4. Reciprocal rank fusion
     merged = {}
+    rrf_k = settings.retrieval_rrf_k
 
     for key in set(lexical) | set(vector):
-        item = {**lexical.get(key, {}), **vector.get(key, {})}
+        item = dict(lexical.get(key) or vector.get(key) or {})
 
-        if key in lexical:
+        if key in vector:
             item.update({
-                k: v
-                for k, v in lexical[key].items()
-                if k not in item or item[k] is None
+                field: value
+                for field, value in vector[key].items()
+                if value is not None
             })
 
         score = 0.0
 
         if key in lexical:
-            score += 1.0 / (60 + lexical[key]["lexical_rank"])
+            score += settings.retrieval_lexical_weight / (
+                rrf_k + lexical[key]["lexical_rank"]
+            )
 
         if key in vector:
-            score += 1.0 / (60 + vector[key]["vector_rank"])
+            score += settings.retrieval_vector_weight / (
+                rrf_k + vector[key]["vector_rank"]
+            )
 
         item["retrieval_score"] = score
-        item["rank"] = float(lexical.get(key, {}).get("rank", 0.0))
-
+        item["rank"] = float(item.get("rank") or 0.0)
         item["retrieval_sources"] = [
             source
             for source, collection in (
@@ -585,43 +639,62 @@ async def retrieve_chunks(db: AsyncSession, tenant_id: uuid.UUID, query: str, li
             )
             if key in collection
         ]
-
         merged[key] = item
 
-    # ---------------------------------------------------------
-    # 5. Existing heuristic ranking — unchanged
-    # ---------------------------------------------------------
+    # 5. Query-aware relevance features
     query_terms = set(re.findall(r"[a-z0-9]+", query.lower()))
-    relevant_terms = [term for term in query_terms if len(term) > 2]
+    meaningful_terms = {term for term in query_terms if len(term) > 2}
 
     for item in merged.values():
-        content = str(item.get("content", "")).lower()
+        content = str(item.get("content") or "").lower()
+        metadata = item.get("chunk_metadata") or {}
+        heading = str(metadata.get("heading") or "").lower()
 
-        matched = sum(
-            1 for term in relevant_terms if term in content
+        matched_terms = {
+            term for term in meaningful_terms if term in content
+        }
+        heading_matches = {
+            term for term in meaningful_terms if term in heading
+        }
+
+        coverage = len(matched_terms) / max(1, len(meaningful_terms))
+        heading_coverage = (
+            len(heading_matches) / max(1, len(meaningful_terms))
         )
 
-        coverage = matched / max(1, len(relevant_terms))
+        phrase_match = bool(
+            item.get("phrase_match")
+            or (
+                len(query.strip()) >= 8
+                and query.strip().lower() in content
+            )
+        )
 
-        metadata = item.get("chunk_metadata") or {}
+        source_agreement = (
+            1 if len(item["retrieval_sources"]) == 2 else 0
+        )
 
-        structural_bonus = 0.015 if metadata.get("heading") else 0.0
-
+        table_bonus = 0.0
         if metadata.get("contains_table") and any(
             term in query.lower()
-            for term in ("table", "total", "amount", "rate", "financial")
+            for term in ("table", "total", "amount", "rate", "percentage")
         ):
-            structural_bonus += 0.02
+            table_bonus = 0.015
 
         item["facet_term_coverage"] = round(coverage, 4)
+        item["heading_coverage"] = round(heading_coverage, 4)
+        item["source_agreement"] = source_agreement
 
+        # This score is a candidate-ordering signal, not a probability.
         item["rerank_score"] = (
             item["retrieval_score"]
-            + (coverage * 0.03)
-            + structural_bonus
+            + coverage * 0.025
+            + heading_coverage * 0.025
+            + (0.025 if phrase_match else 0.0)
+            + (0.015 if source_agreement else 0.0)
+            + table_bonus
         )
-
-        item["reranking_method"] = "heuristic_fallback"
+        item["reranking_method"] = "hybrid_feature_fallback"
 
     ranked = sorted(
         merged.values(),
@@ -629,9 +702,7 @@ async def retrieve_chunks(db: AsyncSession, tenant_id: uuid.UUID, query: str, li
         reverse=True,
     )
 
-    # ---------------------------------------------------------
-    # 6. Existing cross-encoder reranking — unchanged
-    # ---------------------------------------------------------
+    # 6. Cross-encoder reranking
     reranking_started = perf_counter()
 
     if settings.reranker_enabled and ranked:
@@ -643,30 +714,101 @@ async def retrieve_chunks(db: AsyncSession, tenant_id: uuid.UUID, query: str, li
                 query,
                 ranked,
             )
-
         except Exception as exc:
             logger.warning(
-                "Cross-encoder reranking unavailable; using heuristic ranking: %s",
+                "Cross-encoder reranking unavailable: %s",
                 type(exc).__name__,
             )
 
-    stage_timings["reranking_ms"] = round(
+    timings["reranking_ms"] = round(
         (perf_counter() - reranking_started) * 1000, 2
     )
 
-    # ---------------------------------------------------------
-    # 7. Total retrieval timing
-    # ---------------------------------------------------------
-    stage_timings["total_ms"] = round(
-        (perf_counter() - request_started) * 1000, 2
+    # 7. Remove exact and near-duplicate passages.
+    # Preserve distinct passages even when they belong to the same document.
+    dedup_started = perf_counter()
+    seen_hashes = set()
+    accepted = []
+    accepted_tokens = []
+
+    for item in ranked:
+        content = re.sub(
+            r"\s+",
+            " ",
+            str(item.get("content") or "").lower(),
+        ).strip()
+
+        if not content:
+            continue
+
+        digest = hashlib.sha256(content.encode("utf-8")).hexdigest()
+        if digest in seen_hashes:
+            continue
+
+        tokens = set(re.findall(r"[a-z0-9]+", content))
+        duplicate = False
+
+        for previous in accepted_tokens:
+            if not tokens or not previous:
+                continue
+
+            overlap = len(tokens & previous) / max(
+                1, len(tokens | previous)
+            )
+            if overlap >= settings.retrieval_duplicate_similarity:
+                duplicate = True
+                break
+
+        if duplicate:
+            continue
+
+        seen_hashes.add(digest)
+        accepted.append(item)
+        accepted_tokens.append(tokens)
+
+    timings["deduplication_ms"] = round(
+        (perf_counter() - dedup_started) * 1000, 2
     )
 
-    logger.info(
-        "retrieval_performance %s",
-        stage_timings,
-    )
+    # 8. Document diversity: avoid filling the first page with one document.
+    if settings.retrieval_document_diversity:
+        diversity_started = perf_counter()
+        per_document = defaultdict(int)
+        diversified = []
+        deferred = []
 
-    return ranked[:limit]
+        for item in accepted:
+            document_id = str(item.get("document_id"))
+
+            if (
+                per_document[document_id]
+                < settings.retrieval_max_chunks_per_document
+            ):
+                diversified.append(item)
+                per_document[document_id] += 1
+            else:
+                deferred.append(item)
+
+        accepted = diversified + deferred
+
+        timings["diversity_ms"] = round(
+            (perf_counter() - diversity_started) * 1000, 2
+        )
+
+    timings.update({
+        "lexical_candidates": len(lexical),
+        "vector_candidates": len(vector),
+        "merged_candidates": len(merged),
+        "deduplicated_candidates": len(accepted),
+        "candidate_limit": candidate_limit,
+        "hnsw_ef_search": settings.retrieval_hnsw_ef_search,
+        "similarity_threshold": threshold if query_vector else None,
+        "total_ms": round((perf_counter() - started) * 1000, 2),
+    })
+
+    logger.info("retrieval_performance %s", timings)
+
+    return accepted[:limit]
 
 class SearchRequest(BaseModel):
     query: str = Field(min_length=3, max_length=2000)
