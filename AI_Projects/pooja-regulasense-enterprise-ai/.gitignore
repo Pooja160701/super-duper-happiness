@@ -1,4 +1,8 @@
 .env
+.env.*
+!.env.example
+*.env.backup
+.env*.backup
 .venv/
 __pycache__/
 .pytest_cache/

@@ -1,0 +1,189 @@
+{
+  "created_at": "2027-01-01T17:05:51.399199+00:00",
+  "evaluation": "independently_human_labelled_retrieval",
+  "source_file": "experiments\\datasets\\phase3_threshold_judgments.jsonl",
+  "query_count": 6,
+  "candidate_count": 1644,
+  "binary_relevance_cutoff": 2,
+  "ranking_method": "Ascending exact cosine distance where available; lower distance ranks first.",
+  "relevance_scale": {
+    "0": "irrelevant",
+    "1": "marginally relevant",
+    "2": "relevant",
+    "3": "highly relevant"
+  },
+  "recall_definition": "Candidate-pool recall: relevant judged candidates retrieved in the top K divided by all relevant judged candidates in that query's labelled candidate pool. Not corpus recall.",
+  "aggregate_metrics": {
+    "mrr": 1.0,
+    "precision@3": 0.7222,
+    "precision@5": 0.6,
+    "precision@8": 0.4792,
+    "precision@10": 0.45,
+    "candidate_pool_recall@3": 0.4209,
+    "candidate_pool_recall@5": 0.5061,
+    "candidate_pool_recall@8": 0.5456,
+    "candidate_pool_recall@10": 0.5741,
+    "ndcg@3": 0.7486,
+    "ndcg@5": 0.7577,
+    "ndcg@8": 0.7398,
+    "ndcg@10": 0.7451
+  },
+  "relevance_distribution": {
+    "0": 1422,
+    "1": 136,
+    "2": 60,
+    "3": 26
+  },
+  "document_distribution": {
+    "constitutionofindiaacts.pdf": 1218,
+    "sample-tables.pdf": 396,
+    "epa_sample_letter_sent_to_commissioners_dated_february_29_2015.pdf": 30
+  },
+  "per_query": [
+    {
+      "query_id": "constitution_preamble_01",
+      "question": "What does the Preamble say about the nature of India and its objectives?",
+      "ranking_method": "ascending_exact_cosine_distance",
+      "metrics": {
+        "precision@3": 0.3333333333333333,
+        "candidate_pool_recall@3": 0.038461538461538464,
+        "ndcg@3": 0.7823626121533189,
+        "precision@5": 0.4,
+        "candidate_pool_recall@5": 0.07692307692307693,
+        "ndcg@5": 0.7636842392922547,
+        "precision@8": 0.25,
+        "candidate_pool_recall@8": 0.07692307692307693,
+        "ndcg@8": 0.681875742824755,
+        "precision@10": 0.3,
+        "candidate_pool_recall@10": 0.11538461538461539,
+        "ndcg@10": 0.6810272659876278,
+        "mrr": 1.0,
+        "relevant_candidates": 26,
+        "candidate_count": 274,
+        "first_relevant_rank": 1
+      }
+    },
+    {
+      "query_id": "constitution_rights_01",
+      "question": "What are the six categories of Fundamental Rights under Part III?",
+      "ranking_method": "ascending_exact_cosine_distance",
+      "metrics": {
+        "precision@3": 0.6666666666666666,
+        "candidate_pool_recall@3": 0.15384615384615385,
+        "ndcg@3": 0.5698384530276329,
+        "precision@5": 0.4,
+        "candidate_pool_recall@5": 0.15384615384615385,
+        "ndcg@5": 0.48937491153708274,
+        "precision@8": 0.5,
+        "candidate_pool_recall@8": 0.3076923076923077,
+        "ndcg@8": 0.515843707170804,
+        "precision@10": 0.5,
+        "candidate_pool_recall@10": 0.38461538461538464,
+        "ndcg@10": 0.5137675674930988,
+        "mrr": 1.0,
+        "relevant_candidates": 13,
+        "candidate_count": 274,
+        "first_relevant_rank": 1
+      }
+    },
+    {
+      "query_id": "constitution_duties_01",
+      "question": "What are the Fundamental Duties under Article 51A?",
+      "ranking_method": "ascending_exact_cosine_distance",
+      "metrics": {
+        "precision@3": 0.3333333333333333,
+        "candidate_pool_recall@3": 1.0,
+        "ndcg@3": 1.0,
+        "precision@5": 0.2,
+        "candidate_pool_recall@5": 1.0,
+        "ndcg@5": 1.0,
+        "precision@8": 0.125,
+        "candidate_pool_recall@8": 1.0,
+        "ndcg@8": 1.0,
+        "precision@10": 0.1,
+        "candidate_pool_recall@10": 1.0,
+        "ndcg@10": 1.0,
+        "mrr": 1.0,
+        "relevant_candidates": 1,
+        "candidate_count": 274,
+        "first_relevant_rank": 1
+      }
+    },
+    {
+      "query_id": "constitution_citizenship_01",
+      "question": "What are the constitutional provisions governing citizenship at commencement?",
+      "ranking_method": "ascending_exact_cosine_distance",
+      "metrics": {
+        "precision@3": 1.0,
+        "candidate_pool_recall@3": 0.5,
+        "ndcg@3": 0.8659203639934981,
+        "precision@5": 0.8,
+        "candidate_pool_recall@5": 0.6666666666666666,
+        "ndcg@5": 0.939490267096745,
+        "precision@8": 0.5,
+        "candidate_pool_recall@8": 0.6666666666666666,
+        "ndcg@8": 0.8549541921129618,
+        "precision@10": 0.4,
+        "candidate_pool_recall@10": 0.6666666666666666,
+        "ndcg@10": 0.8293144087828123,
+        "mrr": 1.0,
+        "relevant_candidates": 6,
+        "candidate_count": 274,
+        "first_relevant_rank": 1
+      }
+    },
+    {
+      "query_id": "epa_ocr_01",
+      "question": "Summarize the letter's purpose, recipient and requested action.",
+      "ranking_method": "ascending_exact_cosine_distance",
+      "metrics": {
+        "precision@3": 1.0,
+        "candidate_pool_recall@3": 0.75,
+        "ndcg@3": 0.8451593915771352,
+        "precision@5": 0.8,
+        "candidate_pool_recall@5": 1.0,
+        "ndcg@5": 0.84998658833624,
+        "precision@8": 0.5,
+        "candidate_pool_recall@8": 1.0,
+        "ndcg@8": 0.84998658833624,
+        "precision@10": 0.4,
+        "candidate_pool_recall@10": 1.0,
+        "ndcg@10": 0.84998658833624,
+        "mrr": 1.0,
+        "relevant_candidates": 4,
+        "candidate_count": 274,
+        "first_relevant_rank": 1
+      }
+    },
+    {
+      "query_id": "tables_01",
+      "question": "Find the table containing the financial statement totals and preserve row and column relationships.",
+      "ranking_method": "ascending_exact_cosine_distance",
+      "metrics": {
+        "precision@3": 1.0,
+        "candidate_pool_recall@3": 0.08333333333333333,
+        "ndcg@3": 0.42857142857142855,
+        "precision@5": 1.0,
+        "candidate_pool_recall@5": 0.1388888888888889,
+        "ndcg@5": 0.5035457585784809,
+        "precision@8": 1.0,
+        "candidate_pool_recall@8": 0.2222222222222222,
+        "ndcg@8": 0.5359723447357303,
+        "precision@10": 1.0,
+        "candidate_pool_recall@10": 0.2777777777777778,
+        "ndcg@10": 0.5962379418706497,
+        "mrr": 1.0,
+        "relevant_candidates": 36,
+        "candidate_count": 274,
+        "first_relevant_rank": 1
+      }
+    }
+  ],
+  "limitations": [
+    "Evaluation covers only the included human-judged queries.",
+    "Candidate-pool recall is not corpus-wide recall.",
+    "Unlabelled candidates are excluded.",
+    "Ranking metrics use exact cosine distance where available.",
+    "Page-hit rate, citation precision, and claim-support accuracy require separate evidence-level evaluation."
+  ]
+}

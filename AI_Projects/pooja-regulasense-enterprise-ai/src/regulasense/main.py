@@ -670,30 +670,6 @@ async def retrieve_chunks(
 
         merged[key] = item
 
-        score = 0.0
-
-        if key in lexical:
-            score += settings.retrieval_lexical_weight / (
-                rrf_k + lexical[key]["lexical_rank"]
-            )
-
-        if key in vector:
-            score += settings.retrieval_vector_weight / (
-                rrf_k + vector[key]["vector_rank"]
-            )
-
-        item["retrieval_score"] = score
-        item["rank"] = float(item.get("rank") or 0.0)
-        item["retrieval_sources"] = [
-            source
-            for source, collection in (
-                ("lexical", lexical),
-                ("vector", vector),
-            )
-            if key in collection
-        ]
-        merged[key] = item
-
     # 5. Query-aware relevance features
     query_terms = set(re.findall(r"[a-z0-9]+", query.lower()))
     meaningful_terms = {term for term in query_terms if len(term) > 2}

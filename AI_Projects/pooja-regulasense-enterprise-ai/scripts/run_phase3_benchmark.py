@@ -15,6 +15,7 @@ import os
 import re
 import sys
 import time
+import unicodedata
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
@@ -48,7 +49,21 @@ def load_env_file() -> None:
 
 
 def normalize(value: str) -> str:
-    return re.sub(r"\s+", " ", value.lower()).strip()
+    """Normalize Unicode text, punctuation and whitespace for matching."""
+    value = unicodedata.normalize("NFKC", value)
+
+    value = value.translate(
+        str.maketrans({
+            "\u2018": "'",  # Left single quotation mark
+            "\u2019": "'",  # Right single quotation mark
+            "\u201b": "'",  # Single high-reversed-9 quotation mark
+            "\u02bc": "'",  # Modifier letter apostrophe
+            "\u201c": '"',  # Left double quotation mark
+            "\u201d": '"',  # Right double quotation mark
+        })
+    )
+
+    return re.sub(r"\s+", " ", value.casefold()).strip()
 
 
 def normalize_filename(value: str) -> str:
@@ -228,6 +243,130 @@ def evidence_coverage(results: list[dict], record: dict, k: int) -> float:
     return found / len(required)
 
 
+def facet_coverage(
+    results: list[dict],
+    record: dict,
+    k: int,
+) -> dict[str, float]:
+    """Measure evidence coverage independently for each answer facet."""
+    expected_evidence = record.get("expected_evidence", {})
+
+    if not isinstance(expected_evidence, dict):
+        return {}
+
+    top_results = results[:k]
+
+    matching_content = " ".join(
+        normalize(str(result.get("content", "")))
+        for result in top_results
+        if result_matches_document(result, record)
+        and result_matches_page(result, record["expected_pages"])
+    )
+
+    coverage = {}
+
+    for facet, phrases in expected_evidence.items():
+        valid_phrases = [
+            normalize(str(phrase))
+            for phrase in phrases
+            if str(phrase).strip()
+        ]
+
+        if not valid_phrases:
+            coverage[facet] = 0.0
+            continue
+
+        found = sum(
+            1 for phrase in valid_phrases
+            if phrase in matching_content
+        )
+
+        coverage[facet] = round(found / len(valid_phrases), 4)
+
+    return coverage
+
+
+def multi_chunk_evidence_coverage(
+    results: list[dict],
+    record: dict,
+    k: int,
+) -> float:
+    """Measure the proportion of answer facets with supporting evidence."""
+    coverage = facet_coverage(results, record, k)
+
+    if not coverage:
+        return 0.0
+
+    covered_facets = sum(
+        1 for score in coverage.values()
+        if score > 0
+    )
+
+    return round(covered_facets / len(coverage), 4)
+
+
+def facet_first_relevant_rank(
+    results: list[dict],
+    record: dict,
+    k: int,
+) -> dict[str, int | None]:
+    """Return the first supporting result rank for each expected facet."""
+    expected_evidence = record.get("expected_evidence", {})
+
+    if not isinstance(expected_evidence, dict):
+        return {}
+
+    ranks = {}
+
+    for facet, phrases in expected_evidence.items():
+        valid_phrases = [
+            normalize(str(phrase))
+            for phrase in phrases
+            if str(phrase).strip()
+        ]
+
+        first_rank = None
+
+        for rank, result in enumerate(results[:k], start=1):
+            if not result_matches_document(result, record):
+                continue
+
+            if not result_matches_page(result, record["expected_pages"]):
+                continue
+
+            content = normalize(str(result.get("content", "")))
+
+            if any(phrase in content for phrase in valid_phrases):
+                first_rank = rank
+                break
+
+        ranks[facet] = first_rank
+
+    return ranks
+
+
+def facet_mrr_at_k(
+    results: list[dict],
+    record: dict,
+    k: int,
+) -> float:
+    """Calculate mean reciprocal rank across expected answer facets."""
+    ranks = facet_first_relevant_rank(results, record, k)
+
+    if not ranks:
+        return 0.0
+
+    reciprocal_ranks = [
+        1.0 / rank if rank is not None else 0.0
+        for rank in ranks.values()
+    ]
+
+    return round(
+        sum(reciprocal_ranks) / len(reciprocal_ranks),
+        4,
+    )
+
+
 def precision_at_k(results: list[dict], record: dict, k: int) -> float:
     top_results = results[:k]
     if not top_results:
@@ -354,6 +493,14 @@ def calculate_query_metrics(
             "evidence_coverage": round(
                 evidence_coverage(results, record, k), 4
             ),
+            "multi_chunk_evidence_coverage": (
+                multi_chunk_evidence_coverage(results, record, k)
+            ),
+            "facet_coverage": facet_coverage(results, record, k),
+            "facet_first_relevant_rank": facet_first_relevant_rank(
+                results, record, k
+            ),
+            "facet_mrr": facet_mrr_at_k(results, record, k),
             "precision_proxy": round(
                 precision_at_k(results, record, k), 4
             ),
@@ -380,6 +527,7 @@ def run_benchmark(
     api_url: str,
     limit: int,
     timeout: int,
+    output_name: str | None = None,
 ) -> Path:
     token = get_auth_token()
     dataset = load_dataset()
@@ -451,7 +599,15 @@ def run_benchmark(
         "queries": query_results,
     }
 
-    output_path = RESULTS_DIR / f"phase3_{mode}.json"
+    if output_name:
+        if Path(output_name).name != output_name:
+            raise ValueError("Output name must be a filename, not a path.")
+        if not output_name.endswith(".json"):
+            raise ValueError("Output name must end with .json.")
+
+    output_path = RESULTS_DIR / (
+        output_name or f"phase3_{mode}.json"
+    )
     save_json(output_path, output)
 
     total_cross_encoder = sum(
@@ -506,6 +662,7 @@ def summarize_run(data: dict) -> dict:
         ),
     }
 
+
     for k in K_VALUES:
         key = str(k)
 
@@ -514,14 +671,32 @@ def summarize_run(data: dict) -> dict:
             "precision_proxy",
             "ndcg_proxy",
             "page_hit",
+            "multi_chunk_evidence_coverage",
+            "facet_mrr",
         ):
             summary[f"{metric}_at_{k}"] = round(
                 average([
                     float(q["metrics_at_k"][key][metric])
                     for q in queries
+                    if metric in q["metrics_at_k"][key]
                 ]),
                 4,
             )
+
+        facets = {}
+
+        for query in queries:
+            query_facets = query["metrics_at_k"][key].get(
+                "facet_coverage", {}
+            )
+
+            for facet, score in query_facets.items():
+                facets.setdefault(facet, []).append(float(score))
+
+        summary[f"facet_coverage_at_{k}"] = {
+            facet: round(average(scores), 4)
+            for facet, scores in facets.items()
+        }
 
     return summary
 
@@ -583,6 +758,14 @@ def compare_runs() -> None:
         "page_hit_at_5",
         "cross_encoder_queries",
         "cross_encoder_results",
+        "multi_chunk_evidence_coverage_at_3",
+        "multi_chunk_evidence_coverage_at_5",
+        "multi_chunk_evidence_coverage_at_8",
+        "multi_chunk_evidence_coverage_at_10",
+        "facet_mrr_at_3",
+        "facet_mrr_at_5",
+        "facet_mrr_at_8",
+        "facet_mrr_at_10",
     ]
 
     for key in metric_keys:
@@ -622,7 +805,11 @@ def main() -> int:
         choices=range(1, 21),
     )
     parser.add_argument("--timeout", type=int, default=90)
-
+    parser.add_argument(
+        "--output-name",
+        default=None,
+        help="Optional custom JSON output filename.",
+    )
     args = parser.parse_args()
 
     try:
@@ -634,6 +821,7 @@ def main() -> int:
                 args.api_url,
                 args.limit,
                 args.timeout,
+                args.output_name,
             )
     except (FileNotFoundError, ValueError, RuntimeError) as exc:
         print(f"\nERROR: {exc}", file=sys.stderr)
