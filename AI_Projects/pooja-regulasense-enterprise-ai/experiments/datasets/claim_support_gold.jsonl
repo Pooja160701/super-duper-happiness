@@ -1,0 +1,2 @@
+{"query_id":"example_01","claim_id":"claim_01","claim_text":"The document specifies the applicable reporting period.","expected_status":"supported","expected_evidence":["doc_a:p4"],"notes":"Human reviewer verified the exact passage."}
+{"query_id":"example_01","claim_id":"claim_02","claim_text":"The document imposes a penalty for non-compliance.","expected_status":"unsupported","expected_evidence":[],"notes":"No supporting passage was found in the complete reviewed document."}
